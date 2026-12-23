@@ -51,7 +51,7 @@ When someone opens the site, their browser asks Munda Manager for the campaign n
 
 **Post-Cycle column.** The wording is under `schedule` › `postCycle` in `site.json`: `default` covers every phase without its own line. `note` is the line under the table. `"postCycle": true` on a campaign shows the column.
 
-**Rules and sign-ups per campaign.** `books` lists which rules a campaign shows, and `"signup": true` adds the sign-up link. A campaign can have its own version of a rulebook: give that book an `id` in `rules.json` and list the id in `books`. Post-Rebellion does this with `pr-campaign-rules` and `pr-narrative-events`. `blurb` on a book is the line at the top of its contents page.
+**Rules and sign-ups per campaign.** `books` lists which rules a campaign shows, and `"signup": true` adds the sign-up link. A campaign can have its own version of a rulebook: give that book an `id` in `rules.json` and list the id in `books`. Post-Rebellion does this with `pr-campaign-rules` and `pr-narrative-events`. `blurb` on a book is the line at the top of its contents page. Add `"blurbRed": true` beside it to make that line a red box.
 
 **Show a button in the guide.** In `rules.json`, write `[[Save]]` to make the word look like a button. `[[edit:Edit]]`, `[[swords:...]]`, `[[book:...]]` and `[[dots:...]]` add an icon. `**words**` makes them bold, and `[words](#tools-guide-post-cycles)` links to another page of the site (use the part of its address after the `#`, sign included).
 
