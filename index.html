@@ -13,7 +13,7 @@
 <meta property="og:image:alt" content="An underhive city in pixel art, under the site's name">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="version" content="202612240104">
+<meta name="version" content="202612240106">
 <meta name="theme-color" content="#857a66">
 <link rel="manifest" href="manifest.json">
 <link rel="icon" type="image/png" href="icon-192.png">
@@ -192,7 +192,7 @@ h1,h2,h3,b,.jump{letter-spacing:-.045em;word-spacing:-.12em}h1{font-size:clamp(2
 .own{min-height:46px;padding:0 16px;border:1px solid var(--line);background:var(--lift);color:var(--ink);font:600 15px var(--mono);cursor:pointer}.own:hover{background:var(--field)}.own[aria-pressed=true]{background:var(--tile);border-color:var(--tile);color:#1b1917}.own[aria-pressed=true]:hover{background:var(--link)}
 .pick.on:has(.own){flex-wrap:wrap}
 .me td,td.me,.mid .me td:first-child{background:color-mix(in srgb,var(--field) 50%,var(--panel))}th.me{color:var(--link)}.me td:first-child{box-shadow:inset 4px 0 var(--tile)}.mid .me .self{background:var(--line)}
-.mygang{display:flex;flex-wrap:wrap;align-items:center;gap:4px 16px;margin-bottom:10px;padding:12px 18px;background:var(--panel);border:1px solid var(--tile);color:var(--dim);font-size:14px;text-decoration:none}.mygang:hover{background:var(--lift)}.ours{display:grid;gap:10px;margin:-10px 0 26px}.ours .mygang{margin:0;align-content:center}@container(min-width:640px){.ours{grid-auto-flow:column;grid-auto-columns:minmax(0,1fr)}.ours .mygang:not(:only-child){flex-direction:column;align-items:flex-start;flex-wrap:nowrap;align-content:normal;padding:12px 14px}.ours .mygang:not(:only-child) .g:last-child{margin-top:auto;font-size:12.5px;gap:2px 12px}}.mygang .g{display:flex;flex-wrap:wrap;align-items:center;gap:2px 14px}.own:disabled{color:var(--dim);background:var(--panel);cursor:default}.pick .note{flex:1 0 100%;margin:0;font-weight:400}.mygang b{color:var(--link);font-size:18px}
+.mygang{display:flex;flex-wrap:wrap;align-items:center;gap:4px 16px;margin-bottom:10px;padding:12px 18px;background:var(--panel);border:1px solid var(--tile);color:var(--dim);font-size:14px;text-decoration:none}.mygang:hover{background:var(--lift)}.mygang .g{display:flex;flex-wrap:wrap;align-items:center;gap:2px 14px}.own:disabled{color:var(--dim);background:var(--panel);cursor:default}.pick .note{flex:1 0 100%;margin:0;font-weight:400}.mygang b{color:var(--link);font-size:18px}
 @container(max-width:640px){.stand .me{border-color:var(--tile)}.stand .me td{background:none;box-shadow:none}}@media(max-width:640px){.pick.on select{flex:1}.own{flex:1 0 100%}}
 /* every item in a campaign's top bar opens its schedule */
 #clock{color:var(--ink);text-decoration:none}#clock:hover{background:color-mix(in srgb,var(--field) 84%,#fff)}#coming li{position:relative}#coming a{color:inherit;text-decoration:none}#coming a::after{content:"";position:absolute;inset:0}#coming li:hover{background:var(--lift)}#coming a:focus-visible{outline:0}#coming a:focus-visible::after{outline:2px solid var(--ink);outline-offset:2px}#coming span{white-space:nowrap}
@@ -302,9 +302,9 @@ async function roster(id){
 // "My gang": one gang per campaign, remembered on this device only. "myGang": false on a campaign in site.json turns it off.
 const linked={...kept('my-gangs')};
 const own=(c,r)=>c.myGang===false?null:r?.gangs.find(g=>g.id===linked[c.slug])||null;
-// At most three at a time. Campaigns in the archive don't count, and leave the home page.
+// At most three at a time. Campaigns in the archive don't count, and leave the My gangs tab.
 const MINE=3,ours=()=>site.campaigns.filter(c=>!archived(c)).map(c=>({c,g:own(c,read(c))})).filter(x=>x.g);
-const gangbar=(c,g,home)=>`<a class="mygang"${home?tint(c):''} href="#${esc(c.slug)}-gangers" data-roster="${esc(g.id)}"><b>${esc(g.name)}</b><span class="g"><span class="you">My gang</span>${home?`<span>${esc(c.short||c.name)}</span>`:''}</span><span class="g"><span>Rating ${num(g.rating)}</span><span>${count(g.wins,'win')} from ${count(g.games,'battle')}</span></span></a>`;
+const gangbar=(c,g)=>`<a class="mygang" href="#${esc(c.slug)}-gangers" data-roster="${esc(g.id)}"><b>${esc(g.name)}</b><span class="g"><span class="you">My gang</span></span><span class="g"><span>Rating ${num(g.rating)}</span><span>${count(g.wins,'win')} from ${count(g.games,'battle')}</span></span></a>`;
 const YOU=' <span class="you">My gang</span>';
 const ext='target="_blank" rel="noopener"';
 // A ganger's own Munda Manager page, or their gang's when the ganger's id isn't known (recordings and rosters saved before ids were kept).
@@ -416,8 +416,8 @@ function card(c){
   <a class="kd" ${to('gangers')}><span>Out of actions<b>${num(t.ooa)}</b></span><span>Deaths/Retired<b>${num(fallen(c))}</b></span>${n&&t.n<n?`<small>From ${t.n} of ${n} rosters</small>`:''}</a></div></div></li>`;
 }
 function home(){
-  const live=site.campaigns.filter(c=>!archived(c)), old=site.campaigns.filter(archived), mine_=ours();
-  $('main').innerHTML=(site.welcome?`<a class="hello" href="#welcome"><b>${esc(site.welcome.title||'New here? Start here')}</b><span>${esc(site.welcome.line)}</span></a>`:'')+(mine_.length?`<div class="ours">${mine_.map(x=>gangbar(x.c,x.g,true)).join('')}</div>`:'')+
+  const live=site.campaigns.filter(c=>!archived(c)), old=site.campaigns.filter(archived);
+  $('main').innerHTML=(site.welcome?`<a class="hello" href="#welcome"><b>${esc(site.welcome.title||'New here? Start here')}</b><span>${esc(site.welcome.line)}</span></a>`:'')+
     box('Campaigns',live.length?'<ul class="cards">'+live.map(card).join('')+'</ul>':'<div class="msg"><h2>No active campaigns</h2><p>The next one will show up here.</p></div>')+membar(site.campaigns.reduce((n,c)=>n+fallen(c),0),'memorial','The dead and the retired of every campaign.')+(site.shared?.length?box('For every campaign',`<div class="pair">${rows(null,site.shared)}</div>`):'')+news()+(old.length?'<div class="old">'+box('Campaign Archive','<ul class="cards">'+old.map(card).join('')+'</ul>')+'</div>':'');
 }
 // [Words](https://…) in the Welcome text open another site, [Words](#page) another page of this one.
