@@ -13,7 +13,7 @@
 <meta property="og:image:alt" content="An underhive city in pixel art, under the site's name">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="version" content="202612240354">
+<meta name="version" content="202612240401">
 <meta name="theme-color" content="#857a66">
 <link rel="manifest" href="manifest.json">
 <link rel="icon" type="image/png" href="icon-192.png">
@@ -893,7 +893,7 @@ function side(c,r,h,bk,pre){
     l.map(x=>`<li${tint(x)}${x===c?' class="open"':''}><a href="#${esc(x.slug)}"${cur(x.slug)}><span class="chip"></span>${esc(x.short||x.name)}</a>${x===c?'<ul>'+list(x,own_(x),x.slug+'-')+'</ul>':''}</li>`).join('')+'</ul>':'').join('')+'</nav>';
 }
 let shown,last;
-const state=home=>{$('state').innerHTML=site.campaigns.filter(c=>!archived(c)).map(c=>`<li${tint(c)}><a class="at" href="#${esc(c.slug)}">${esc(c.short||c.name)}${home&&c.zone&&c.zone!=='All'?` (${esc(c.zone)})`:''}</a><span><b>${esc(status(c))}</b>${hailTag(c,'su')}</span></li>`).join('');bar()};
+const state=()=>{$('state').innerHTML=site.campaigns.filter(c=>!archived(c)).map(c=>`<li${tint(c)}><a class="at" href="#${esc(c.slug)}">${esc(c.short||c.name)}${c.zone&&c.zone!=='All'?` (${esc(c.zone)})`:''}</a><span><b>${esc(status(c))}</b>${hailTag(c,'su')}</span></li>`).join('');bar()};
 const bar=()=>document.documentElement.style.setProperty('--state',($('state').hidden?$('coming').hidden?-8:$('coming').offsetHeight:$('state').offsetHeight)+8+'px'); // phones: this row scrolls away, the menu stays
 let tick='';const beat=()=>site.campaigns.map(c=>status(c)+signup(c)+archived(c)).join(); // redraw when a phase or the sign-up window ends
 setInterval(()=>{if(!site) return;if(shown){$('clock').textContent=clock(shown);coming(shown)}const b=beat();if(tick&&b!==tick&&document.activeElement?.id!=='q') draw();tick=b},1e4); // display only, no requests
@@ -911,7 +911,7 @@ function draw(){
   document.title=[sec?.title||m?.label||(c&&bk?.label),name||bk?.label||(wel?'Welcome':mem?'Memorial':rul?'Rules':''),T].filter(Boolean).join(' | ');
   const f=(c?[r]:site.campaigns.map(read)).filter(Boolean).map(x=>x.fetched).sort()[0];
   $('when').textContent=f&&!bk&&!wel&&!rul?' | Stats updated '+new Date(f).toLocaleString([], {dateStyle:'medium',timeStyle:'short'}):'';
-  $('clock').hidden=!c; if(c) $('clock').textContent=clock(c); $('state').hidden=!!c; if(!c) state(!(bk||wel||mem||rul)); coming(c); // every page outside a campaign shows all campaigns' status
+  $('clock').hidden=!c; if(c) $('clock').textContent=clock(c); $('state').hidden=!!c; if(!c) state(); coming(c); // every page outside a campaign shows all campaigns' status
   bar();
   const typing=document.activeElement?.id==='q'?[$('q').selectionStart,$('q').selectionEnd]:null;
   kwShut();where_={c,sec};shown=c;if(c){last=c;try{sessionStorage.setItem('last',c.slug)}catch{}}else if(!last) try{last=site.campaigns.find(x=>x.slug===sessionStorage.getItem('last'))}catch{}
