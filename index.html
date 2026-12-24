@@ -13,7 +13,7 @@
 <meta property="og:image:alt" content="An underhive city in pixel art, under the site's name">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="version" content="202612240201">
+<meta name="version" content="202612240256">
 <meta name="theme-color" content="#857a66">
 <link rel="manifest" href="manifest.json">
 <link rel="icon" type="image/png" href="icon-192.png">
@@ -204,6 +204,7 @@ h1,h2,h3,b,.jump{letter-spacing:-.045em;word-spacing:-.12em}h1{font-size:clamp(2
 .holder{display:block;font-weight:600;overflow-wrap:anywhere}.keys .chip{flex:none}.keys span{font-weight:600}.holder+.holder{margin-top:4px}@media(max-width:400px){.holder{font-size:13px;letter-spacing:-.06em}}@media(max-width:350px){.holder{font-size:11.5px}.held .st{padding-inline:6px;font-size:12.5px}}
 .tmap{padding:14px;background:var(--panel);border:1px solid var(--line)}.tmap svg{display:block;width:100%;max-width:900px;height:auto;margin:0 auto}
 .hv rect{fill:color-mix(in srgb,var(--tile) 9%,transparent)}.lt rect{fill:color-mix(in srgb,var(--tile) 55%,transparent)}.gd{fill:color-mix(in srgb,var(--tile) 16%,#0b0a08)}.sm{fill:#3f7a37}
+.dm-rk{fill:color-mix(in srgb,var(--tile) 13%,#0c0b0a)}.dm-sv rect{fill:color-mix(in srgb,var(--tile) 20%,#0c0b0a)}.dm-te rect{fill:color-mix(in srgb,var(--tile) 34%,#0c0b0a)}.dm-sh rect{fill:color-mix(in srgb,var(--tile) 42%,#0c0b0a)}.dm-ar rect{fill:color-mix(in srgb,var(--tile) 5%,#070707)}.dm-rb rect{fill:color-mix(in srgb,var(--tile) 34%,#070707)}.dm-fr rect{fill:color-mix(in srgb,var(--tile) 17%,#070707)}.dm-wk rect{fill:color-mix(in srgb,var(--tile) 40%,#070707)}.dm-nr rect{fill:color-mix(in srgb,var(--tile) 29%,#070707)}.dm-sk rect{fill:color-mix(in srgb,var(--tile) 24%,transparent)}.dm-wl rect{fill:color-mix(in srgb,var(--tile) 62%,#ffe9b0)}.dm-gr{fill:color-mix(in srgb,var(--tile) 52%,#0c0b0a)}.dm-ld rect{fill:color-mix(in srgb,var(--tile) 36%,#070707)}.dm-df rect{fill:color-mix(in srgb,var(--tile) 40%,#d8c9a8);opacity:.6}.dm-sm{fill:#3f7a37}
 .hx{cursor:pointer}.hx path{fill:color-mix(in srgb,var(--g) 46%,#0b0c0b);stroke:var(--g);stroke-width:4}.hx.dk path{fill:var(--g);stroke:color-mix(in srgb,var(--g) 58%,#fff)}.hx.no path{fill:#0b0c0bcc;stroke:var(--dim);stroke-width:2;stroke-dasharray:6 5}
 .hl .lw{font-size:19px}.hl{font:22px VT323,"Arial Narrow",Arial,sans-serif;text-anchor:middle;fill:#fff;paint-order:stroke;stroke:#000;stroke-width:3px;stroke-linejoin:round;pointer-events:none}.hx:hover path{filter:brightness(1.3)}.hx.mine path{stroke:#fff;stroke-width:5}.hx.off,.hl.off{opacity:.16}.hx.at path{stroke:#fff;stroke-width:6;stroke-dasharray:none}
 .tell{margin:12px 0;text-align:center;color:var(--dim)}.tell:empty{margin:0 0 12px}.tell b{color:var(--ink)}.tell .holder{display:inline;margin-left:2px}
@@ -452,8 +453,52 @@ const spire=[[482,6,10],[474,30,26],[466,60,42],[452,104,70],[438,150,98],[418,2
 const shaft=[[388,176,14],[572,214,16],[352,268,18],[614,292,16],[300,392,20],[668,380,22],[236,486,22],[738,500,20],[150,604,22],[812,618,22],[70,708,18],[880,722,18]];
 const backdrop=()=>`<g class="hv">${spire.map(([x,y,w],i)=>`<rect x="${x}" y="${y}" width="${w}" height="${(spire[i+1]?.[1]||940)-y}"/>`).join('')}${shaft.map(([x,y,w])=>`<rect x="${x}" y="${y}" width="${w}" height="${940-y}"/>`).join('')}</g>
   <g class="lt">${Array.from({length:46},(_,i)=>{const y=70+(i*83)%850,w=spire.filter(p=>p[1]<=y).at(-1);return `<rect x="${w[0]+8+(i*137)%(w[2]-14>0?w[2]-14:1)}" y="${y}" width="5" height="4"/>`}).join('')}</g><rect class="gd" x="0" y="940" width="974" height="60"/><path class="sm" d="M60 940h210l-14 18H78zM360 940h300l-20 24H380zM742 940h170l-14 16H758z"/>`;
+// The Dust Falls backdrop: a trading city inside a great dome, tunnels climbing out through the rock, and the falls dropping through the floor to deeper ones.
+// Same drawing area as backdrop(): x 26 to 938, y 0 to 1000. Blocks only, in the campaign's colour.
+const DOME={cx:482,floor:704,rx:424,ry:540,step:18};
+const domeW=y=>{const t=(DOME.floor-y)/DOME.ry;return t>=1?0:Math.round(DOME.rx*Math.sqrt(1-t*t)/10)*10}; // half the dome's width at a height, in steps
+// tunnels as [x, y, width, height]; each run overlaps the next so they join up
+const TUN=[[118,0,58,224],[118,172,192,52],[252,172,58,150],
+  [721,0,58,130],[721,78,192,52],[855,78,58,212],[690,238,223,52],
+  [26,640,90,52],[850,612,88,52],
+  [436,700,92,300],[252,792,198,52],[252,792,58,208],[104,892,160,46],
+  [520,796,126,50],[588,796,58,92],[588,838,126,50],[656,838,58,124],[656,912,282,50]];
+// buildings as [x, top, width]: far ones first, then near ones, then what hangs from the roof as [x, width, length]
+const FAR=[[116,560,46],[170,470,40],[214,520,52],[262,396,38],[304,450,58],[366,330,44],[414,380,40],[458,262,52],[514,340,44],[562,300,34],[600,410,60],[664,360,40],[708,470,50],[762,430,34],[800,540,52]];
+const NEAR=[[96,620,70],[172,574,34],[210,608,80],[296,540,30],[330,586,76],[412,520,24],[440,560,84],[530,500,26],[560,580,86],[652,540,28],[686,600,76],[766,560,30],[800,626,66]];
+const HANG=[[338,34,86],[380,18,132],[560,40,72],[606,16,120],[262,20,60],[688,24,66]];
+function domeCity(){
+  const R=(x,y,w,h,k='')=>`<rect${k?` class="${k}"`:''} x="${x}" y="${y}" width="${w}" height="${h}"/>`,{cx,floor,ry,step}=DOME,o=[];
+  let shell='',air='';
+  for(let y=floor-ry;y<floor;y+=step){const w=domeW(y+step),n=domeW(y+step*2.6)||w;if(!w) continue;shell+=R(cx-n-14,y,n*2+28,step+.5);air+=R(cx-w,y+(y===floor-ry?14:0),w*2,step+.5)}
+  const roof=x=>{for(let y=floor-ry;y<floor;y+=step) if(domeW(y+step)>Math.abs(x-cx)+6) return y+(y===floor-ry?14:0);return floor};
+  o.push(R(26,0,912,1000,'dm-rk'));
+  // seams in the rock
+  o.push('<g class="dm-sv">'+Array.from({length:30},(_,i)=>R(26+(i*197)%860,14+(i*113)%970,40+(i*37)%70,5)).join('')+'</g>');
+  o.push(`<g class="dm-te">${TUN.map(([x,y,w,h])=>R(x-7,y-(y?7:0),w+14,h+(y?7:0)+(y+h<1000?7:0))).join('')}</g><g class="dm-sh">${shell}</g><g class="dm-ar">${TUN.map(t=>R(...t)).join('')}${air}</g>`);
+  // roof ribs, then the hanging towers
+  o.push('<g class="dm-rb">'+[-300,-200,-100,0,100,200,300].map(d=>{const x=cx+d,y=roof(x);return R(x-3,y,6,26+Math.abs(d)/8)}).join('')+'</g>');
+  o.push('<g class="dm-fr">'+HANG.map(([x,w,l])=>{const y=Math.max(roof(x),roof(x+w));return R(x,y-12,w,l+12)+R(x+w/2-2,y+l,4,20)}).join('')+FAR.map(([x,y,w],i)=>{y=Math.max(y,roof(x)+24,roof(x+w)+24);return R(x,y,w,floor-y)+(i%2?R(x+w/2-3,y-26,6,26):R(x+6,y-10,w-12,10))}).join('')+'</g>');
+  // walkways between towers
+  o.push('<g class="dm-wk">'+[[300,470,160],[508,430,160],[204,540,130],[640,520,130]].map(([x,y,w])=>R(x,y,w,5)+Array.from({length:Math.floor(w/20)},(_,i)=>R(x+8+i*20,y-7,2,7)).join('')).join('')+'</g>');
+  o.push('<g class="dm-nr">'+NEAR.map(([x,y,w],i)=>R(x,y,w,floor-y)+(w<40?R(x-4,y,w+8,7):R(x+8,y-12,20,12)+R(x+w-24,y-20,12,20))).join('')+'</g>');
+  // smoke off the narrow stacks
+  o.push('<g class="dm-sk">'+NEAR.filter(n=>n[2]<40).map(([x,y],i)=>[0,1,2].map(j=>R(x+4+j*9+(i%2?0:-j*16),y-22-j*20,22+j*9,10)).join('')).join('')+'</g>');
+  o.push('<g class="dm-wl">'+[...FAR,...NEAR].flatMap(([x,y,w],i)=>Array.from({length:w>40?5:3},(_,j)=>{const t=Math.max(y,roof(x)+24,roof(x+w)+24);return R(x+7+((i*23+j*17)%Math.max(6,w-16)),t+16+((i*31+j*47)%Math.max(20,floor-t-40)),5,4)})).join('')+'</g>');
+  // ground, with the mouth of the falls left open
+  o.push(R(cx-DOME.rx-14,floor,378+14,13,'dm-gr')+R(528,floor,378+14,13,'dm-gr'));
+  // ladders and lamps in the tunnels
+  const lad=(x,y,h)=>`${R(x,y,3,h)}${R(x+15,y,3,h)}${Array.from({length:Math.floor(h/13)},(_,i)=>R(x,y+6+i*13,18,3)).join('')}`;
+  o.push('<g class="dm-ld">'+lad(138,0,172)+lad(272,224,90)+lad(741,0,78)+lad(875,130,108)+lad(272,844,156)+lad(608,846,40)+lad(676,888,66)+'</g>');
+  o.push('<g class="dm-wl">'+[[166,60],[210,182],[300,240],[768,40],[800,88],[903,170],[790,248],[40,652],[104,652],[862,624],[922,624],[330,802],[390,802],[300,900],[120,902],[190,902],[560,806],[640,848],[704,900],[760,922],[840,922],[910,922]].map(([x,y])=>R(x,y,6,5)).join('')+'</g>');
+  // the falls: dust pouring through the floor
+  o.push('<g class="dm-df">'+Array.from({length:15},(_,i)=>{let h='',y=694+(i*i*37+i*19)%46;for(let j=0;y<975;j++){const l=10+(i*29+j*j*17+j*7)%34;h+=R(441+i*5.6,y,j%3?2:3,Math.min(l,984-y));y+=l+8+(i*13+j*23)%26}return h}).join('')+'</g>');
+  o.push(R(436,984,92,16,'dm-sm')+R(252,988,58,12,'dm-sm'));
+  return o.join('');
+}
 function chart(c,r){
-  const m=maps[c.slug];if(!m||!r?.lands.length) return '';
+  const m=maps[c.slug],dome=c.scene==='dome',art=dome?domeCity:backdrop,frame=(label,inside,under)=>`<section class="box maps"><div class="tmap"><h2 class="bar">Territory Map</h2><svg viewBox="26 0 912 1000" role="img" aria-label="${label}">${art()}${inside}</svg>${under}</div></section>`;
+  if(!m||!r?.lands.length) return dome?frame('Territory map. It has no territories yet.','',''):''; // a scene of its own shows before there is anything to put on it
   if(!r.gangs.some(g=>g.id===show_)) show_='';
   const land=new Map(r.lands.map(t=>[t.id.slice(0,8),t])),my=own(c,r)?.id,hue=id=>r.gangs.find(g=>g.id===id)?.colour||'#888888',on=new Set(m.map(h=>h[2]));
   const wrap=n=>{const o=[];for(const w of n.split(' ')) o.length&&(o.at(-1)+' '+w).length<=9?o[o.length-1]+=' '+w:o.push(w);return o};
@@ -464,10 +509,10 @@ function chart(c,r){
     return `<text class="hl${show_&&t.owning_gangs?.[0]?.id!==show_?' off':''}" x="${x}" y="${y-(n-1)*d/2+6}">${L.map((w,i)=>`<tspan x="${x}" dy="${i?d:0}"${n>2||w.length>11?' class="lw"':''}>${esc(w)}</tspan>`).join('')}</text>`};
   const t=r.lands.find(t=>t.id===spot),gs=r.gangs.map(g=>({g,n:r.lands.filter(t=>t.owning_gangs?.some(o=>o.id===g.id)).length})).filter(x=>x.n).sort((a,b)=>b.n-a.n||a.g.name.localeCompare(b.g.name)),off=r.lands.filter(t=>!on.has(t.id.slice(0,8)));
   const tell=t?`<b>${esc(t.name)}</b> ${t.owning_gangs?.length?'held by '+t.owning_gangs.map(g=>held_(g,hue(g.id))).join(' '):'is unclaimed'}`:'';
-  return `<section class="box maps"><div class="tmap"><h2 class="bar">Territory Map</h2><svg viewBox="26 0 912 1000" role="img" aria-label="Map of who holds each territory. The same list is on the Territories page.">${backdrop()}${m.map(cell).join('')}${m.map(label).join('')}</svg><p class="tell" role="status">${tell}</p><div class="keys">${gs.map(({g,n})=>`<button type="button" data-hold="${esc(g.id)}" aria-pressed="${show_===g.id}"><span class="chip" style="background:${g.colour}"></span><span style="color:${letters(g.colour)}">${esc(g.name)}</span><b>${n}</b></button>`).join('')}</div>${off.length?`<p class="note">Not on the map yet: ${esc(list(off.map(t=>t.name)))}.</p>`:''}</div></section>`;
+  return frame('Map of who holds each territory. The same list is on the Territories page.',m.map(cell).join('')+m.map(label).join(''),`<p class="tell" role="status">${tell}</p>${gs.length?`<div class="keys">${gs.map(({g,n})=>`<button type="button" data-hold="${esc(g.id)}" aria-pressed="${show_===g.id}"><span class="chip" style="background:${g.colour}"></span><span style="color:${letters(g.colour)}">${esc(g.name)}</span><b>${n}</b></button>`).join('')}</div>`:''}${off.length?`<p class="note">Not on the map yet: ${esc(list(off.map(t=>t.name)))}.</p>`:''}`);
 }
 function hub(c,r){
-  const m=r?chart(c,r):''; // the map sits beside the vox-log; without one the log has the full width
+  const m=chart(c,r); // the map sits beside the vox-log; without one the log has the full width
   $('main').innerHTML=`<div class="hub"><div>${rows(c,menu(c),r)}${membar(fallen(c),c.slug+'-memorial','The dead and the retired of this campaign.')}</div>${m?`<div class="duo"><div class="log">${news(c).replace('class="news"','class="news" tabindex="0"')}</div>${m}</div>`:news(c)}</div>`;
 }
 // ---- Cycle changes, from the recordings in history.json (made with record.html).

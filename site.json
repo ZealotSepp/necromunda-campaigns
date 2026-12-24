@@ -41,6 +41,7 @@
     },
     {
       "slug": "vigil",
+      "scene": "dome",
       "name": "Dust Falls, Shift - Vigil",
       "short": "Vigil",
       "about": "Hunt down what is left of the Aranthian Rebellion, deep beneath Hive Primus.",
@@ -58,6 +59,7 @@
     },
     {
       "slug": "laudate",
+      "scene": "dome",
       "name": "Dust Falls, Shift - Laudate",
       "short": "Laudate",
       "about": "Hunt down what is left of the Aranthian Rebellion, deep beneath Hive Primus.",
@@ -75,6 +77,7 @@
     },
     {
       "slug": "magnificat",
+      "scene": "dome",
       "name": "Dust Falls, Shift - Magnificat",
       "short": "Magnificat",
       "about": "Hunt down what is left of the Aranthian Rebellion, deep beneath Hive Primus.",

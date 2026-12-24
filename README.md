@@ -35,7 +35,9 @@ When someone opens the site, their browser asks Munda Manager for the campaign n
 
 **Rules page.** The tiles are the `rules` list in `site.json`: `label`, `note`, `url`, and an optional `icon`. When a new FAQ comes out, change its `url` and `note` there.
 
-**Territory map.** It sits on the campaign's main page, beside the vox-log. On phones and narrow screens the vox-log comes first and the map goes below it. `maps.json` holds each campaign's layout: for every hex its column, its row, and the first 8 characters of the territory's Munda Manager id. Names, owners and colours come from the live stats, so the map keeps itself up to date. A campaign with no layout shows no map and gives the vox-log the full width, and a territory missing from the layout is named under the map.
+**Territory map.** It sits on the campaign's main page, beside the vox-log. On phones and narrow screens the vox-log comes first and the map goes below it. `maps.json` holds each campaign's layout: for every hex its column, its row, and the first 8 characters of the territory's Munda Manager id. Names, owners and colours come from the live stats, so the map keeps itself up to date. A campaign with no layout and no scene shows no map and gives the vox-log the full width, and a territory missing from the layout is named under the map.
+
+**Scene.** The picture behind the territory map. `"scene": "dome"` on a campaign in `site.json` draws the Dust Falls dome; without it the campaign gets the hive spire. A campaign with a scene shows its map right away, as a picture only, before it has any territories. Once it has a layout in `maps.json` and territories on Munda Manager, the hexes and the list of gangs appear by themselves. Both pictures are drawn by code in `index.html` (`domeCity()` and `backdrop()`) in the campaign's `colour`, so there are no image files.
 
 **Campaign Start** in a campaign's top bar is the day lists are due, or the first day of Cycle 1 if there is no list deadline.
 
