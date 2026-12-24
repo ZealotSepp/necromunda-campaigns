@@ -13,7 +13,7 @@
 <meta property="og:image:alt" content="An underhive city in pixel art, under the site's name">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="version" content="202612240349">
+<meta name="version" content="202612240354">
 <meta name="theme-color" content="#857a66">
 <link rel="manifest" href="manifest.json">
 <link rel="icon" type="image/png" href="icon-192.png">
@@ -94,7 +94,7 @@ aside{display:none}.menu-open aside{display:block;position:fixed;z-index:6;inset
 @container(max-width:400px){.card .top{flex-wrap:wrap}.card .join{flex:1 0 100%!important;text-align:center}}
 .join{position:relative;z-index:1;flex:none;font-weight:600;background:var(--ink);color:#1b1917}.join:hover{background:#fff}.join.vx,#state .su.vx{background:var(--link)}.join.vx:hover,#state .su.vx:hover{background:#fff}.join.off,#state .su.off,.join.off:hover,#state .su.off:hover{background:#00000047;color:color-mix(in srgb,var(--ink) 62%,var(--c));cursor:default}
 .hello{display:flex;align-items:center;gap:4px 16px;min-height:46px;margin-bottom:24px;padding:7px 40px 7px 16px;background:var(--field) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23fff' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M9 5l7 7-7 7'/%3E%3C/svg%3E") no-repeat right 14px center/20px;color:var(--ink);text-decoration:none;transition:background-color .15s}.hello:hover{background-color:color-mix(in srgb,var(--field) 84%,#fff)}.hello b{font:700 21px/1.2 var(--mono)}.hello span{font-size:15px;line-height:1.35;color:color-mix(in srgb,var(--ink) 86%,var(--c))}@container(max-width:560px){.hello{flex-direction:column;align-items:flex-start;justify-content:center;gap:1px}}@container(max-width:490px){.hello span{display:none}.hello b{font-size:clamp(17px,5.9cqi,20px);white-space:nowrap}}
-.go{display:inline-block;padding:12px 20px;background:var(--field);color:var(--ink);font-weight:600;text-decoration:none}.go:hover{background:color-mix(in srgb,var(--field) 84%,#fff)}
+.go{display:inline-block;padding:12px 20px;background:var(--field);color:var(--ink);font-weight:600;text-decoration:none}.go:hover{background:color-mix(in srgb,var(--field) 84%,#fff)}.zones{display:flex;flex-wrap:wrap;justify-content:center;gap:10px}.zones .go{background:var(--s)}.zones .go:hover{background:color-mix(in srgb,var(--s) 88%,#fff)}
 .film{aspect-ratio:16/9;overflow:hidden;background:#000;max-width:880px}.film iframe{display:block;width:100%;height:100%;border:0}
 .wel{display:grid;gap:36px;text-align:center}.wel .lead{font-size:20px;line-height:1.5;max-width:60ch;margin:0 auto 16px}.wel .film{margin-inline:auto}.how{list-style:none;margin:0 auto 20px;padding:0;max-width:60ch;font-size:17px;line-height:1.5}.how li+li{margin-top:6px}.how a{font-weight:600}.wel .box{margin:0}
 .rows{display:grid;gap:10px}.row{display:grid;grid-template-columns:48px minmax(0,1fr) auto;align-items:center;gap:16px;padding:14px 18px 14px 14px;background:var(--panel);color:var(--ink);text-decoration:none;transition:background .15s}
@@ -317,8 +317,9 @@ const sheet=(id,gang)=>`href="${MM}/${id?'fighter/'+encodeURIComponent(id):'gang
 const SIGNIN='<p class="note">Munda Manager may ask you to sign in.</p>';
 const link=(c,m)=>m.page?`href="#${esc(m.page)}"`:m.book?`href="#${c?c.slug+'-':''}${esc(m.book)}"`:m.view?`href="#${c.slug}-${m.view}"`:`href="${esc(web(m.url))}" ${ext}`;
 const signup=c=>c.signup&&Date.now()<listsEnd(c); // the sign-up link goes when the list deadline passes
+const joinUrl=c=>typeof c.signup==='string'?c.signup:site.signup; // a campaign's own sign-up tab, or the shared sheet
 // The campaign's button: Sign up while lists are open, then Vox Channel. That one is greyed out until its Discord link is in "vox" in site.json.
-const hail=c=>over(c)?null:signup(c)?{label:'Sign Up',btn:'Sign up',note:'Claim a spot before gang lists are due.',url:typeof c.signup==='string'?c.signup:site.signup,icon:'signup',k:''}:
+const hail=c=>over(c)?null:signup(c)?{label:'Sign Up',btn:'Sign up',note:'Claim a spot before gang lists are due.',url:joinUrl(c),icon:'signup',k:''}:
   c.vox||c.signup?{label:'Vox Channel',btn:'Vox Channel',note:'This campaign’s channel on Discord.',url:c.vox,icon:'vox',k:c.vox?' vx':' vx off'}:null;
 const hailTag=(c,k)=>{const h=hail(c);return !h?'':h.url?`<a class="${k+h.k}" href="${esc(web(h.url))}" ${ext} aria-label="${h.btn}, ${esc(c.short||c.name)}">${h.btn}</a>`:`<span class="${k+h.k}" title="Channel not open yet">${h.btn}</span>`};
 const menu=c=>[...site.menu,...bks(c).map(b=>({label:b.label,note:b.note,book:b.slug,icon:b.icon})),
@@ -429,10 +430,10 @@ function home(){
 // [Words](https://…) in the Welcome text open another site, [Words](#page) another page of this one.
 const outlink=t=>String(t).split(/(\[[^\]]+\]\((?:#[\w-]+|https:\/\/[^)\s]+)\))/).map((x,i)=>{const m=i%2&&/^\[(.+)\]\((.+)\)$/.exec(x);return m?`<a href="${esc(m[2])}" ${m[2][0]==='#'?'':ext}>${esc(m[1])}</a>`:esc(x)}).join('');
 function welcome(){
-  const w=site.welcome, open=site.campaigns.filter(signup), names=open.map(c=>c.short||c.name);
+  const w=site.welcome, open=site.campaigns.filter(signup), zoned=open.filter(c=>c.zone&&c.zone!=='All'), names=open.map(c=>c.short||c.name);
   const crew=names.length>2?names.slice(0,-1).join(', ')+', and '+names.at(-1):names.join(' and ');
   $('main').innerHTML='<div class="wel">'+box('New Here?',`<p class="lead">${esc(w.about)}</p>${w.how?.length?`<ul class="how">${w.how.map(t=>`<li>${outlink(t)}</li>`).join('')}</ul>`:''}<a class="go" href="${esc(web(w.discord))}" ${ext}>Join our Discord</a>`)+
-    (open.length?box('Open for sign-ups',`<p class="lead">${esc((w.hiring||'{campaigns}').replace('{campaigns}',crew))}<br>Gang lists due ${dated(listsEnd(open[0])-6e4)}.</p><a class="go" href="${esc(web(site.signup))}" ${ext}>Sign up</a>`):'')+
+    (open.length?box('Open for sign-ups',`<p class="lead">${esc((w.hiring||'{campaigns}').replace('{campaigns}',crew))}<br>Gang lists due ${dated(listsEnd(open[0])-6e4)}.</p>${zoned.length?`<div class="zones">${zoned.map(c=>`<a class="go" style="--s:${esc(c.colour||site.colour)}" href="${esc(web(joinUrl(c)))}" ${ext}>Sign up (${esc(c.zone)})</a>`).join('')}</div>`:`<a class="go" href="${esc(web(site.signup))}" ${ext}>Sign up</a>`}`):'')+
     box('Gameplay Trailer',`<div class="film"><iframe src="https://www.youtube-nocookie.com/embed/${encodeURIComponent(w.youtube)}" title="Gameplay trailer" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allow="encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe></div><p class="note"><a href="https://youtu.be/${encodeURIComponent(w.youtube)}" ${ext}>Watch on YouTube</a></p>`)+'</div>';
 }
 function sources(){$('main').innerHTML=`<div class="hub src">${rows(null,site.rules)}</div>`}
