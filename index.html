@@ -13,7 +13,7 @@
 <meta property="og:image:alt" content="An underhive city in pixel art, under the site's name">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="version" content="202612240307">
+<meta name="version" content="202612240325">
 <meta name="theme-color" content="#857a66">
 <link rel="manifest" href="manifest.json">
 <link rel="icon" type="image/png" href="icon-192.png">
@@ -422,7 +422,7 @@ function card(c){
 function home(){
   const live=site.campaigns.filter(c=>!archived(c)), old=site.campaigns.filter(archived);
   $('main').innerHTML=(site.welcome?`<a class="hello" href="#welcome"><b>${esc(site.welcome.title||'New here? Start here')}</b><span>${esc(site.welcome.line)}</span></a>`:'')+
-    box('Campaigns',live.length?'<ul class="cards">'+live.map(card).join('')+'</ul>':'<div class="msg"><h2>No active campaigns</h2><p>The next one will show up here.</p></div>')+membar(site.campaigns.reduce((n,c)=>n+fallen(c),0),'memorial','The dead and the retired of every campaign.')+(site.shared?.length?box('For every campaign',`<div class="pair">${rows(null,site.shared)}</div>`):'')+news()+(old.length?'<div class="old">'+box('Campaign Archive','<ul class="cards">'+old.map(card).join('')+'</ul>')+'</div>':'');
+    box('Campaigns',live.length?'<ul class="cards">'+live.map(card).join('')+'</ul>':'<div class="msg"><h2>No active campaigns</h2><p>The next one will show up here.</p></div>')+(site.shared?.length?box('For every campaign',`<div class="pair">${rows(null,site.shared)}</div>`):'')+news()+(old.length?'<div class="old">'+box('Campaign Archive','<ul class="cards">'+old.map(card).join('')+'</ul>')+'</div>':'');
 }
 // [Words](https://…) in the Welcome text open another site, [Words](#page) another page of this one.
 const outlink=t=>String(t).split(/(\[[^\]]+\]\((?:#[\w-]+|https:\/\/[^)\s]+)\))/).map((x,i)=>{const m=i%2&&/^\[(.+)\]\((.+)\)$/.exec(x);return m?`<a href="${esc(m[2])}" ${m[2][0]==='#'?'':ext}>${esc(m[1])}</a>`:esc(x)}).join('');
