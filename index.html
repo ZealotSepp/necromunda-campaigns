@@ -13,7 +13,7 @@
 <meta property="og:image:alt" content="An underhive city in pixel art, under the site's name">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="version" content="202612240416">
+<meta name="version" content="202612240420">
 <meta name="theme-color" content="#857a66">
 <link rel="manifest" href="manifest.json">
 <link rel="icon" type="image/png" href="icon-192.png">
@@ -908,8 +908,8 @@ function draw(){
   const r=c&&read(c), name=c&&(r?.name||c.name), wel=h==='welcome'&&site.welcome, mem=h==='memorial', rul=h==='rules'&&site.rules, hue=c?.colour||site.colour, T=site.title||'TTS Underhive Campaigns';
   document.documentElement.style.setProperty('--c',hue);
   document.querySelector('meta[name=theme-color]')?.setAttribute('content',hue);
-  $('title').textContent=name||bk?.label||(wel?'Welcome':mem?'Memorial':rul?'Rules':T);
-  document.title=[sec?.title||m?.label||(c&&bk?.label),name||bk?.label||(wel?'Welcome':mem?'Memorial':rul?'Rules':''),T].filter(Boolean).join(' | ');
+  $('title').textContent=name||bk?.label||(wel?'Welcome':mem?'Memorial':rul?'N26 Rules':T);
+  document.title=[sec?.title||m?.label||(c&&bk?.label),name||bk?.label||(wel?'Welcome':mem?'Memorial':rul?'N26 Rules':''),T].filter(Boolean).join(' | ');
   const f=(c?[r]:site.campaigns.map(read)).filter(Boolean).map(x=>x.fetched).sort()[0];
   $('when').textContent=f&&!bk&&!wel&&!rul?' | Stats updated '+new Date(f).toLocaleString([], {dateStyle:'medium',timeStyle:'short'}):'';
   $('clock').hidden=!c; if(c) $('clock').textContent=clock(c); $('state').hidden=!!c; if(!c) state(); coming(c); // every page outside a campaign shows all campaigns' status
