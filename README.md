@@ -109,4 +109,6 @@ Open it once while online. After that the rules, events and last-loaded stats wo
 
 ## New versions of the site
 
-`index.html` and `sw.js` both carry a release number. When the one on GitHub is higher than the one a visitor has, their saved copy is replaced and the page reloads once by itself. Always upload those two files together. Edits to `data/site.json` and `data/rules.json` don't need any of this: they show on the next page load.
+`index.html` and `sw.js` both carry a release number. When the one on GitHub is higher than the one a visitor has, their saved copy is replaced and the page reloads once by itself, at the same spot. The site checks when it opens and whenever someone comes back to it, at most once a minute. Always upload those two files together.
+
+Edits to the files in `data/` show on the next page load without any of this. To make them show in apps that are already open too, raise the release number in both files.

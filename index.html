@@ -13,7 +13,7 @@
 <meta property="og:image:alt" content="An underhive city in pixel art, under the site's name">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="version" content="202612241814">
+<meta name="version" content="202612241823">
 <meta name="theme-color" content="#857a66">
 <link rel="manifest" href="manifest.json">
 <link rel="icon" type="image/png" href="images/icon-192.png">
@@ -979,7 +979,8 @@ matchMedia('(max-width:640px)').addEventListener('change',()=>{menuOpen(false);i
 addEventListener('hashchange',()=>{if(site){draw();land()}});
 const text=f=>fetch(f,{cache:'no-cache'}).then(r=>{if(!r.ok) throw new Error(f);return r.text()});
 // ---- New versions of the site itself. Each release carries a higher number in <meta name="version"> and in sw.js.
-// When GitHub has a higher one, the phone's saved copy is replaced; at page load the page then reloads once to show it.
+// When GitHub has a higher one, the phone's saved copy is replaced and the page reloads once to show it, at the same spot.
+// It looks at page load and whenever somebody comes back to the page, at most once a minute. If the check fails, nothing happens.
 const mine_v=+document.querySelector('meta[name=version]').content;
 async function newVersion(){
   try{
@@ -993,11 +994,21 @@ async function newVersion(){
     return v;
   }catch{return 0}
 }
+let looked=0;
 async function updateSite(){
+  if(!navigator.onLine||Date.now()-looked<6e4) return;looked=Date.now();
   const v=await newVersion(); if(!v) return;
-  try{if(sessionStorage.getItem('version')===String(v)) return;sessionStorage.setItem('version',v)}catch{return} // never loop
+  try{ // never loop: the same version gets one reload a minute at most
+    const was=JSON.parse(sessionStorage.getItem('version'));if(was?.v===v&&Date.now()-was.at<6e4) return;
+    sessionStorage.setItem('version',JSON.stringify({v,at:Date.now()}));sessionStorage.setItem('place',JSON.stringify({hash:location.hash,y:scrollY}));
+  }catch{return}
   location.reload();
 }
+document.addEventListener('visibilitychange',()=>{if(!document.hidden) updateSite()});
+addEventListener('pageshow',e=>{if(e.persisted) updateSite()});
+addEventListener('online',updateSite);
+// Where the page was before it reloaded itself. Used once.
+function leftAt(){try{const p=JSON.parse(sessionStorage.getItem('place'));sessionStorage.removeItem('place');return p?.hash===location.hash?p.y:0}catch{return 0}}
 
 (async()=>{
   try{
@@ -1012,9 +1023,11 @@ async function updateSite(){
       const t=taped(c).sort((a,b)=>Date.parse(a.taken)-Date.parse(b.taken)).at(-1);
       if(t) for(const g of standings(t)) if(g.fighters&&Date.parse(t.taken)>=Date.parse(stats.gangs[g.id]?.fetched||0)) stats.gangs[g.id]={fetched:t.taken,fighters:g.fighters,games:t.battles?g.games:undefined}}
     draw();land();
+    const back=leftAt();if(back) scrollTo(0,back);const at=scrollY,on=location.hash;
     await Promise.all(site.campaigns.map(async c=>{if(await refresh(c)) ready.add(c.slug)}));
     for(const c of site.campaigns) for(const g of read(c)?.gangs||[]){const k=kept('mmg-'+g.id);if(k&&age(k)<=age(stats.gangs[g.id])) stats.gangs[g.id]=k} // rosters already on this device
-    draw();
+    const y=scrollY,to=at<back-1&&y===at&&on===location.hash?back:y; // back, if the page was still too short the first time
+    draw();if(scrollY!==to) scrollTo(0,to); // drawing again can move the page
   }catch(e){console.error(e);$('main').innerHTML=box('Campaigns','<div class="msg"><h2>The campaigns did not load</h2><p>Reload the page to try again.</p></div>')}
 })();
 // Installable app with offline pages. Hosts that don't allow this just carry on as a normal website.
