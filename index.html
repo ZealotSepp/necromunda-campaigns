@@ -13,7 +13,7 @@
 <meta property="og:image:alt" content="An underhive city in pixel art, under the site's name">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="version" content="202612240110">
+<meta name="version" content="202612240113">
 <meta name="theme-color" content="#857a66">
 <link rel="manifest" href="manifest.json">
 <link rel="icon" type="image/png" href="icon-192.png">
@@ -235,7 +235,7 @@ b small,.row>b small{letter-spacing:-.03em;word-spacing:normal}.row>b small{marg
 /* campaign bar: the countdown and the dates share the row evenly */
 @media(min-width:641px){.strip .wrap{gap:10px}#clock,#coming li{flex:1 1 0;display:grid;place-content:center;min-height:57px;padding:4px 8px;text-align:center;font-size:16px;white-space:nowrap}#coming:not([hidden]){display:contents}#clock[hidden]{display:none}.hub .row>b{white-space:nowrap}.hub .row>b small{font-size:13.5px}}
 @media(min-width:641px){#coming .first{order:-1}#clock,#coming li{white-space:normal;text-wrap:balance}}@media(max-width:640px){#coming{flex-wrap:wrap}#coming li:first-child{flex-basis:100%}}
-@container(min-width:641px) and (max-width:710px){.stand{font-size:13px}.stand td:first-child{min-width:108px}.stand th button{font-size:12.5px;letter-spacing:-.065em}}@media(min-width:641px) and (max-width:1000px){#clock,#coming li{font-size:14px;letter-spacing:-.04em}aside{top:104px;max-height:calc(100vh - 120px)}}
+@container(min-width:641px) and (max-width:760px){.stand{font-size:12.5px}.stand td:first-child{min-width:104px}.stand th button{font-size:12px;letter-spacing:-.075em}.stand th:not(:first-child),.stand td:not(:first-child){padding-inline:2px}.stand th:last-child,.stand td:last-child{padding-right:8px}}@media(min-width:641px) and (max-width:1000px){#clock,#coming li{font-size:14px;letter-spacing:-.04em}aside{top:104px;max-height:calc(100vh - 120px)}}
 @media(max-width:400px){.row h2{font-size:17px}.row>b{font-size:24px}.row>b small{font-size:12px}.held{font-size:13.5px;letter-spacing:-.04em}.fight td,.fight th{padding-inline:7px}.fight td:first-child,.fight th:first-child{padding-left:12px;min-width:120px}#coming li{padding-inline:4px;font-size:12.5px;letter-spacing:-.05em}#clock{padding-inline:11px;font-size:14px}.row{padding-inline:12px;gap:12px}.scr .b{font-size:12px;padding-inline:9px;letter-spacing:-.05em}}
 .screen{border:3px double var(--tile)}.screen::after{background:linear-gradient(160deg,#ffffff12,transparent 34%)}
 </style>
@@ -251,7 +251,7 @@ const count=(n,w)=>num(n)+' '+w+(n===1?'':'s');
 const web=u=>/^https:\/\//.test(u||'')?u:'#campaigns';
 let site, books=[], stats={campaigns:{},gangs:{}}, sort={k:'rating',d:-1};
 
-const cols=[['name','Gang'],['rating','Rating'],['wealth','Wealth'],['credits','Credits'],['rep','Reputation'],['terr','Territories'],['games','Games'],['wins','Wins'],['losses','Losses'],['draws','Draws'],['ooa','OoA'],['dead','Dead/Ret.']];
+const cols=[['name','Gang'],['rating','Rating'],['wealth','Wealth'],['credits','Credits'],['rep','Reputation'],['terr','Territories'],['games','Games'],['wins','Wins'],['losses','Losses'],['draws','Draws'],['size','Gang size'],['ooa','OoA'],['dead','Dead/Ret.']];
 
 // Turn Munda Manager's campaign feed into one row per gang
 function read(c){
@@ -521,17 +521,17 @@ function memorial(c){ // one campaign, or every campaign without c
 function gangs(c,r){
   if(!r?.gangs.length){$('main').innerHTML=box('Gangs','<div class="msg"><h2>No gangs yet</h2><p>Gangs show up here once they have joined this campaign on Munda Manager.</p></div>');return}
   const {k,d}=sort, v=compare(c,r), mid=own(c,r)?.id, gone=v.at?[]:lost(c);
-  // Out of actions and losses are counted from rosters: the recorded ones, or for Now the newest this device has.
-  const full_=v.list.map(g=>{const f=v.at?g.fighters:stats.gangs[g.id]?.fighters;return {...g,ooa:f?f.reduce((n,x)=>n+x.kills,0):null,dead:v.at?(f||[]).filter(x=>x.is.includes('killed')||x.is.includes('retired')).length:f?gone.filter(x=>x.gid===g.id).length:null}});
+  // Gang size, out of actions and losses are counted from rosters: the recorded ones, or for Now the newest this device has.
+  const full_=v.list.map(g=>{const f=v.at?g.fighters:stats.gangs[g.id]?.fighters;return {...g,size:f?f.filter(x=>!x.vehicle&&!x.is.includes('killed')&&!x.is.includes('retired')).length:null,ooa:f?f.reduce((n,x)=>n+x.kills,0):null,dead:v.at?(f||[]).filter(x=>x.is.includes('killed')||x.is.includes('retired')).length:f?gone.filter(x=>x.gid===g.id).length:null}});
   const old=v.at?'':toll(r).at, rows=full_.sort((a,b)=>(k==='name'?a.name.localeCompare(b.name):(a[k]??-1)-(b[k]??-1))*d||b.rating-a.rating||a.name.localeCompare(b.name));
-  const short={rep:'Rep',terr:'Terr.'}, full=!mid&&!archived(c)&&ours().length>=MINE;
+  const short={rep:'Rep',terr:'Terr.',size:'Size'}, full=!mid&&!archived(c)&&ours().length>=MINE;
   const was=g=>v.was?.find(x=>x.id===g.id), left=(v.was||[]).filter(o=>!v.list.some(g=>g.id===o.id)).map(g=>g.name);
   const told=[v.at?`These are the standings recorded for ${v.at.name} on ${when(v.at.taken)}.`:'',
     v.was?differs(v.list,v.was)?`Changes are since ${v.from.name}, recorded ${when(v.from.taken)}. Arrows are places gained or lost by rating.`:`Nothing has changed since ${v.from.name}, recorded ${when(v.from.taken)}.`:v.at?'Nothing was recorded before this, so there are no changes to show.':'',
     left.length?`No longer in the campaign: ${list(left)}.`:''].filter(Boolean).join(' ');
   $('main').innerHTML=box('Gangs',`<div class="picks">${v.t.length?`<div class="pick on"><label for="asof">Standings</label><select id="asof"><option value="">Now</option>${[...v.t].reverse().map(x=>`<option${x===v.at?' selected':''}>${esc(x.name)}</option>`).join('')}</select></div>`:''}${c.myGang===false?'':`<div class="pick on"><label for="mg">My gang</label><select id="mg"${full?' disabled title="Unlink a gang in another campaign first"':''}><option value="">${full?`${MINE} linked already`:'Not picked'}</option>${[...r.gangs].sort((a,b)=>a.name.localeCompare(b.name)).map(g=>`<option value="${esc(g.id)}"${g.id===mid?' selected':''}>${esc(g.name)}</option>`).join('')}</select></div>`}<div class="pick on by"><label for="by">Sort by</label><select id="by">${cols.map(([i,l])=>`<option value="${i}"${i===k?' selected':''}>${l}</option>`).join('')}</select></div></div>
   <div class="scroll"><table class="stand"><thead><tr>${cols.map(([i,l])=>`<th scope="col"${i===k?` aria-sort="${d<0?'descending':'ascending'}"`:''}><button id="s-${i}" data-k="${i}" title="Sort by ${i==='ooa'?l:l.toLowerCase()}">${short[i]||l}</button></th>`).join('')}</tr></thead><tbody>${rows.map(g=>`<tr${g.id===mid?' class="me"':''}><td><a href="${MM}/gang/${encodeURIComponent(g.id)}" ${ext}><span class="chip" style="background:${g.colour}"></span>${esc(g.name)}</a>${moved(v,g)}${g.id===mid?YOU:''}<small>${esc(g.type)}, ${esc(g.player)}</small><small>${esc(zone(g.player,c))}</small></td>${cols.slice(1).map(([i,l])=>`<td data-l="${l}">${g[i]===null?'–':num(g[i])}${MOVES.includes(i)&&was(g)?shift(g[i]-was(g)[i]):''}</td>`).join('')}</tr>`).join('')}</tbody></table></div>
-  ${told?`<p class="note">${esc(told)}</p>`:''}<p class="note">Choose a gang to open its Munda Manager page. OoA is how many enemies its gangers took out of action.${old?` OoA and Dead/Ret. are counted from saved rosters, the oldest from ${esc(when(old))}.`:''}${r.capped?' Games, wins, losses and draws count the latest 100 logged battles.':''}</p>`);
+  ${told?`<p class="note">${esc(told)}</p>`:''}<p class="note">Choose a gang to open its Munda Manager page. Size is how many gangers it has, without the dead and the retired. OoA is how many enemies they took out of action.${old?` Size, OoA and Dead/Ret. are counted from saved rosters, the oldest from ${esc(when(old))}.`:''}${r.capped?' Games, wins, losses and draws count the latest 100 logged battles.':''}</p>`);
 }
 // ---- Gangers: every fighter in the campaign, one gang at a time
 const RANK=['Leader','Champion','Ganger','Prospect','Juve','Brute','Pet','Crew'];
