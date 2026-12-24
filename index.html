@@ -13,7 +13,7 @@
 <meta property="og:image:alt" content="An underhive city in pixel art, under the site's name">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="version" content="202612240119">
+<meta name="version" content="202612240120">
 <meta name="theme-color" content="#857a66">
 <link rel="manifest" href="manifest.json">
 <link rel="icon" type="image/png" href="icon-192.png">
@@ -251,7 +251,7 @@ const count=(n,w)=>num(n)+' '+w+(n===1?'':'s');
 const web=u=>/^https:\/\//.test(u||'')?u:'#campaigns';
 let site, books=[], stats={campaigns:{},gangs:{}}, sort={k:'rating',d:-1};
 
-const cols=[['name','Gang'],['rating','Rating'],['wealth','Wealth'],['credits','Credits'],['rep','Reputation'],['terr','Territories'],['games','Games'],['wins','W/L/D'],['size','Gang size'],['ooa','OoA'],['dead','Dead/Ret.']];
+const cols=[['name','Gang'],['rating','Rating'],['wealth','Wealth'],['credits','Credits'],['rep','Reputation'],['terr','Territories'],['size','Gang size'],['games','Games'],['wins','W/L/D'],['ooa','OoA'],['dead','Dead/Ret.']];
 
 // Turn Munda Manager's campaign feed into one row per gang
 function read(c){
