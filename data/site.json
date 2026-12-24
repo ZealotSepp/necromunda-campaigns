@@ -1,6 +1,7 @@
 {
   "title": "TTS Underhive Campaigns",
   "refreshMinutes": 30,
+  "rosterHours": 6,
   "colour": "#857a66",
   "news": [],
   "signup": "https://docs.google.com/spreadsheets/d/1N1JQxFf4F2h7kbznIM38HafADL31PDFCMVRYu5pYStw/edit?usp=drivesdk",
@@ -148,9 +149,9 @@
       "view": "gangs"
     },
     {
-      "label": "Gangers",
-      "note": "Rating, XP and out of actions, gang by gang.",
-      "view": "gangers"
+      "label": "Memorial",
+      "note": "The dead and the retired of this campaign.",
+      "view": "memorial"
     },
     {
       "label": "Battles",

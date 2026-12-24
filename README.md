@@ -19,7 +19,9 @@ To edit on GitHub: open the file, click the pencil, make the change, click **Com
 
 ## How stats update
 
-When someone opens the site, their browser asks Munda Manager for the campaign numbers, then keeps the answer for 30 minutes before asking again. On the Gangers page it asks only for the gang they pick. A visitor never sends more than 9 requests a minute; Munda Manager's limit is 10. To change the wait, edit `refreshMinutes` in `data/site.json`.
+When someone opens the site, their browser asks Munda Manager for the campaign numbers, then keeps the answer for 30 minutes before asking again. A visitor never sends more than 9 requests a minute; Munda Manager's limit is 10. To change the wait, edit `refreshMinutes` in `data/site.json`.
+
+Rosters load only on an active campaign's Gangs page, once the campaign's own numbers are in: one gang at a time, the visitor's own gang first, with the table updating as each arrives. Twelve gangs take a minute or two. A roster less than 6 hours old isn't asked for again (`rosterHours` in `data/site.json`), and each gang is asked for at most once a visit. Loading pauses when they leave the page and stops if Munda Manager refuses. Until then the site uses the newest rosters it has: the ones saved on the visitor's device, the latest recording in `data/history.json`, or `data/data.json`. OoA/GP divides a recorded roster by the games played in that recording, and a live one by today's games.
 
 ## Common edits in data/site.json
 
@@ -29,9 +31,9 @@ When someone opens the site, their browser asks Munda Manager for the campaign n
 
     "now": { "phase": "Downtime", "ends": "2027-01-03" }
 
-**Set Deaths/Retired by hand.** Add `"gone": 9` to a campaign. Without it, the site counts killed and retired gangers from the rosters. The Gangers page always counts one gang at a time, so it doesn't use this number.
+**Set Deaths/Retired by hand.** Add `"gone": 9` to a campaign. Without it, the site counts killed and retired gangers from the rosters. The number on the Memorial tile uses it when it is higher than the number of gangers listed.
 
-**Mark a retired ganger as dead.** Add their name to `"died"` on the campaign, for example `"died": ["Angel Face", "Ray Demption"]`. Use it when Munda Manager has somebody as retired who was really killed. It changes the Memorial and the Gangers page, not the totals. Leave off notes in brackets such as "(RIP)".
+**Mark a retired ganger as dead.** Add their name to `"died"` on the campaign, for example `"died": ["Angel Face", "Ray Demption"]`. Use it when Munda Manager has somebody as retired who was really killed. It changes the Memorial, not the totals. Leave off notes in brackets such as "(RIP)".
 
 **Time zone label.** `"zone": "NA"` on a campaign adds "NA Timezones" to its card on the home page and "(NA)" to its name in the status bars and the side menu. It also gives the campaign its own "Sign up (NA)" button on the Welcome page. `"All"` shows on the card only. Leave it out for no label.
 
@@ -51,11 +53,11 @@ When someone opens the site, their browser asks Munda Manager for the campaign n
 
 **Cycle changes.** The Gangs page reads `data/history.json` and shows what each gang gained or lost since the recording before. Nothing to set up: upload the new `history.json` to the `data` folder after recording a cycle and it appears. A cycle that was never recorded is skipped, and the page says which one it is comparing with. `"recordFrom": "Downtime"` on a campaign makes that its first recording: earlier ones are left out of Standings and the recorder no longer offers them, but the Memorial still reads any already in `data/history.json`.
 
-**Memorial.** Lists everyone killed or retired, from the recordings in `data/history.json` and any newer rosters. It fills itself in. The bar that opens it stays hidden until there is somebody to list. A ganger deleted before a recording was made can't be listed, only counted with `gone`. "By Cycle 3" means no earlier recording exists to say exactly when. Gangers are matched between recordings by id; where a recording has no ids, by name, type and numbers.
+**Memorial.** Lists everyone killed or retired, from the recordings in `data/history.json` and any newer rosters. It fills itself in. Its tile is on every campaign's main page, second after Gangs, with the number of dead and retired, even when that is 0. The tile comes from `menu` in `data/site.json`. A ganger deleted before a recording was made can't be listed, only counted with `gone`. "By Cycle 3" means no earlier recording exists to say exactly when. Gangers are matched between recordings by id; where a recording has no ids, by name, type and numbers.
 
-**Ganger links.** Pressing anywhere in a ganger's box on the Gangers and Memorial pages opens their Munda Manager page. A gang's box on the Gangs page opens the gang's. If the ganger's id isn't known, as in the Post-Rebellion Cycle 3 recording, it opens their gang's page instead. Munda Manager may ask visitors to sign in.
+**Ganger links.** Pressing anywhere in a ganger's box on the Memorial opens their Munda Manager page. A gang's box on the Gangs page opens the gang's. If the ganger's id isn't known, as in the Post-Rebellion Cycle 3 recording, it opens their gang's page instead. Munda Manager may ask visitors to sign in.
 
-**My gang.** A player can pick their gang in the "My gang" list on the Gangs page, or press "This is my gang" on the Gangers page. It is highlighted across that campaign, and the "My gangs" tab at the bottom of every page pulls up a tile for each of their gangs, in the campaign's colour, with its numbers and buttons to its row on the Gangs page, its gangers and its Munda Manager page. Until they pick one, the tab tells them to go to their campaign. It is hidden when no active campaign lets them pick. Choose "Pick your gang", or press the button again, to undo it. One gang per campaign, three at most. It is saved only on their device. To turn it off for a campaign, add `"myGang": false` to it.
+**My gang.** A player can pick their gang in the "My gang" list on the Gangs page. It is highlighted across that campaign, and the "My gangs" tab at the bottom of every page pulls up a tile for each of their gangs, in the campaign's colour, with its numbers and buttons to its row on the Gangs page and its Munda Manager page. Until they pick one, the tab tells them to go to their campaign. It is hidden when no active campaign lets them pick. Choose "Pick your gang" to undo it. One gang per campaign, three at most. It is saved only on their device. To turn it off for a campaign, add `"myGang": false` to it.
 
 **Post-Cycle column.** The wording is under `schedule` › `postCycle` in `data/site.json`: `default` covers every phase without its own line. `note` is the line under the table. `"postCycle": true` on a campaign shows the column.
 
