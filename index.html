@@ -13,7 +13,7 @@
 <meta property="og:image:alt" content="An underhive city in pixel art, under the site's name">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="version" content="202612240401">
+<meta name="version" content="202612240416">
 <meta name="theme-color" content="#857a66">
 <link rel="manifest" href="manifest.json">
 <link rel="icon" type="image/png" href="icon-192.png">
@@ -881,6 +881,7 @@ document.addEventListener('click',e=>{if(flagUp&&e.target.isConnected&&!$('flag'
 addEventListener('keydown',e=>{if(e.key==='Escape'&&flagUp){pull(false);$('ftab')?.focus()}});
 const views={memorial,gangs,gangers,battles,territories,schedule};
 // Sidebar: only the campaign you are in is open. Sections of a rulebook or guide are in the dropdown on its own pages.
+const zoneName=c=>(c.short||c.name)+(c.zone&&c.zone!=='All'?` (${c.zone})`:''); // "Vigil (NA)", in the side menu and the status bars
 function side(c,r,h,bk,pre){
   const cur=x=>h===x?' aria-current="page"':'';
   const list=(x,ms,p)=>{let was='';return ms.map(m=>{
@@ -890,10 +891,10 @@ function side(c,r,h,bk,pre){
   const own_=x=>{const a=menu(x),i=a.findLastIndex(m=>m.view);if(fallen(x)) a.splice(i+1,0,{label:'Memorial',view:'memorial'});return a};
   $('side').innerHTML='<nav aria-label="Site"><ul class="tree"><li'+tint()+'><a href="#campaigns"'+(c||bk||h==='welcome'||h==='memorial'||h==='rules'?'':' aria-current="page"')+'>Home</a><ul>'+
     list(null,top,'')+'</ul></li></ul>'+[['Campaigns','cg',site.campaigns.filter(x=>!archived(x))],['Campaign Archive','ca',site.campaigns.filter(archived)]].map(([t,id,l])=>l.length?`<p class="group" id="${id}">${t}</p><ul class="tree" aria-labelledby="${id}">`+
-    l.map(x=>`<li${tint(x)}${x===c?' class="open"':''}><a href="#${esc(x.slug)}"${cur(x.slug)}><span class="chip"></span>${esc(x.short||x.name)}</a>${x===c?'<ul>'+list(x,own_(x),x.slug+'-')+'</ul>':''}</li>`).join('')+'</ul>':'').join('')+'</nav>';
+    l.map(x=>`<li${tint(x)}${x===c?' class="open"':''}><a href="#${esc(x.slug)}"${cur(x.slug)}><span class="chip"></span>${esc(zoneName(x))}</a>${x===c?'<ul>'+list(x,own_(x),x.slug+'-')+'</ul>':''}</li>`).join('')+'</ul>':'').join('')+'</nav>';
 }
 let shown,last;
-const state=()=>{$('state').innerHTML=site.campaigns.filter(c=>!archived(c)).map(c=>`<li${tint(c)}><a class="at" href="#${esc(c.slug)}">${esc(c.short||c.name)}${c.zone&&c.zone!=='All'?` (${esc(c.zone)})`:''}</a><span><b>${esc(status(c))}</b>${hailTag(c,'su')}</span></li>`).join('');bar()};
+const state=()=>{$('state').innerHTML=site.campaigns.filter(c=>!archived(c)).map(c=>`<li${tint(c)}><a class="at" href="#${esc(c.slug)}">${esc(zoneName(c))}</a><span><b>${esc(status(c))}</b>${hailTag(c,'su')}</span></li>`).join('');bar()};
 const bar=()=>document.documentElement.style.setProperty('--state',($('state').hidden?$('coming').hidden?-8:$('coming').offsetHeight:$('state').offsetHeight)+8+'px'); // phones: this row scrolls away, the menu stays
 let tick='';const beat=()=>site.campaigns.map(c=>status(c)+signup(c)+archived(c)).join(); // redraw when a phase or the sign-up window ends
 setInterval(()=>{if(!site) return;if(shown){$('clock').textContent=clock(shown);coming(shown)}const b=beat();if(tick&&b!==tick&&document.activeElement?.id!=='q') draw();tick=b},1e4); // display only, no requests
