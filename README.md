@@ -35,7 +35,7 @@ When someone opens the site, their browser asks Munda Manager for the campaign n
 
 **Rules page.** The tiles are the `rules` list in `site.json`: `label`, `note`, `url`, and an optional `icon`. When a new FAQ comes out, change its `url` and `note` there.
 
-**Territory map.** It sits at the top of a campaign's Territories page. `maps.json` holds each campaign's layout: for every hex its column, its row, and the first 8 characters of the territory's Munda Manager id. Names, owners and colours come from the live stats, so the map keeps itself up to date. A campaign with no layout shows no map, and a territory missing from the layout is named under the map.
+**Territory map.** It sits on the campaign's main page, beside the vox-log. On phones and narrow screens the vox-log comes first and the map goes below it. `maps.json` holds each campaign's layout: for every hex its column, its row, and the first 8 characters of the territory's Munda Manager id. Names, owners and colours come from the live stats, so the map keeps itself up to date. A campaign with no layout shows no map and gives the vox-log the full width, and a territory missing from the layout is named under the map.
 
 **Campaign Start** in a campaign's top bar is the day lists are due, or the first day of Cycle 1 if there is no list deadline.
 

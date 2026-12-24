@@ -13,7 +13,7 @@
 <meta property="og:image:alt" content="An underhive city in pixel art, under the site's name">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="version" content="202612240120">
+<meta name="version" content="202612240145">
 <meta name="theme-color" content="#857a66">
 <link rel="manifest" href="manifest.json">
 <link rel="icon" type="image/png" href="icon-192.png">
@@ -73,6 +73,10 @@ aside{display:none}.menu-open aside{display:block;position:fixed;z-index:6;inset
 .box{margin-bottom:30px}
 .bar{font-size:26px;margin-bottom:14px}
 .hub{display:grid;gap:clamp(18px,2.4vw,26px)}@container(min-width:720px){.hub .rows{grid-template-columns:repeat(auto-fit,minmax(210px,1fr))}.hub .row{height:100%;grid-template-columns:48px minmax(0,1fr);align-content:start;align-items:start;padding:16px 18px}.hub .row>b{grid-column:2;align-self:end}}
+/* campaign page: vox-log and territory map side by side, the log scrolling inside the map's height; one above the other when there isn't room for readable hex names */
+.duo{display:grid;gap:clamp(18px,2.4vw,26px)}.duo .screen,.duo .box{margin:0}.tmap .bar{font-size:22px;margin:2px 4px 10px}.tmap .note{margin:10px 4px 0}
+@container(min-width:900px){.duo{grid-template-columns:minmax(0,1fr) minmax(0,1.95fr);gap:16px}.duo .log{position:relative}.duo .screen{position:absolute;inset:0;display:flex;flex-direction:column;padding:14px 6px 12px 14px;font-size:19px}.duo .tmap{padding:12px 8px;height:100%}}
+.duo .news{flex:1;min-height:0;overflow-y:auto;scrollbar-width:thin;scrollbar-color:var(--tile) transparent}@container(max-width:500px){.hl{display:none}}
 /* campaign cards: a flat field of the campaign's own colour */
 .cards{display:grid;gap:12px;grid-template-columns:minmax(0,1fr)}@container(min-width:680px){.cards,.pair .rows{grid-template-columns:1fr 1fr}.pair .row{height:100%}}.old{margin-top:30px}.cards>li{container-type:inline-size}
 .card{position:relative;display:flex;flex-direction:column;gap:14px;height:100%;padding:18px;background:var(--panel);color:var(--ink);transition:background .15s}
@@ -201,10 +205,10 @@ h1,h2,h3,b,.jump{letter-spacing:-.045em;word-spacing:-.12em}h1{font-size:clamp(2
 .tmap{padding:14px;background:var(--panel);border:1px solid var(--line)}.tmap svg{display:block;width:100%;max-width:900px;height:auto;margin:0 auto}
 .hv rect{fill:color-mix(in srgb,var(--tile) 9%,transparent)}.lt rect{fill:color-mix(in srgb,var(--tile) 55%,transparent)}.gd{fill:color-mix(in srgb,var(--tile) 16%,#0b0a08)}.sm{fill:#3f7a37}
 .hx{cursor:pointer}.hx path{fill:color-mix(in srgb,var(--g) 46%,#0b0c0b);stroke:var(--g);stroke-width:4}.hx.dk path{fill:var(--g);stroke:color-mix(in srgb,var(--g) 58%,#fff)}.hx.no path{fill:#0b0c0bcc;stroke:var(--dim);stroke-width:2;stroke-dasharray:6 5}
-.hx text{font:600 11.5px var(--mono);letter-spacing:-.05em;text-anchor:middle;fill:#fff;paint-order:stroke;stroke:#000;stroke-width:3px;stroke-linejoin:round;pointer-events:none}.hx:hover path{filter:brightness(1.3)}.hx.mine path{stroke:#fff;stroke-width:5}.hx.off{opacity:.16}.hx.at path{stroke:#fff;stroke-width:6;stroke-dasharray:none}
+.hl .lw{font-size:19px}.hl{font:22px VT323,"Arial Narrow",Arial,sans-serif;text-anchor:middle;fill:#fff;paint-order:stroke;stroke:#000;stroke-width:3px;stroke-linejoin:round;pointer-events:none}.hx:hover path{filter:brightness(1.3)}.hx.mine path{stroke:#fff;stroke-width:5}.hx.off,.hl.off{opacity:.16}.hx.at path{stroke:#fff;stroke-width:6;stroke-dasharray:none}
 .tell{margin:12px 0;text-align:center;color:var(--dim)}.tell:empty{margin:0 0 12px}.tell b{color:var(--ink)}.tell .holder{display:inline;margin-left:2px}
 .keys{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,250px),1fr));gap:0 18px;max-width:900px;margin:0 auto;padding-top:8px;border-top:1px dashed var(--line)}.keys button{display:flex;align-items:center;min-height:34px;padding:4px 8px;border:0;background:none;color:var(--ink);font:400 14px/1.3 var(--mono);letter-spacing:-.04em;text-align:left;cursor:pointer}.keys b{margin-left:auto;padding-left:10px;color:var(--dim)}.keys button:hover{background:var(--lift)}.keys [aria-pressed=true]{background:var(--lift);box-shadow:inset 0 0 0 1px var(--tile)}.keys [aria-pressed=true] b{color:var(--ink)}
-@media(max-width:640px){.tmap{padding:10px 6px}.hx text{display:none}.hx path{stroke-width:6}.keys button{min-height:42px}}
+@media(max-width:640px){.tmap{padding:10px 6px}.hl{display:none}.hx path{stroke-width:6}.keys button{min-height:42px}}
 /* cycle changes */
 .d{font-weight:600;font-size:13px;white-space:nowrap}td .up{color:#8fdc9a}td .dn{color:#ff9d8f}
 /* rules page */
@@ -454,14 +458,18 @@ function chart(c,r){
   if(!r.gangs.some(g=>g.id===show_)) show_='';
   const land=new Map(r.lands.map(t=>[t.id.slice(0,8),t])),my=own(c,r)?.id,hue=id=>r.gangs.find(g=>g.id===id)?.colour||'#888888',on=new Set(m.map(h=>h[2]));
   const wrap=n=>{const o=[];for(const w of n.split(' ')) o.length&&(o.at(-1)+' '+w).length<=9?o[o.length-1]+=' '+w:o.push(w);return o};
-  const cell=([q,k,id])=>{const t=land.get(id);if(!t) return '';const [x,y]=hexAt(q,k),g=t.owning_gangs?.[0],h=g&&hue(g.id),dark=h&&lum(h)<.035,L=wrap(t.name);
-    return `<g class="hx${g?'':' no'}${dark?' dk':''}${g&&g.id===my?' mine':''}${show_&&g?.id!==show_?' off':''}${spot===t.id?' at':''}" data-t="${esc(t.id)}"${h?` style="--g:#${six(h)}"`:''}><path d="${hexd(x,y,42)}"/><text x="${x}" y="${y-(L.length-1)*6.5+4}">${L.map((w,i)=>`<tspan x="${x}" dy="${i?13:0}">${esc(w)}</tspan>`).join('')}</text></g>`};
+  const cell=([q,k,id])=>{const t=land.get(id);if(!t) return '';const [x,y]=hexAt(q,k),g=t.owning_gangs?.[0],h=g&&hue(g.id),dark=h&&lum(h)<.035;
+    return `<g class="hx${g?'':' no'}${dark?' dk':''}${g&&g.id===my?' mine':''}${show_&&g?.id!==show_?' off':''}${spot===t.id?' at':''}" data-t="${esc(t.id)}"${h?` style="--g:#${six(h)}"`:''}><path d="${hexd(x,y,42)}"/></g>`};
+  // names go on top of every hex, so a neighbour never covers one
+  const label=([q,k,id])=>{const t=land.get(id);if(!t) return '';const [x,y]=hexAt(q,k),L=wrap(t.name),n=L.length,d=n>2?16:18;
+    return `<text class="hl${show_&&t.owning_gangs?.[0]?.id!==show_?' off':''}" x="${x}" y="${y-(n-1)*d/2+6}">${L.map((w,i)=>`<tspan x="${x}" dy="${i?d:0}"${n>2||w.length>11?' class="lw"':''}>${esc(w)}</tspan>`).join('')}</text>`};
   const t=r.lands.find(t=>t.id===spot),gs=r.gangs.map(g=>({g,n:r.lands.filter(t=>t.owning_gangs?.some(o=>o.id===g.id)).length})).filter(x=>x.n).sort((a,b)=>b.n-a.n||a.g.name.localeCompare(b.g.name)),off=r.lands.filter(t=>!on.has(t.id.slice(0,8)));
   const tell=t?`<b>${esc(t.name)}</b> ${t.owning_gangs?.length?'held by '+t.owning_gangs.map(g=>held_(g,hue(g.id))).join(' '):'is unclaimed'}`:'';
-  return box('Territory Map',`<div class="tmap"><svg viewBox="0 0 974 1000" role="img" aria-label="Map of who holds each territory. The same list is in the table below.">${backdrop()}${m.map(cell).join('')}</svg><p class="tell" role="status">${tell}</p><div class="keys">${gs.map(({g,n})=>`<button type="button" data-hold="${esc(g.id)}" aria-pressed="${show_===g.id}"><span class="chip" style="background:${g.colour}"></span><span style="color:${letters(g.colour)}">${esc(g.name)}</span><b>${n}</b></button>`).join('')}</div></div>${off.length?`<p class="note">Not on the map yet: ${esc(list(off.map(t=>t.name)))}.</p>`:''}`,'maps');
+  return `<section class="box maps"><div class="tmap"><h2 class="bar">Territory Map</h2><svg viewBox="26 0 912 1000" role="img" aria-label="Map of who holds each territory. The same list is on the Territories page.">${backdrop()}${m.map(cell).join('')}${m.map(label).join('')}</svg><p class="tell" role="status">${tell}</p><div class="keys">${gs.map(({g,n})=>`<button type="button" data-hold="${esc(g.id)}" aria-pressed="${show_===g.id}"><span class="chip" style="background:${g.colour}"></span><span style="color:${letters(g.colour)}">${esc(g.name)}</span><b>${n}</b></button>`).join('')}</div>${off.length?`<p class="note">Not on the map yet: ${esc(list(off.map(t=>t.name)))}.</p>`:''}</div></section>`;
 }
 function hub(c,r){
-  $('main').innerHTML=`<div class="hub"><div>${rows(c,menu(c),r)}${membar(fallen(c),c.slug+'-memorial','The dead and the retired of this campaign.')}</div>${news(c)}</div>`;
+  const m=r?chart(c,r):''; // the map sits beside the vox-log; without one the log has the full width
+  $('main').innerHTML=`<div class="hub"><div>${rows(c,menu(c),r)}${membar(fallen(c),c.slug+'-memorial','The dead and the retired of this campaign.')}</div>${m?`<div class="duo"><div class="log">${news(c).replace('class="news"','class="news" tabindex="0"')}</div>${m}</div>`:news(c)}</div>`;
 }
 // ---- Cycle changes, from the recordings in history.json (made with record.html).
 let past={},asof={};
@@ -653,7 +661,7 @@ function territories(c,r){
   const holder=g=>held_(g,hue(g.id));
   const az=(a,b)=>String(a.name).localeCompare(String(b.name)), holds=t=>t.owning_gangs?.[0]?.name;
   const order=(a,b)=>!tsort?az(a,b):!holds(a)-!holds(b)||String(holds(a)).localeCompare(String(holds(b)))||az(a,b); // unclaimed last
-  $('main').innerHTML=chart(c,r)+box('Territories',`<div class="pick on"><label for="ts">Sort by</label><select id="ts"><option value="">Territory</option><option value="gang"${tsort?' selected':''}>Held by</option></select></div><table class="held"><thead><tr><th scope="col">Territory</th><th scope="col">Held by</th><th scope="col">Status</th></tr></thead><tbody>${[...r.lands].sort(order).map(t=>{
+  $('main').innerHTML=box('Territories',`<div class="pick on"><label for="ts">Sort by</label><select id="ts"><option value="">Territory</option><option value="gang"${tsort?' selected':''}>Held by</option></select></div><table class="held"><thead><tr><th scope="col">Territory</th><th scope="col">Held by</th><th scope="col">Status</th></tr></thead><tbody>${[...r.lands].sort(order).map(t=>{
     const by=t.owning_gangs||[], st=staked.has(t.id)?'Staked':by.length?'Owned':'Unclaimed';
     return `<tr${my&&by.some(g=>g.id===my.id)?' class="me"':''}><td>${esc(t.name)}</td><td${by.length?'':' class="free"'}>${by.length?by.map(holder).join(''):'Unclaimed'}</td><td><span class="st ${st}">${st}</span></td></tr>`}).join('')}</tbody></table>`);
 }

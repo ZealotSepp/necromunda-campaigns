@@ -14,7 +14,7 @@
       {
        "ol": [
         {
-         "t": "As per the CRB. Factions with journals may roll on their territory tables."
+         "t": "As per the Core Rulebook (CRB). Factions with journals may roll on their territory tables."
         }
        ]
       },
@@ -60,7 +60,7 @@
          ]
         },
         {
-         "t": "Journal variant gangs may be variants themselves (not RAW).",
+         "t": "Journal variant gangs may be variants themselves (not rules as written (RAW)).",
          "sub": [
           {
            "t": "At Arbitrator’s discretion."
@@ -98,7 +98,7 @@
          ]
         },
         {
-         "t": "Directly from CRB - Take Backs & Changing One’s Mind:",
+         "t": "Directly from Core Rulebook (CRB) - Take Backs & Changing One’s Mind:",
          "sub": [
           {
            "t": "It is not uncommon for players of any game to second guess themselves occasionally, saying they are about to do something before immediately changing their mind. As a general rule, players should be tolerant of this in their opponents, as they will likely do it themselves!"
@@ -156,7 +156,7 @@
          "t": "No denials are allowed for this first round.",
          "sub": [
           {
-           "t": "Attempt to schedule ASAP, and alert the Arbitrator of potential issues."
+           "t": "Attempt to schedule as soon as possible (ASAP), and alert the Arbitrator of potential issues."
           },
           {
            "t": "This means higher rated gangs have the disadvantage of not choosing their opponent or the territory they fight over."
@@ -214,7 +214,7 @@
      "title": "Scenario Generation",
      "blocks": [
       {
-       "p": "Scenarios for battles will be rolled by the Arbitrator prior to the battle. In the event the players meet at their scheduled battle time before the Arbitrator can do this, they will roll it together per the Scenario Generation Rules outlined in the CRB, with the following exceptions:"
+       "p": "Scenarios for battles will be rolled by the Arbitrator prior to the battle. In the event the players meet at their scheduled battle time before the Arbitrator can do this, they will roll it together per the Scenario Generation Rules outlined in the Core Rulebook (CRB), with the following exceptions:"
       },
       {
        "h": "Auto-rerolls"
@@ -326,7 +326,7 @@
            "t": "If neither wants it, it is not rolled for."
           },
           {
-           "t": "If both want it, then roll for it on the visibility table from the CRB."
+           "t": "If both want it, then roll for it on the visibility table from the Core Rulebook (CRB)."
           },
           {
            "t": "If only one Player wants it, a roll off is made to determine whether visibility is to be used.",
@@ -363,12 +363,12 @@
      "title": "Handicap Ruling",
      "blocks": [
       {
-       "p": "RAW (Gang Rating) using the CRB and Most Wanted rules addition with the following exception:"
+       "p": "Rules as written (RAW) (Gang Rating) using the Core Rulebook (CRB) and Most Wanted rules addition with the following exception:"
       },
       {
        "ol": [
         {
-         "t": "The rating difference used to temporarily add Dramatis Personae to your gang may be split between multiple DP models equal to or less than your rating gap from your opponent."
+         "t": "The rating difference used to temporarily add Dramatis Personae (DP) to your gang may be split between multiple DP models equal to or less than your rating gap from your opponent."
         }
        ]
       }
@@ -429,7 +429,7 @@
       {
        "ol": [
         {
-         "t": "Downtime will follow RAW.",
+         "t": "Downtime will follow rules as written (RAW).",
          "sub": [
           {
            "t": "“All gangs gain 250 credits to spend on new equipment from their gang equipment list and/or recruit new models during this Cycle’s Post-cycle Sequence.”"
@@ -472,7 +472,7 @@
          "t": "Knockback does not “stack”."
         },
         {
-         "t": "Hand Weapon is not usable with a light weapon available (as per CRB). However, if the light weapon is Out of Ammo it is not available."
+         "t": "Hand Weapon is not usable with a light weapon available (as per Core Rulebook (CRB)). However, if the light weapon is Out of Ammo it is not available."
         },
         {
          "t": "Players may not buy equipment from other Players via the Player Market system that they would normally not be able to obtain via their equipment list or a trip to the Trading Post."
@@ -536,7 +536,7 @@
       {
        "ol": [
         {
-         "t": "At the end of the campaign I will assign RAW accolades as well as award homebrewed accolades such that every gang receives one.",
+         "t": "At the end of the campaign I will assign rules as written (RAW) accolades as well as award homebrewed accolades such that every gang receives one.",
          "sub": [
           {
            "t": "Performance and participation in the Narrative Events afford more opportunity to make these exciting and fun."
@@ -571,13 +571,13 @@
       {
        "ol": [
         {
-         "t": "If no default ruling is presented, whether here, in the CRB, or any supplemental material then:",
+         "t": "If no default ruling is presented, whether here, in the Core Rulebook (CRB), or any supplemental material then:",
          "sub": [
           {
            "t": "Players will attempt to come to an agreement."
           },
           {
-           "t": "Per RAW, if no agreement can be made, decide by a roll-off."
+           "t": "Per rules as written (RAW), if no agreement can be made, decide by a roll-off."
           }
          ]
         },
@@ -807,7 +807,7 @@
       {
        "ol": [
         {
-         "t": "Standard Core Campaign, played RAW with the rulings listed here."
+         "t": "Standard Core Campaign, played rules as written (RAW) with the rulings listed here."
         },
         {
          "t": "Standard 1000 point start."
@@ -820,7 +820,7 @@
       {
        "ol": [
         {
-         "t": "N26 Core Rule Book, Gangs of the Underhive, Gangs of the Outlands, House of Blades, and House of Chains."
+         "t": "Necromunda 2026 (N26) Core Rulebook, Gangs of the Underhive, Gangs of the Outlands, House of Blades, House of Chains, and House of Iron."
         },
         {
          "t": "Journal territories and tactics are legal."
@@ -880,7 +880,7 @@
          "t": "Players should have access to the rules and be ready to look things up. First-timers are welcome."
         },
         {
-         "t": "Stay as close to the N26 rules as possible, and be lenient with your opponent where it applies."
+         "t": "Stay as close to the Necromunda 2026 (N26) rules as possible, and be lenient with your opponent where it applies."
         },
         {
          "t": "Pre-Measuring is allowed."
@@ -899,7 +899,7 @@
       {
        "ol": [
         {
-         "t": "Scenarios are generated per the CRB."
+         "t": "Scenarios are generated per the Core Rulebook (CRB)."
         },
         {
          "t": "They are rolled by an agreed upon player who is not part of the challenge. By default this is the Arbitrator."
@@ -921,7 +921,7 @@
          "t": "**Objective XP can be earned even on contested objectives.** This is a house rule.",
          "sub": [
           {
-           "t": "RAW, you must control the objective, meaning no enemy model is contesting it."
+           "t": "Rules as written (RAW), you must control the objective, meaning no enemy model is contesting it."
           }
          ]
         },
@@ -956,35 +956,6 @@
        "ol": [
         {
          "t": "Players can agree to any 36”x36” or 48”x48” battlefield."
-        }
-       ]
-      }
-     ]
-    },
-    {
-     "slug": "post-battle-reports",
-     "title": "Post-Battle Reports",
-     "blocks": [
-      {
-       "ol": [
-        {
-         "t": "A short narrative report, written from your gang’s perspective, earns +1XP for one of your models that took part.",
-         "sub": [
-          {
-           "t": "Prioritize models that have not had this bonus yet."
-          }
-         ]
-        },
-        {
-         "t": "From Cycle 2 onward, only the gang that writes a report earns the XP.",
-         "sub": [
-          {
-           "t": "In Cycle 1, one report earned +1XP for each gang in the battle."
-          }
-         ]
-        },
-        {
-         "t": "If nobody writes a narrative report, the victor must post a standard one."
         }
        ]
       }
@@ -1049,7 +1020,10 @@
          "t": "A model without a melee weapon can use the Hand Weapon profile.",
          "sub": [
           {
-           "t": "Add the Heavy trait to the RAW Hand Weapon profile."
+           "t": "Add the Heavy trait to the rules as written (RAW) Hand Weapon profile."
+          },
+          {
+           "t": "This profile can be used while Mounted despite being Heavy."
           }
          ]
         }
@@ -1077,7 +1051,7 @@
       {
        "ol": [
         {
-         "t": "Continuous Wyrd powers last only until the end of the model’s next activation, unless Maintain Power is used."
+         "t": "Wyrds do not need to maintain powers in the same activation they are manifested."
         }
        ]
       }
@@ -1235,7 +1209,7 @@
          "t": "If Phantaclaws is wounded, it drops 1 loot in base contact with itself."
         },
         {
-         "t": "If Phantaclaws is taken OoA, replace its model with 2 loot tokens."
+         "t": "If Phantaclaws is taken Out of Action (OoA), replace its model with 2 loot tokens."
         },
         {
          "t": "When Phantaclaws activates:",
@@ -1458,13 +1432,13 @@
       {
        "ol": [
         {
-         "t": "Following N26 Core Rule Book and rules supplements. [Necroraw](https://necroraw.com.ru)."
+         "t": "Following Necromunda 2026 (N26) Core Rulebook and rules supplements. [Necroraw](https://necroraw.com.ru)."
         },
         {
          "t": "The game is played on mod-assisted [Tabletop Simulator](https://store.steampowered.com/app/286160/Tabletop_Simulator/)."
         },
         {
-         "t": "Gangs and campaigns are managed in [Munda Manager](https://www.mundamanager.com)."
+         "t": "Gangs and campaigns are managed in [Munda Manager (MM)](https://www.mundamanager.com)."
         },
         {
          "t": "Communication happens on the Necromunda Simulator Discord:"
@@ -1542,7 +1516,7 @@
       {
        "ol": [
         {
-         "t": "**[Necroraw](https://necroraw.com.ru):** The rules themselves, up to date for N26."
+         "t": "**[Necroraw](https://necroraw.com.ru):** The rules themselves, up to date for Necromunda 2026 (N26)."
         },
         {
          "t": "**[Munda Manager](https://www.mundamanager.com):** Gang building. It lists all the gear, but not the rules."
@@ -1559,7 +1533,7 @@
      "title": "MM: Quick Reference",
      "blocks": [
       {
-       "p": "Munda Manager is where you manage your gang, issue and receive challenges, and record your battles."
+       "p": "Munda Manager (MM) is where you manage your gang, issue and receive challenges, and record your battles."
       },
       {
        "h": "Before the Campaign Starts"
@@ -1654,7 +1628,7 @@
       {
        "ol": [
         {
-         "t": "Make an account on Munda Manager and create a gang."
+         "t": "Make an account on Munda Manager (MM) and create a gang."
         },
         {
          "t": "Send the Arbitrator your username and the gang you want to bring."
@@ -2061,12 +2035,12 @@
           "[[dots:3 dots]] › [[Add XP]], then use the values below."
          ],
          [
-          "A ganger takes an enemy Out of Action",
+          "A ganger takes an enemy Out of Action (OOA)",
           "In [[Add XP]], click the [[book:book]] beside Cause OOA and record which enemy it was."
          ],
          [
           "Your ganger goes Out of Action",
-          "[[dots:3 dots]] › [[Add Lasting Injury]]. Let Munda Manager roll it, or roll on the table yourself and pick the result."
+          "[[dots:3 dots]] › [[Add Lasting Injury]]. Let Munda Manager (MM) roll it, or roll on the table yourself and pick the result."
          ],
          [
           "Reinforcements arrive",
@@ -2282,7 +2256,7 @@
        "warn": "Hit End Battle, **not Cancel Battle**."
       },
       {
-       "p": "Munda Manager reminds you if you forgot Participation XP. The Post-Battle report then posts in the Discord automatically."
+       "p": "Munda Manager (MM) reminds you if you forgot Participation XP. The Post-Battle report then posts in the Discord automatically."
       }
      ]
     },
@@ -2464,7 +2438,7 @@
          ],
          [
           "Trading Post",
-          "Items from a Visit Trading Post action. Your TP is added automatically if this action was performed."
+          "Items from a Visit Trading Post action. Your Trade Points (TP) are added automatically if this action was performed."
          ],
          [
           "Unrestricted",
