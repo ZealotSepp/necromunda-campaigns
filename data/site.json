@@ -108,7 +108,14 @@
     ],
     "discord": "https://discord.gg/8c4CCM67q",
     "youtube": "mL1jO03pKz0",
-    "hiring": "Dust Falls {campaigns} Shifts are Hiring!"
+    "hiring": "Dust Falls {campaigns} Shifts are Hiring!",
+    "install": {
+      "line": "Use this site like an app, with the rules saved for offline.",
+      "steps": [
+        "**iPhone or iPad:** in Safari, tap Share, then Add to Home Screen.",
+        "**Android:** in Chrome, tap the three dots, then Add to Home screen or Install app."
+      ]
+    }
   },
   "rules": [
     {

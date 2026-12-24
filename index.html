@@ -13,7 +13,7 @@
 <meta property="og:image:alt" content="An underhive city in pixel art, under the site's name">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="version" content="202612241823">
+<meta name="version" content="202612241829">
 <meta name="theme-color" content="#857a66">
 <link rel="manifest" href="manifest.json">
 <link rel="icon" type="image/png" href="images/icon-192.png">
@@ -455,10 +455,12 @@ function home(){
 const outlink=t=>String(t).split(/(\[[^\]]+\]\((?:#[\w-]+|https:\/\/[^)\s]+)\))/).map((x,i)=>{const m=i%2&&/^\[(.+)\]\((.+)\)$/.exec(x);return m?`<a href="${esc(m[2])}" ${m[2][0]==='#'?'':ext}>${esc(m[1])}</a>`:esc(x)}).join('');
 function welcome(){
   const w=site.welcome, open=site.campaigns.filter(signup), zoned=open.filter(c=>c.zone&&c.zone!=='All'), names=open.map(c=>c.short||c.name);
+  const app=matchMedia('(display-mode:standalone)').matches||navigator.standalone===true, get=!app&&w.install; // the installed app doesn't need telling how to install it
   const crew=names.length>2?names.slice(0,-1).join(', ')+', and '+names.at(-1):names.join(' and ');
   $('main').innerHTML='<div class="wel">'+box('New Here?',`<p class="lead">${esc(w.about)}</p>${w.how?.length?`<ul class="how">${w.how.map(t=>`<li>${outlink(t)}</li>`).join('')}</ul>`:''}<a class="go" href="${esc(web(w.discord))}" ${ext}>Join our Discord</a>`)+
     (open.length?box('Open for sign-ups',`<p class="lead">${esc((w.hiring||'{campaigns}').replace('{campaigns}',crew))}<br>Gang lists due ${dated(listsEnd(open[0])-6e4)}.</p>${zoned.length?`<div class="zones">${zoned.map(c=>`<a class="go" style="--s:${esc(c.colour||site.colour)}" href="${esc(web(joinUrl(c)))}" ${ext}>Sign up (${esc(c.zone)})</a>`).join('')}</div>`:`<a class="go" href="${esc(web(site.signup))}" ${ext}>Sign up</a>`}`):'')+
-    box('Gameplay Trailer',`<div class="film"><iframe src="https://www.youtube-nocookie.com/embed/${encodeURIComponent(w.youtube)}" title="Gameplay trailer" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allow="encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe></div><p class="note"><a href="https://youtu.be/${encodeURIComponent(w.youtube)}" ${ext}>Watch on YouTube</a></p>`)+'</div>';
+    box('Gameplay Trailer',`<div class="film"><iframe src="https://www.youtube-nocookie.com/embed/${encodeURIComponent(w.youtube)}" title="Gameplay trailer" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allow="encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe></div><p class="note"><a href="https://youtu.be/${encodeURIComponent(w.youtube)}" ${ext}>Watch on YouTube</a></p>`)+
+    (get?box('Add It to Your Home Screen',`<p class="lead">${esc(get.line)}</p>${get.steps?.length?`<ul class="how">${get.steps.map(t=>`<li>${rich(t)}</li>`).join('')}</ul>`:''}`):'')+'</div>';
 }
 function sources(){$('main').innerHTML=`<div class="hub src">${rows(null,site.rules)}</div>`}
 const rows=(c,ms,r)=>{const n=r?{gangs:num(r.gangs.length),memorial:num(fallen(c)),battles:num(r.battles),territories:`${num(held(r))}<small> of ${num(r.lands.length)} held</small>`}:{};
