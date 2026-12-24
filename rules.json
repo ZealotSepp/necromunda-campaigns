@@ -783,6 +783,12 @@
        }
       }
      ]
+    },
+    {
+     "slug": "event-1",
+     "title": "Event 1: Ambush on Aranthian Coordinates",
+     "soon": true,
+     "blocks": []
     }
    ],
    "note": "The story, how events work, and what is coming",

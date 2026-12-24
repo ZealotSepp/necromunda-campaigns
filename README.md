@@ -65,6 +65,8 @@ When someone opens the site, their browser asks Munda Manager for the campaign n
 
 **The guide's drawn menus.** These are the `screens` blocks in `rules.json`. The words, and the step numbers (`n`), can be edited there.
 
+**Announce a section early.** In `rules.json`, a section with `"soon": true` shows a "Coming Soon" page and is marked "Coming soon" in the contents list. This repository is public, so leave `blocks` empty until the text can be seen. To publish it, fill in `blocks` and remove `"soon"`.
+
 **Number a list.** Lists in `rules.json` have no numbers. Add `"num": true` beside a list's `ol` to number it, for steps that must be done in order.
 
 **Add a keyword.** In `rules.json`, add a line to `keywords`: `{ "term": "Frenzy", "kind": "Condition", "match": ["Frenzy"] }`. `match` lists the exact spellings to mark.
