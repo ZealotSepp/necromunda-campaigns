@@ -13,7 +13,7 @@
 <meta property="og:image:alt" content="An underhive city in pixel art, under the site's name">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="version" content="202612240145">
+<meta name="version" content="202612240201">
 <meta name="theme-color" content="#857a66">
 <link rel="manifest" href="manifest.json">
 <link rel="icon" type="image/png" href="icon-192.png">
@@ -387,10 +387,9 @@ function news(c){
   // one record: Date, Event, Participants, Result
   const f=(k,v)=>`<div><dt>${k}</dt><dd>${v}</dd></div>`;
   const rec=o=>`<li><dl>${f('Date',esc(o.d?imperial(o.d):'Ongoing'))}${f('Event',esc(o.e)+(o.x?` <span>${esc(o.x)}</span>`:''))}${f('Participants',o.who.length?o.who.map(esc).join(' <span>vs.</span> '):'Not recorded')}${f('Result',esc(o.res))}</dl></li>`;
-  const h=pins.map(n=>`<li class="pin"><b>${esc(['Arbitrator notice',imperial(n.date)].filter(Boolean).join(', '))}</b> ${esc(n.text)}</li>`).join('')+
+  const h=(c&&read(c)?leaders(read(c)):'')+pins.map(n=>`<li class="pin"><b>${esc(['Arbitrator notice',imperial(n.date)].filter(Boolean).join(', '))}</b> ${esc(n.text)}</li>`).join('')+
     (ev.length||cap.length?'<li class="cols4" aria-hidden="true"><span>Date</span><span>Event</span><span>Participants</span><span>Result</span></li>':'')+
-    (ev.length?ev.slice(0,c?10:20).map(rec).join(''):'<li class="none">No engagements recorded.</li>')+cap.map(rec).join('')+
-    (c&&read(c)?leaders(read(c)):'');
+    (ev.length?ev.slice(0,c?10:20).map(rec).join(''):'<li class="none">No engagements recorded.</li>')+cap.map(rec).join('');
   const src=c?read(c)?.name||c.name:'All campaigns';
   return `<section class="screen" aria-label="Latest"><p class="vh">+++ VOX-LOG // ${esc(src.toUpperCase())} +++</p><ul class="news">${h}</ul><p class="vf">+++ END OF TRANSMISSION +++</p></section>`;
 }
