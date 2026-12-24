@@ -13,7 +13,7 @@
 <meta property="og:image:alt" content="An underhive city in pixel art, under the site's name">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="version" content="202612240531">
+<meta name="version" content="202612241417">
 <meta name="theme-color" content="#857a66">
 <link rel="manifest" href="manifest.json">
 <link rel="icon" type="image/png" href="icon-192.png">
@@ -146,6 +146,7 @@ mark{background:#f5cf3a;color:#1c1608;padding:0 1px}
 .raw{margin-top:18px;padding-top:16px;border-top:1px solid var(--line);font-size:17px}
 .read .here{background:var(--lift);box-shadow:0 0 0 8px var(--lift)}
 /* keywords */
+.nb{white-space:nowrap}
 .kw{font:inherit;font-weight:600;color:var(--link);background:none;border:0;padding:0;margin:0;cursor:help;text-align:inherit;display:inline}.kw:hover,.kw[aria-expanded=true]{background:var(--field);color:var(--ink);box-shadow:0 0 0 3px var(--field)}
 #kwp{position:absolute;z-index:4;width:min(370px,calc(100vw - 24px));max-height:min(420px,70vh);overflow-y:auto;overscroll-behavior:contain;padding:14px;border:1px solid var(--line);background:var(--lift);box-shadow:0 14px 40px #000a;font-size:15px}#kwp[hidden]{display:none}
 #kwp h3{font-size:21px}#kwp>p{color:var(--dim);margin:3px 0 6px}#kwp .hit{padding:10px 12px;font-size:15px;line-height:1.45}#kwp .hit:hover{background:var(--field)}#kwp .hit em{font-style:normal;font-weight:600;color:var(--link);display:block}#kwp .rawk{display:inline-block;padding:10px 0 2px;font-weight:600}
@@ -751,7 +752,8 @@ const owned=b=>!site.shared?.some(m=>m.book===b.slug);
 const whose=has=>{if(shown&&has(shown)) return shown;if(last&&has(last)) return last;const m=ours().map(x=>x.c).filter(has);return m.length===1?m[0]:null};
 const inside=(t,to)=>{const k=to.slice(1),mine=b=>k===b.slug||k.startsWith(b.slug+'-');if(!books.some(b=>owned(b)&&mine(b))) return `<a href="${to}">${esc(t)}</a>`;
   const c=whose(c=>bks(c).some(b=>k===b.slug||b.sections.some(x=>k===b.slug+'-'+x.slug)));return c?`<a href="#${c.slug}-${k}">${esc(t)}${shown===c?'':` (${esc(c.short||c.name)})`}</a>`:esc(t)};
-const rich=t=>String(t).split(/(\[\[.+?\]\]|\[[^\]]+\]\((?:#[\w-]+|https:\/\/[^)\s]+)\))/).map((x,i)=>{if(!(i%2)) return prose(x);const l=/^\[([^\[\]]+)\]\((#[\w-]+|https:\/\/[^)\s]+)\)$/.exec(x);return l?l[2][0]==='#'?inside(l[1],l[2]):`<a href="${esc(l[2])}" ${ext}>${esc(l[1])}</a>`:press(x.slice(2,-2))}).join('').replace(/\*\*(.+?)\*\*/g,'<b>$1</b>');
+const rich=t=>String(t).split(/(\[\[.+?\]\]|\[[^\]]+\]\((?:#[\w-]+|https:\/\/[^)\s]+)\))/).map((x,i)=>{if(!(i%2)) return prose(x);const l=/^\[([^\[\]]+)\]\((#[\w-]+|https:\/\/[^)\s]+)\)$/.exec(x);return l?l[2][0]==='#'?inside(l[1],l[2]):`<a href="${esc(l[2])}" ${ext}>${esc(l[1])}</a>`:press(x.slice(2,-2))}).join('').replace(/\*\*(.+?)\*\*/g,'<b>$1</b>')
+  .replace(/(<button type="button" class="kw"[^>]*>[^<]*<\/button>)([.,;:!?)\]”’"'%…]+)/g,'<span class="nb">$1$2</span>'); // punctuation stays on its keyword's line
 const sub=a=>a?'<ol>'+a.map(i=>`<li>${rich(i.t)}${sub(i.sub)}</li>`).join('')+'</ol>':'';
 const fresh=f=>{seen=new Set();return f()};
 const block=(b,i)=>b.discord?`<p><a class="go" href="${esc(web(site.welcome.discord))}" ${ext}>${esc(b.discord)}</a></p>`:b.verse?`<details class="verse" data-u="${i}"><summary>${esc(b.title)}</summary><p class="lore">${b.verse.map(esc).join('<br>')}</p></details>`:b.screens?`<div class="scrs" data-u="${i}">${b.screens.map(screen).join('')}</div>`:b.h?`<h3>${esc(b.h)}</h3>`:b.links?`<div class="links">${b.links.map(l=>`<a href="${esc(web(l.u))}" ${ext}>${esc(l.t)}<small>${esc(l.n)}</small></a>`).join('')}</div>`:

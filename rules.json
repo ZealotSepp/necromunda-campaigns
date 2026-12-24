@@ -60,7 +60,7 @@
          ]
         },
         {
-         "t": "Journal variant gangs may be variants themselves (not rules as written (RAW)).",
+         "t": "Journal variant gangs may be corrupted (not rules as written (RAW)).",
          "sub": [
           {
            "t": "At Arbitrator’s discretion."
@@ -320,23 +320,7 @@
       {
        "ol": [
         {
-         "t": "Visibility (X”) is to be agreed upon by the Players.",
-         "sub": [
-          {
-           "t": "If neither wants it, it is not rolled for."
-          },
-          {
-           "t": "If both want it, then roll for it on the visibility table from the Core Rulebook (CRB)."
-          },
-          {
-           "t": "If only one Player wants it, a roll off is made to determine whether visibility is to be used.",
-           "sub": [
-            {
-             "t": "Then roll for it or not depending on the winner."
-            }
-           ]
-          }
-         ]
+         "t": "Visibility will be imposed on Cycles 2 and 5 per the Core Rulebook (CRB)."
         }
        ]
       }
@@ -408,15 +392,7 @@
       {
        "ol": [
         {
-         "t": "Gangs are encouraged to continue their own Narrative through their Post-Battle Reports."
-        },
-        {
-         "t": "Once per Post-Battle, each Player may provide their own Post-Battle Report in their own way (‘matter-of-factly’ or ‘narratively’).",
-         "sub": [
-          {
-           "t": "This earns that Player’s gang +1XP to be awarded to a model of their choice."
-          }
-         ]
+         "t": "Gangs are encouraged to submit Post-Battle Reports from their gang’s perspective in narrative form. None are required, and they do not award XP."
         }
        ]
       }
@@ -436,6 +412,9 @@
           },
           {
            "t": "“These Credits must be spent now and cannot be added to the gang’s Stash. Gangs may supplement these credits with extra credits from their Stash.”"
+          },
+          {
+           "t": "**The 250 credits cannot be spent at the Trading Post.** They can only be spent on equipment from your gang’s equipment list and on recruiting new models."
           },
           {
            "t": "Downtime has a normal Post-Cycle, including Post-Cycle Actions and Collecting Income."
@@ -472,7 +451,7 @@
          "t": "Knockback does not “stack”."
         },
         {
-         "t": "Hand Weapon is not usable with a light weapon available (as per Core Rulebook (CRB)). However, if the light weapon is Out of Ammo it is not available."
+         "t": "Hand Weapon is not usable with a light weapon available (as per Core Rulebook (CRB)). If the light weapon is Out of Ammo it is not available."
         },
         {
          "t": "Players may not buy equipment from other Players via the Player Market system that they would normally not be able to obtain via their equipment list or a trip to the Trading Post."
@@ -523,7 +502,7 @@
       {
        "ol": [
         {
-         "t": "In Cycle 6, Gangs may perform Advancements and buy from their Equipment list in the Post-Battle phase, vice the Post-Cycle."
+         "t": "In Cycle 6, Gangs may perform Advancements and buy from their Equipment list in the Post-Battle phase, as there is no Post-Cycle."
         }
        ]
       }
@@ -669,10 +648,10 @@
          "t": "Injuries sustained during Narrative Events will be automatic Out Cold unless specified."
         },
         {
-         "t": "Use items (i.e. Escher Chems) can be used without expending charges."
+         "t": "Use items (e.g. mines) can be used without expending charges."
         },
         {
-         "t": "Scenario rules and rewards will be outlined per event. Maps may be pre-determined. PVP may or may not be an option."
+         "t": "Scenario rules and rewards will be outlined per event. Maps may be pre-determined. PvP may or may not be an option."
         }
        ]
       }
@@ -714,6 +693,9 @@
        "ol": [
         {
          "t": "Events may be repeated by Players no longer eligible for rewards. They are still “playing to win”. It will not award the Player as the Scenario outlines a second time, even if they obtain a different end result."
+        },
+        {
+         "t": "XP cannot be earned from an event once it has been completed once."
         }
        ]
       },
@@ -725,9 +707,6 @@
         {
          "t": "Events do not reward additional power to Gangs past credits or experience, unless specified in the scenario rules. Examples of this include but are not limited to (list may grow with Gang Journal content):",
          "sub": [
-          {
-           "t": "Orlock Legendary names gained from XP in a single battle."
-          },
           {
            "t": "Chaos Helot battle effects to Post-Cycle action (win or defeat)."
           },
