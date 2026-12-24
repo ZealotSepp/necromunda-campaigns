@@ -13,7 +13,7 @@
 <meta property="og:image:alt" content="An underhive city in pixel art, under the site's name">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="version" content="202612240430">
+<meta name="version" content="202612240445">
 <meta name="theme-color" content="#857a66">
 <link rel="manifest" href="manifest.json">
 <link rel="icon" type="image/png" href="icon-192.png">
@@ -123,6 +123,7 @@ th,td{text-align:right;padding:12px 10px;border-top:1px solid var(--line);white-
 th:first-child,td:first-child{text-align:left;white-space:normal;padding-left:18px}th:last-child,td:last-child{padding-right:18px}
 .stand thead th{padding-block:0}th button{font:600 14px var(--mono);width:100%;min-height:48px;text-align:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer;white-space:nowrap}th button:hover,th[aria-sort] button{color:var(--link)}
 th[aria-sort=descending] button::after{content:" ↓"}th[aria-sort=ascending] button::after{content:" ↑"}
+.stand th:not(:first-child),.stand td:not(:first-child){padding-inline:6px}.stand th:last-child,.stand td:last-child{padding-right:14px}#s-per{line-height:1.25}
 .stand tbody tr:hover{background:var(--lift)}.stand td:first-child{min-width:180px}td a{font-weight:700;font-size:17px;text-decoration:none}td a:hover{text-decoration:underline}td small{display:block;font-size:14px;line-height:1.4;color:var(--dim)}
 .chip{display:inline-block;width:11px;height:11px;margin-right:9px;box-shadow:0 0 0 1.5px #ffffff8c}
 .pick{display:none}.pick.on{display:flex;align-items:center;gap:12px;margin-bottom:14px;font-weight:600}.pick.on select{min-width:200px}
@@ -222,7 +223,7 @@ h1,h2,h3,b,.jump{letter-spacing:-.045em;word-spacing:-.12em}h1{font-size:clamp(2
 #flag{position:fixed;z-index:5;right:max(12px,calc(50vw - 648px));bottom:0;width:min(350px,calc(100vw - 24px));pointer-events:none;color:var(--ink)}#flag>*{pointer-events:auto}.flagged footer{padding-bottom:68px}
 #ftab{display:flex;align-items:center;gap:9px;min-height:44px;margin-left:auto;padding:5px 14px 5px 10px;border:1px solid var(--tile);border-bottom:0;background:var(--field);color:var(--ink);font:700 15px var(--mono);letter-spacing:-.04em;cursor:pointer}#ftab:hover{background:color-mix(in srgb,var(--field) 84%,#fff)}#ftab svg{display:block;width:24px;height:24px}.flags{display:flex}.flags svg+svg{margin-left:-5px}#ftab::after{content:"▲";font-size:11px}.up #ftab::after{content:"▼"}
 #fbox{display:grid;grid-template-rows:0fr;visibility:hidden;transition:grid-template-rows .2s,visibility .2s}.up #fbox{grid-template-rows:1fr;visibility:visible}#fbox>div{overflow:hidden}#fbox .in{max-height:calc(100vh - 60px);max-height:calc(100dvh - 60px);overflow-y:auto;overscroll-behavior:contain;display:grid;gap:8px;padding:8px;border:1px solid var(--tile);border-bottom:0;background:var(--bg)}@media(prefers-reduced-motion:reduce){#fbox{transition:none}}
-#fbox .tile{padding:10px 12px 12px;border:1px solid var(--tile);background:var(--lift);color:var(--ink)}#fbox h2{font-size:18px;color:var(--link)}#fbox p{margin-top:2px;font-size:13.5px;color:var(--dim)}#fbox dl{display:grid;grid-template-columns:repeat(4,auto);justify-content:space-between;gap:6px 10px;margin:8px 0 10px;padding-top:8px;border-top:1px dashed var(--line)}#fbox dt{font-size:12.5px;line-height:1.35;letter-spacing:-.045em;color:var(--dim)}#fbox dd{margin:0;font-weight:600;font-size:15px;line-height:1.35}
+#fbox .tile{padding:10px 12px 12px;border:1px solid var(--tile);background:var(--lift);color:var(--ink)}#fbox h2{font-size:18px;color:var(--link)}#fbox p{margin-top:2px;font-size:13.5px;color:var(--dim)}#fbox dl{display:grid;grid-template-columns:repeat(4,auto);justify-content:space-between;gap:6px 10px;margin:8px 0 10px;padding-top:8px;border-top:1px dashed var(--line)}#fbox dt{font-size:12.5px;line-height:1.35;letter-spacing:-.045em;color:var(--dim)}#fbox dd{margin:0;font-weight:600;font-size:15px;line-height:1.35}@media(max-width:640px){#fbox .tile{padding-block:8px 9px}#fbox dl{margin:6px 0 8px;padding-top:6px}}
 .fgo{display:flex;flex-wrap:wrap;gap:6px}.fgo a{flex:1 1 auto;display:grid;place-items:center;min-height:40px;padding:4px 8px;border:1px solid var(--line);background:var(--field);color:var(--ink);font:600 13px var(--mono);letter-spacing:-.045em;text-decoration:none}.fgo a:hover{background:color-mix(in srgb,var(--field) 84%,#fff)}
 .mybar{display:flex;flex-wrap:wrap;align-items:center;gap:8px 16px;margin-bottom:16px}.mybar>div{display:flex}.mybar label{display:flex;flex:none;align-items:center;gap:9px;height:46px;padding:0 16px 0 9px;background:var(--tile);color:#1b1917;font-weight:700}.mybar svg{display:block;width:28px;height:28px}.mybar select{height:46px;min-width:200px;font-weight:700;border-color:var(--tile)}.mybar p{margin:0;font-size:14px;color:var(--dim)}@media(max-width:640px){.mybar>div{flex:1 0 100%}.mybar select{flex:1;min-width:0}}
 .picks{display:flex;flex-wrap:wrap;gap:0 26px}.pick.by{display:none}@container(max-width:640px){.pick.by{display:flex}}@media(max-width:640px){.picks .pick{flex:1 0 100%}.picks label{flex:0 0 88px}}
@@ -238,7 +239,7 @@ h1,h2,h3,b,.jump{letter-spacing:-.045em;word-spacing:-.12em}h1{font-size:clamp(2
 @container(max-width:300px){.nums{gap:5px}.nums a{padding-inline:6px}.nums span{font-size:11px}}
 b small,.row>b small{letter-spacing:-.03em;word-spacing:normal}.row>b small{margin-left:2px}.grid thead span{max-height:270px;letter-spacing:-.04em}th button,thead th{font-size:13.5px;letter-spacing:-.04em}
 .scr .b{font-size:12px;letter-spacing:-.05em}.scr .wide .b{flex:1 1 auto}
-@container(min-width:641px) and (max-width:930px){.hub .row h2{font-size:17px}.hub .row{padding-inline:14px;gap:12px}table{font-size:13.5px;letter-spacing:-.035em}th,td{padding-inline:6px}th:first-child,td:first-child{padding-left:12px!important}th:last-child,td:last-child{padding-right:12px}.stand td:first-child{min-width:140px}.stand th:not(:first-child),.stand td:not(:first-child){padding-inline:3px}.stand th:last-child,.stand td:last-child{padding-right:10px}td a{font-size:15.5px}td small{font-size:12.5px}.mid th:first-child,.mid td:first-child{min-width:104px}.mid th,.mid td{padding-inline:3px}.m{width:23px;height:23px;margin:0}}
+@container(min-width:641px) and (max-width:930px){.hub .row h2{font-size:17px}.hub .row{padding-inline:14px;gap:12px}table{font-size:13.5px;letter-spacing:-.035em}th,td{padding-inline:6px}th:first-child,td:first-child{padding-left:12px!important}th:last-child,td:last-child{padding-right:12px}.stand td:first-child{min-width:140px}.stand th:not(:first-child),.stand td:not(:first-child){padding-inline:3px}.stand th:last-child,.stand td:last-child{padding-right:8px}.stand th button{font-size:12.5px;letter-spacing:-.05em}.stand td:first-child{width:36%;padding-right:2px}.stand td:first-child a{font-size:14.5px}.stand .chip{margin-right:6px}td a{font-size:15.5px}td small{font-size:12.5px}.mid th:first-child,.mid td:first-child{min-width:104px}.mid th,.mid td{padding-inline:3px}.m{width:23px;height:23px;margin:0}}
 /* campaign bar: the countdown and the dates share the row evenly */
 @media(min-width:641px){.strip .wrap{gap:10px}#clock,#coming li{flex:1 1 0;display:grid;place-content:center;min-height:57px;padding:4px 8px;text-align:center;font-size:16px;white-space:nowrap}#coming:not([hidden]){display:contents}#clock[hidden]{display:none}.hub .row>b{white-space:nowrap}.hub .row>b small{font-size:13.5px}}
 @media(min-width:641px){#coming .first{order:-1}#clock,#coming li{white-space:normal;text-wrap:balance}}@media(max-width:640px){#coming{flex-wrap:wrap}#coming li:first-child{flex-basis:100%}}
@@ -258,7 +259,11 @@ const count=(n,w)=>num(n)+' '+w+(n===1?'':'s');
 const web=u=>/^https:\/\//.test(u||'')?u:'#campaigns';
 let site, books=[], stats={campaigns:{},gangs:{}}, sort={k:'rating',d:-1};
 
-const cols=[['name','Gang'],['rating','Rating'],['wealth','Wealth'],['credits','Credits'],['rep','Reputation'],['terr','Territories'],['size','Gang size'],['games','Games'],['wins','W/L/D'],['ooa','OoA'],['dead','Dead/Ret.']];
+const cols=[['name','Gang'],['rating','Rating'],['wealth','Wealth'],['credits','Credits'],['rep','Reputation'],['terr','Territories'],['size','Gang size'],['games','Games'],['wins','W/L/D'],['pct','Win%'],['ooa','OoA'],['per','OoA/Battle'],['dead','D/R']];
+// Win% and OoA/Battle, for the Gangs page and the My gangs tab. A gang with no games, or no roster yet, has no number and shows a dash.
+const downs=fighters=>fighters?fighters.reduce((n,f)=>n+f.kills,0):null;
+const rates=(g,ooa)=>({pct:g.games?100*g.wins/g.games:null,per:g.games&&ooa!==null?ooa/g.games:null});
+const stat=(i,x)=>x===null?'–':i==='pct'?Math.round(x)+'%':i==='per'?(Math.round(x*10)/10).toFixed(1):num(x);
 
 // Turn Munda Manager's campaign feed into one row per gang
 function read(c){
@@ -315,7 +320,6 @@ const YOU=' <span class="you">My gang</span>';
 const ext='target="_blank" rel="noopener"';
 // A ganger's own Munda Manager page, or their gang's when the ganger's id isn't known (recordings and rosters saved before ids were kept).
 const sheet=(id,gang)=>`href="${MM}/${id?'fighter/'+encodeURIComponent(id):'gang/'+encodeURIComponent(gang)}" ${ext}`;
-const SIGNIN='<p class="note">Munda Manager may ask you to sign in.</p>';
 const link=(c,m)=>m.page?`href="#${esc(m.page)}"`:m.book?`href="#${c?c.slug+'-':''}${esc(m.book)}"`:m.view?`href="#${c.slug}-${m.view}"`:`href="${esc(web(m.url))}" ${ext}`;
 const signup=c=>c.signup&&Date.now()<listsEnd(c); // the sign-up link goes when the list deadline passes
 const joinUrl=c=>typeof c.signup==='string'?c.signup:site.signup; // a campaign's own sign-up tab, or the shared sheet
@@ -408,7 +412,7 @@ function leaders(r){
 }
 
 // Out of actions and deaths/retired ("gone" on a campaign in site.json sets that number by hand), added up from the rosters this device has. Munda Manager gives no campaign total.
-function toll(r){let ooa=0,dead=0,n=0,at='';for(const g of r?.gangs||[]){const k=stats.gangs[g.id];if(!k)continue;n++;if(!at||k.fetched<at)at=k.fetched;for(const f of k.fighters){ooa+=f.kills;dead+=f.is.includes('killed')||f.is.includes('retired')}}return {ooa,dead:r?.gone??dead,n,at}}
+function toll(r){let ooa=0,dead=0,n=0;for(const g of r?.gangs||[]){const k=stats.gangs[g.id];if(!k)continue;n++;for(const f of k.fighters){ooa+=f.kills;dead+=f.is.includes('killed')||f.is.includes('retired')}}return {ooa,dead:r?.gone??dead,n}}
 const held=r=>r.lands.filter(t=>t.owning_gangs?.length).length;
 // Status, a segment per phase (the current one fills as time passes) and what comes next.
 function track(c){
@@ -572,26 +576,25 @@ function lost(c){
 const fallen=c=>Math.max(lost(c).length,c.gone||0);
 const membar=(n,to,line)=>n?`<a class="mem" href="#${to}">${icon('memorial')}<b>Memorial</b><span>${line}</span><i>${num(n)}</i></a>`:'';
 function memorial(c){ // one campaign, or every campaign without c
-  const on=c?[c]:site.campaigns,l=on.flatMap(lost).sort((a,b)=>b.kills-a.kills||b.xp-a.xp||a.name.localeCompare(b.name)),n=on.reduce((a,x)=>a+fallen(x),0)-l.length;
+  const on=c?[c]:site.campaigns,l=on.flatMap(lost).sort((a,b)=>b.kills-a.kills||b.xp-a.xp||a.name.localeCompare(b.name));
   const one=f=>`<li${c?'':tint(f.c)}>${icon(f.dead?'memorial':'retired')}<div><h3><a ${sheet(f.id,f.gid)}>${esc(f.name||'Unnamed')}</a></h3><p>${esc(f.type)}</p><p><span class="chip" style="background:${f.hue}"></span>${esc(f.gang)}</p>${c?'':`<p>${esc(f.c.short||f.c.name)}</p>`}</div><p class="rec"><span>${f.dead?'Died':'Retired'} ${f.sure?f.at==='Downtime'?'during':'in':'by'} ${esc(f.at)}</span><span>${num(f.xp)} XP</span><span>${num(f.kills)} OoA</span></p></li>`;
   const part=(t,a)=>a.length?box(t,`<ul class="graves">${a.map(one).join('')}</ul>`):'';
-  $('main').innerHTML=(l.length?part('Dead',l.filter(f=>f.dead))+part('Retired',l.filter(f=>!f.dead)):box('Memorial','<div class="msg"><h2>Nobody here yet</h2><p>Gangers show up here once they have been killed or have retired.</p></div>'))+
-    (l.length?`<p class="note">${n>0?`${num(n)} more ${n===1?'is':'are'} counted by the Arbitrator but no longer on a roster. `:''}OoA is how many enemies this ganger took out of action.</p>${SIGNIN}`:'');
+  $('main').innerHTML=l.length?part('Dead',l.filter(f=>f.dead))+part('Retired',l.filter(f=>!f.dead)):box('Memorial','<div class="msg"><h2>Nobody here yet</h2><p>Gangers show up here once they have been killed or have retired.</p></div>');
 }
 function gangs(c,r){
   if(!r?.gangs.length){$('main').innerHTML=box('Gangs','<div class="msg"><h2>No gangs yet</h2><p>Gangs show up here once they have joined this campaign on Munda Manager.</p></div>');return}
   const {k,d}=sort, v=compare(c,r), mid=own(c,r)?.id, gone=v.at?[]:lost(c);
   // Gang size, out of actions and losses are counted from rosters: the recorded ones, or for Now the newest this device has.
-  const full_=v.list.map(g=>{const f=v.at?g.fighters:stats.gangs[g.id]?.fighters;return {...g,size:f?f.filter(x=>!x.vehicle&&!x.is.includes('killed')&&!x.is.includes('retired')).length:null,ooa:f?f.reduce((n,x)=>n+x.kills,0):null,dead:v.at?(f||[]).filter(x=>x.is.includes('killed')||x.is.includes('retired')).length:f?gone.filter(x=>x.gid===g.id).length:null}});
-  const old=v.at?'':toll(r).at, rows=full_.sort((a,b)=>(k==='name'?a.name.localeCompare(b.name):(a[k]??-1)-(b[k]??-1))*d||b.rating-a.rating||a.name.localeCompare(b.name));
-  const short={rep:'Rep',terr:'Terr.',size:'Size'}, full=!mid&&!archived(c)&&ours().length>=MINE;
+  const full_=v.list.map(g=>{const f=v.at?g.fighters:stats.gangs[g.id]?.fighters;const ooa=downs(f);return {...g,...rates(g,ooa),size:f?f.filter(x=>!x.vehicle&&!x.is.includes('killed')&&!x.is.includes('retired')).length:null,ooa,dead:v.at?(f||[]).filter(x=>x.is.includes('killed')||x.is.includes('retired')).length:f?gone.filter(x=>x.gid===g.id).length:null}});
+  const rows=full_.sort((a,b)=>(k==='name'?a.name.localeCompare(b.name):(a[k]??-1)-(b[k]??-1))*d||b.rating-a.rating||a.name.localeCompare(b.name));
+  const short={rep:'Rep',terr:'Terr.',size:'Size',per:'OoA/<br>Battle'}, full=!mid&&!archived(c)&&ours().length>=MINE;
   const was=g=>v.was?.find(x=>x.id===g.id), left=(v.was||[]).filter(o=>!v.list.some(g=>g.id===o.id)).map(g=>g.name);
   const told=[v.at?`These are the standings recorded for ${v.at.name} on ${when(v.at.taken)}.`:'',
     v.was?differs(v.list,v.was)?`Changes are since ${v.from.name}, recorded ${when(v.from.taken)}. Arrows are places gained or lost by rating.`:`Nothing has changed since ${v.from.name}, recorded ${when(v.from.taken)}.`:v.at?'Nothing was recorded before this, so there are no changes to show.':'',
     left.length?`No longer in the campaign: ${list(left)}.`:''].filter(Boolean).join(' ');
   $('main').innerHTML=box('Gangs',`${c.myGang===false?'':`<div class="mybar"><div><label for="mg"><svg viewBox="0 0 16 16" shape-rendering="crispEdges" aria-hidden="true"${mid?` style="--deep:${r.gangs.find(g=>g.id===mid).colour}"`:''}>${pixels('flag')}</svg>My gang</label><select id="mg"${full?' disabled title="Unlink a gang in another campaign first"':''}><option value="">${full?`${MINE} linked already`:'Pick your gang'}</option>${[...r.gangs].sort((a,b)=>a.name.localeCompare(b.name)).map(g=>`<option value="${esc(g.id)}"${g.id===mid?' selected':''}>${esc(g.name)}</option>`).join('')}</select></div>${mid||full?'':'<p>Marks your gang across this campaign.</p>'}</div>`}<div class="picks">${v.t.length?`<div class="pick on"><label for="asof">Standings</label><select id="asof"><option value="">Now</option>${[...v.t].reverse().map(x=>`<option${x===v.at?' selected':''}>${esc(x.name)}</option>`).join('')}</select></div>`:''}<div class="pick on by"><label for="by">Sort by</label><select id="by">${cols.map(([i,l])=>`<option value="${i}"${i===k?' selected':''}>${l}</option>`).join('')}</select></div></div>
-  <div class="scroll"><table class="stand"><thead><tr>${cols.map(([i,l])=>`<th scope="col"${i===k?` aria-sort="${d<0?'descending':'ascending'}"`:''}><button id="s-${i}" data-k="${i}" title="Sort by ${i==='ooa'?l:i==='wins'?'wins':l.toLowerCase()}">${short[i]||l}</button></th>`).join('')}</tr></thead><tbody>${rows.map(g=>`<tr${g.id===mid?' class="me"':''}><td><a href="${MM}/gang/${encodeURIComponent(g.id)}" ${ext}><span class="chip" style="background:${g.colour}"></span>${esc(g.name)}</a>${moved(v,g)}${g.id===mid?YOU:''}<small>${esc(g.type)}, ${esc(g.player)}</small><small>${esc(zone(g.player,c))}</small></td>${cols.slice(1).map(([i,l])=>`<td data-l="${l}">${i==='wins'?[g.wins,g.losses,g.draws].join('/'):g[i]===null?'–':num(g[i])}${MOVES.includes(i)&&was(g)?shift(g[i]-was(g)[i],i==='wins'?' W':''):''}</td>`).join('')}</tr>`).join('')}</tbody></table></div>
-  ${told?`<p class="note">${esc(told)}</p>`:''}<p class="note">Choose a gang to open its Munda Manager page. W/L/D is won, lost and drawn. Size is how many gangers it has, without the dead and the retired. OoA is how many enemies they took out of action.${old?` Size, OoA and Dead/Ret. are counted from saved rosters, the oldest from ${esc(when(old))}.`:''}${r.capped?' Games, wins, losses and draws count the latest 100 logged battles.':''}</p>`);
+  <div class="scroll"><table class="stand"><thead><tr>${cols.map(([i,l])=>`<th scope="col"${i===k?` aria-sort="${d<0?'descending':'ascending'}"`:''}><button id="s-${i}" data-k="${i}" title="Sort by ${['pct','ooa','per','dead'].includes(i)?l:i==='wins'?'wins':l.toLowerCase()}">${short[i]||l}</button></th>`).join('')}</tr></thead><tbody>${rows.map(g=>`<tr${g.id===mid?' class="me"':''}><td><a href="${MM}/gang/${encodeURIComponent(g.id)}" ${ext}><span class="chip" style="background:${g.colour}"></span>${esc(g.name)}</a>${moved(v,g)}${g.id===mid?YOU:''}<small>${esc(g.type)}, ${esc(g.player)}</small><small>${esc(zone(g.player,c))}</small></td>${cols.slice(1).map(([i,l])=>`<td data-l="${l}">${i==='wins'?[g.wins,g.losses,g.draws].join('/'):stat(i,g[i])}${MOVES.includes(i)&&was(g)?shift(g[i]-was(g)[i],i==='wins'?' W':''):''}</td>`).join('')}</tr>`).join('')}</tbody></table></div>
+  <p class="note">D/R = Dead/Retired</p>${told?`<p class="note">${esc(told)}</p>`:''}${r.capped?'<p class="note">Games, wins, losses and draws count the latest 100 logged battles.</p>':''}`);
 }
 // ---- Gangers: every fighter in the campaign, one gang at a time
 const RANK=['Leader','Champion','Ganger','Prospect','Juve','Brute','Pet','Crew'];
@@ -607,8 +610,7 @@ function gangers(c,r){
   const {k,d}=fsort, all=fighters(g,c), at=stats.gangs[g.id]?.fetched;
   const val=f=>k==='rank'?(RANK.indexOf(f.rank)+99)%99:k==='state'&&!f.is.length?'':f[k]; // healthy gangers sort after everyone with something wrong
   const rows=all.sort((a,b)=>{const x=val(a),y=val(b);return (typeof x==='number'?x-y:!x-!y||x.localeCompare(y))*d||b.cost-a.cost||a.name.localeCompare(b.name)});
-  const table=`<div class="scroll"><table class="fight"><thead><tr>${fcols.map(([i,l,w])=>`<th scope="col"${w?' class="w"':''}${i===k?` aria-sort="${d<0?'descending':'ascending'}"`:''}><button id="f-${i}" data-f="${i}" title="Sort by ${l==='XP'?l:l.toLowerCase()}">${l}</button></th>`).join('')}</tr></thead><tbody>${rows.map(f=>`<tr${f.gone?' class="gone"':''}><td><b><a ${sheet(f.id,g.id)}>${esc(f.name||'Unnamed')}</a></b><small>${esc(f.type)}</small>${f.state?`<small class="nar">${esc(f.state)}</small>`:''}</td><td class="w">${esc(f.rank)}</td><td class="w">${esc(f.state)}</td><td>${num(f.cost)}</td><td>${num(f.xp)}</td><td>${num(f.kills)}</td></tr>`).join('')}</tbody></table></div>
-  <p class="note">Roster from ${esc(new Date(at).toLocaleString([],{dateStyle:'medium',timeStyle:'short'}))}. OoA is how many enemies this ganger has taken out of action.</p>${SIGNIN}`;
+  const table=`<div class="scroll"><table class="fight"><thead><tr>${fcols.map(([i,l,w])=>`<th scope="col"${w?' class="w"':''}${i===k?` aria-sort="${d<0?'descending':'ascending'}"`:''}><button id="f-${i}" data-f="${i}" title="Sort by ${l==='XP'?l:l.toLowerCase()}">${l}</button></th>`).join('')}</tr></thead><tbody>${rows.map(f=>`<tr${f.gone?' class="gone"':''}><td><b><a ${sheet(f.id,g.id)}>${esc(f.name||'Unnamed')}</a></b><small>${esc(f.type)}</small>${f.state?`<small class="nar">${esc(f.state)}</small>`:''}</td><td class="w">${esc(f.rank)}</td><td class="w">${esc(f.state)}</td><td>${num(f.cost)}</td><td>${num(f.xp)}</td><td>${num(f.kills)}</td></tr>`).join('')}</tbody></table></div>`;
   const dead=lost(c).filter(f=>f.gid===g.id).length; // this gang only, as on the Memorial
   $('main').innerHTML=box('Gangers',`<div class="tally"><div><span>Out of actions</span><b>${at?num(all.reduce((n,f)=>n+f.kills,0)):'–'}</b></div><div><span>Deaths/Retired</span><b>${at||dead?num(dead):'–'}</b></div><p>For ${esc(g.name)} only.</p></div><div class="pick on"><label for="gf">Gang</label><select id="gf">${gs.map(x=>`<option value="${esc(x.id)}"${x===g?' selected':''}>${esc(x.name)}</option>`).join('')}</select>${c.myGang===false?'':`<button id="own" type="button" class="own" aria-pressed="${g===my}"${full?' disabled':''} title="${g===my?'Press to unlink this gang':full?'Unlink a gang in another campaign first':'Marks this gang as yours on this device'}">${g===my?'My gang':'This is my gang'}</button>${full?`<p class="note">You have ${MINE} gangs linked, which is the most. Unlink one to add this one.</p>`:''}`}</div>
   ${rows.length?table:`<div class="msg" role="status">${loading[g.id]?'Loading roster…':at?'This gang has no gangers yet.':'This roster could not be loaded. Try again later.'}</div>`}`);
@@ -702,8 +704,7 @@ function battles(c,r){
   $('main').innerHTML=box('Battles by Cycle',`<div class="scroll"><table class="mid"><thead><tr><th scope="col">Gang</th>${head}<th scope="col">Total</th></tr></thead><tbody>${body}</tbody></table></div>
   <p class="note">${marks(['W'])} won &ensp;${marks(['L'])} lost &ensp;${marks(['D'])} draw &ensp;${marks(['T'])} to play${loose?`<br>${count(loose,'battle')} reported without a cycle number, so only counted in the total.`:''}${r.capped?'<br>Counts the latest 100 logged battles.':''}</p>`)+
   box('Matchups',`<div class="scroll grid"><table class="mid"><thead><tr><th scope="col">Read Across</th>${gs.map(g=>`<th scope="col"${g===my?' class="me"':''}><span title="${esc(g.name)}">${esc(g.name)}</span></th>`).join('')}</tr></thead><tbody>${gs.map(a=>`<tr${a===my?' class="me"':''}><td>${esc(a.name)}</td>${gs.map(b=>a===b?'<td class="self"></td>':`<td${b===my?' class="me"':''}>${marks(met(a,b))}</td>`).join('')}</tr>`).join('')}</tbody></table></div>
-  <div class="vs"><div class="pick on"><label for="me">Gang</label><select id="me">${gs.map(g=>`<option value="${esc(g.id)}"${g===me?' selected':''}>${esc(g.name)}</option>`).join('')}</select></div><ul>${gs.filter(g=>g!==me).map(g=>`<li><span>${esc(g.name)}</span><span>${marks(met(me,g))||'<i>Not met yet</i>'}</span></li>`).join('')||'<li>No opponents yet</li>'}</ul></div>
-  <p class="note grid">An empty square means those two gangs have not met yet.</p>`);
+  <div class="vs"><div class="pick on"><label for="me">Gang</label><select id="me">${gs.map(g=>`<option value="${esc(g.id)}"${g===me?' selected':''}>${esc(g.name)}</option>`).join('')}</select></div><ul>${gs.filter(g=>g!==me).map(g=>`<li><span>${esc(g.name)}</span><span>${marks(met(me,g))||'<i>Not met yet</i>'}</span></li>`).join('')||'<li>No opponents yet</li>'}</ul></div>`);
 }
 let tsort='';
 function territories(c,r){
@@ -861,7 +862,7 @@ let flagUp=false,flagWas='';
 function flag(){
   const l=ours().slice(0,MINE),f=$('flag');
   f.hidden=!l.length;document.documentElement.classList.toggle('flagged',!!l.length);if(!l.length){flagUp=false;flagWas='';return}
-  const tile=({c,g})=>{const k=stats.gangs[g.id],at='#'+esc(c.slug)+'-',n=[['Rating',num(g.rating)],['Wealth',num(g.wealth)],['Credits',num(g.credits)],['Rep',num(g.rep)],['Terr.',num(g.terr)],['W/L/D',[g.wins,g.losses,g.draws].join('/')],['OoA',k?num(k.fighters.reduce((n,f)=>n+f.kills,0)):'–'],['Dead/Ret.',num(lost(c).filter(f=>f.gid===g.id).length)]];
+  const tile=({c,g})=>{const ooa=downs(stats.gangs[g.id]?.fighters),q=rates(g,ooa),at='#'+esc(c.slug)+'-',n=[['Rating',num(g.rating)],['Wealth',num(g.wealth)],['Credits',num(g.credits)],['Rep',num(g.rep)],['Terr.',num(g.terr)],['W/L/D',[g.wins,g.losses,g.draws].join('/')],['Win%',stat('pct',q.pct)],['OoA',stat('ooa',ooa)],['OoA/Battle',stat('per',q.per)],['Dead/Ret.',num(lost(c).filter(f=>f.gid===g.id).length)]];
     return `<section class="tile"${tint(c)}><h2>${esc(g.name)}</h2><p>${esc(c.short||c.name)}, ${esc(g.type)}</p><dl>${n.map(([a,b])=>`<div><dt>${a}</dt><dd>${b}</dd></div>`).join('')}</dl><div class="fgo"><a href="${at}gangs" data-to="gangs">Gang stats</a><a href="${at}gangers" data-to="gangers" data-id="${esc(g.id)}">Gangers</a><a href="${MM}/gang/${encodeURIComponent(g.id)}" ${ext}>Munda Manager</a></div></section>`};
   const html=`<button type="button" id="ftab" aria-expanded="${flagUp}" aria-controls="fbox"><span class="flags">${l.map(({g})=>`<svg viewBox="0 0 16 16" shape-rendering="crispEdges" aria-hidden="true" style="--deep:${g.colour}">${pixels('flag')}</svg>`).join('')}</span>My gangs</button><div id="fbox"><div><div class="in">${l.map(tile).join('')}</div></div></div>`;
   if(html===flagWas) return; // nothing new, so an open menu isn't disturbed
