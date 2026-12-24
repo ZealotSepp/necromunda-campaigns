@@ -13,7 +13,7 @@
 <meta property="og:image:alt" content="An underhive city in pixel art, under the site's name">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="version" content="202612240303">
+<meta name="version" content="202612240307">
 <meta name="theme-color" content="#857a66">
 <link rel="manifest" href="manifest.json">
 <link rel="icon" type="image/png" href="icon-192.png">
@@ -212,7 +212,8 @@ h1,h2,h3,b,.jump{letter-spacing:-.045em;word-spacing:-.12em}h1{font-size:clamp(2
 @media(max-width:640px){.tmap{padding:10px 6px}.hl{display:none}.hx path{stroke-width:6}.keys button{min-height:42px}}
 /* cycle changes */
 .d{font-weight:600;font-size:13px;white-space:nowrap}td .up{color:#8fdc9a}td .dn{color:#ff9d8f}
-/* rules page */
+/* rules page: one tile to a line, all the same height */
+.hub.src .rows{grid-template-columns:minmax(0,1fr);grid-auto-rows:1fr}.hub.src .row{height:100%}@container(min-width:720px){.hub.src .row{min-height:101px;align-content:center;align-items:center}}
 .homeward{margin-top:26px;text-align:center}
 /* rulebooks */
 .blurb{margin-bottom:14px;padding:11px 16px;background:var(--lift);border:1px solid var(--tile)}.blurb.red{background:#5e1410;border-color:#d9483b;color:#ffe6e1;font-weight:600}
@@ -432,7 +433,7 @@ function welcome(){
     (open.length?box('Open for sign-ups',`<p class="lead">${esc((w.hiring||'{campaigns}').replace('{campaigns}',crew))}<br>Gang lists due ${dated(listsEnd(open[0])-6e4)}.</p><a class="go" href="${esc(web(site.signup))}" ${ext}>Sign up</a>`):'')+
     box('Gameplay Trailer',`<div class="film"><iframe src="https://www.youtube-nocookie.com/embed/${encodeURIComponent(w.youtube)}" title="Gameplay trailer" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allow="encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe></div><p class="note"><a href="https://youtu.be/${encodeURIComponent(w.youtube)}" ${ext}>Watch on YouTube</a></p>`)+'</div>';
 }
-function sources(){$('main').innerHTML=`<div class="hub">${rows(null,site.rules)}</div>`}
+function sources(){$('main').innerHTML=`<div class="hub src">${rows(null,site.rules)}</div>`}
 const rows=(c,ms,r)=>{const n=r?{gangers:c&&read(c)?.gangs.length?`${num(toll(r).ooa)}<small> OoA</small>`:'',gangs:num(r.gangs.length),battles:num(r.battles),territories:`${num(held(r))}<small> of ${num(r.lands.length)} held</small>`}:{};
   return '<ul class="rows">'+ms.map(m=>`<li><a class="row" ${link(c,m)}>${icon(m.icon||m.view||'link')}<div><h2>${esc(m.label)}</h2><p>${esc(m.note)}</p></div>${n[m.view]?`<b>${n[m.view]}</b>`:''}</a></li>`).join('')+'</ul>'};
 // "books" on a campaign lists its rulebooks: by "id" where a book has one (a campaign's own version), else by slug.
