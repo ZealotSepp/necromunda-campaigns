@@ -13,7 +13,7 @@
 <meta property="og:image:alt" content="An underhive city in pixel art, under the site's name">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="version" content="202612240053">
+<meta name="version" content="202612240056">
 <meta name="theme-color" content="#857a66">
 <link rel="manifest" href="manifest.json">
 <link rel="icon" type="image/png" href="icon-192.png">
@@ -197,13 +197,13 @@ h1,h2,h3,b,.jump{letter-spacing:-.045em;word-spacing:-.12em}h1{font-size:clamp(2
 /* every item in a campaign's top bar opens its schedule */
 #clock{color:var(--ink);text-decoration:none}#clock:hover{background:color-mix(in srgb,var(--field) 84%,#fff)}#coming li{position:relative}#coming a{color:inherit;text-decoration:none}#coming a::after{content:"";position:absolute;inset:0}#coming li:hover{background:var(--lift)}#coming a:focus-visible{outline:0}#coming a:focus-visible::after{outline:2px solid var(--ink);outline-offset:2px}#coming span{white-space:nowrap}
 /* territory owners in their gang's colour */
-.holder{display:flex;align-items:baseline;overflow-wrap:anywhere}.holder .chip,.keys .chip{flex:none}.holder+.holder{margin-top:4px}@media(max-width:400px){.holder{font-size:13px;letter-spacing:-.06em}.holder .chip{margin-right:7px}}@media(max-width:350px){.holder{font-size:11.5px}.held .st{padding-inline:6px;font-size:12.5px}}
+.holder{display:block;font-weight:600;overflow-wrap:anywhere}.keys .chip{flex:none}.keys span{font-weight:600}.holder+.holder{margin-top:4px}@media(max-width:400px){.holder{font-size:13px;letter-spacing:-.06em}}@media(max-width:350px){.holder{font-size:11.5px}.held .st{padding-inline:6px;font-size:12.5px}}
 .tmap{padding:14px;background:var(--panel);border:1px solid var(--line)}.tmap svg{display:block;width:100%;max-width:900px;height:auto;margin:0 auto}
 .hv rect{fill:color-mix(in srgb,var(--tile) 9%,transparent)}.lt rect{fill:color-mix(in srgb,var(--tile) 55%,transparent)}.gd{fill:color-mix(in srgb,var(--tile) 16%,#0b0a08)}.sm{fill:#3f7a37}
 .hx{cursor:pointer}.hx path{fill:color-mix(in srgb,var(--g) 46%,#0b0c0b);stroke:var(--g);stroke-width:4}.hx.dk path{fill:var(--g);stroke:color-mix(in srgb,var(--g) 58%,#fff)}.hx.no path{fill:#0b0c0bcc;stroke:var(--dim);stroke-width:2;stroke-dasharray:6 5}
 .hx text{font:600 11.5px var(--mono);letter-spacing:-.05em;text-anchor:middle;fill:#fff;paint-order:stroke;stroke:#000;stroke-width:3px;stroke-linejoin:round;pointer-events:none}.hx:hover path{filter:brightness(1.3)}.hx.mine path{stroke:#fff;stroke-width:5}.hx.off{opacity:.16}.hx.at path{stroke:#fff;stroke-width:6;stroke-dasharray:none}
-.tell{margin:12px 0;text-align:center;color:var(--dim)}.tell:empty{margin:0 0 12px}.tell b{color:var(--ink)}.tell .holder{display:inline-flex;margin-left:6px;color:var(--ink)}
-.keys{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,250px),1fr));gap:0 18px;max-width:900px;margin:0 auto;padding-top:8px;border-top:1px dashed var(--line)}.keys button{display:flex;align-items:center;min-height:34px;padding:4px 8px;border:0;background:none;color:var(--ink);font:400 14px/1.3 var(--mono);letter-spacing:-.04em;text-align:left;cursor:pointer}.keys b{margin-left:auto;padding-left:10px;color:var(--dim)}.keys button:hover{background:var(--lift)}.keys [aria-pressed=true]{background:var(--field)}.keys [aria-pressed=true] b{color:var(--ink)}
+.tell{margin:12px 0;text-align:center;color:var(--dim)}.tell:empty{margin:0 0 12px}.tell b{color:var(--ink)}.tell .holder{display:inline;margin-left:2px}
+.keys{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,250px),1fr));gap:0 18px;max-width:900px;margin:0 auto;padding-top:8px;border-top:1px dashed var(--line)}.keys button{display:flex;align-items:center;min-height:34px;padding:4px 8px;border:0;background:none;color:var(--ink);font:400 14px/1.3 var(--mono);letter-spacing:-.04em;text-align:left;cursor:pointer}.keys b{margin-left:auto;padding-left:10px;color:var(--dim)}.keys button:hover{background:var(--lift)}.keys [aria-pressed=true]{background:var(--lift);box-shadow:inset 0 0 0 1px var(--tile)}.keys [aria-pressed=true] b{color:var(--ink)}
 @media(max-width:640px){.tmap{padding:10px 6px}.hx text{display:none}.hx path{stroke-width:6}.keys button{min-height:42px}}
 /* cycle changes */
 .d{font-weight:600;font-size:13px;white-space:nowrap}td .up{color:#8fdc9a}td .dn{color:#ff9d8f}
@@ -434,10 +434,13 @@ const rows=(c,ms,r)=>{const n=r?{gangers:c&&read(c)?.gangs.length?`${num(toll(r)
   return '<ul class="rows">'+ms.map(m=>`<li><a class="row" ${link(c,m)}>${icon(m.icon||m.view||'link')}<div><h2>${esc(m.label)}</h2><p>${esc(m.note)}</p></div>${n[m.view]?`<b>${n[m.view]}</b>`:''}</a></li>`).join('')+'</ul>'};
 // "books" on a campaign lists its rulebooks: by "id" where a book has one (a campaign's own version), else by slug.
 const bks=c=>(c.books||[]).map(b=>books.find(x=>(x.id||x.slug)===b)).filter(Boolean);
-// How light a gang's colour is, and the gang's name beside a small square of it.
+// How light a gang's colour is, and that colour as lettering: one too dark to read on the page is brightened, then paled, just until it can be.
 const six=h=>(h=h.slice(1),h.length<5?[...h].map(x=>x+x).join('').slice(0,6):h.slice(0,6));
 const lum=h=>{const [R,G,B]=[0,2,4].map(i=>{const v=parseInt(six(h).slice(i,i+2),16)/255;return v<=.04045?v/12.92:((v+.055)/1.055)**2.4});return .2126*R+.7152*G+.0722*B};
-const held_=(g,h)=>`<span class="holder"><span class="chip" style="background:${h}"></span><span>${esc(g.name)}</span></span>`;
+const letters=h=>{let p=[0,2,4].map(i=>parseInt(six(h).slice(i,i+2),16));const hex=()=>'#'+p.map(x=>Math.round(x).toString(16).padStart(2,'0')).join(''),dark=()=>lum(hex())<.3,top=Math.max(...p);
+  for(let i=1;top&&i<=20&&dark()&&Math.max(...p)<255;i++) p=p.map(x=>Math.min(255,x*1.08));
+  for(let i=0;i<40&&dark();i++) p=p.map(x=>x+(255-x)*.05);return hex()};
+const held_=(g,h)=>`<span class="holder" style="color:${letters(h)}">${esc(g.name)}</span>`;
 // ---- Territory map. maps.json holds the layout: column, row (odd columns sit half a row lower) and the start of the territory's id. Who holds what comes from the live stats.
 let maps={},spot='',show_='';
 const HX=67,HY=77.4,hexAt=(q,k)=>[80+q*HX,316+(k+(q%2?.5:0))*HY];
@@ -456,7 +459,7 @@ function chart(c,r){
     return `<g class="hx${g?'':' no'}${dark?' dk':''}${g&&g.id===my?' mine':''}${show_&&g?.id!==show_?' off':''}${spot===t.id?' at':''}" data-t="${esc(t.id)}"${h?` style="--g:#${six(h)}"`:''}><path d="${hexd(x,y,42)}"/><text x="${x}" y="${y-(L.length-1)*6.5+4}">${L.map((w,i)=>`<tspan x="${x}" dy="${i?13:0}">${esc(w)}</tspan>`).join('')}</text></g>`};
   const t=r.lands.find(t=>t.id===spot),gs=r.gangs.map(g=>({g,n:r.lands.filter(t=>t.owning_gangs?.some(o=>o.id===g.id)).length})).filter(x=>x.n).sort((a,b)=>b.n-a.n||a.g.name.localeCompare(b.g.name)),off=r.lands.filter(t=>!on.has(t.id.slice(0,8)));
   const tell=t?`<b>${esc(t.name)}</b> ${t.owning_gangs?.length?'held by '+t.owning_gangs.map(g=>held_(g,hue(g.id))).join(' '):'is unclaimed'}`:'';
-  return box('Territory Map',`<div class="tmap"><svg viewBox="0 0 974 1000" role="img" aria-label="Map of who holds each territory. The same list is in the table below.">${backdrop()}${m.map(cell).join('')}</svg><p class="tell" role="status">${tell}</p><div class="keys">${gs.map(({g,n})=>`<button type="button" data-hold="${esc(g.id)}" aria-pressed="${show_===g.id}"><span class="chip" style="background:${g.colour}"></span><span>${esc(g.name)}</span><b>${n}</b></button>`).join('')}</div></div>${off.length?`<p class="note">Not on the map yet: ${esc(list(off.map(t=>t.name)))}.</p>`:''}`,'maps');
+  return box('Territory Map',`<div class="tmap"><svg viewBox="0 0 974 1000" role="img" aria-label="Map of who holds each territory. The same list is in the table below.">${backdrop()}${m.map(cell).join('')}</svg><p class="tell" role="status">${tell}</p><div class="keys">${gs.map(({g,n})=>`<button type="button" data-hold="${esc(g.id)}" aria-pressed="${show_===g.id}"><span class="chip" style="background:${g.colour}"></span><span style="color:${letters(g.colour)}">${esc(g.name)}</span><b>${n}</b></button>`).join('')}</div></div>${off.length?`<p class="note">Not on the map yet: ${esc(list(off.map(t=>t.name)))}.</p>`:''}`,'maps');
 }
 function hub(c,r){
   const g=own(c,r); // the linked gang sits above the menu and opens its roster
@@ -638,7 +641,7 @@ function battles(c,r){
   $('main').innerHTML=box('Battles by Cycle',`<div class="scroll"><table class="mid"><thead><tr><th scope="col">Gang</th>${head}<th scope="col">Total</th></tr></thead><tbody>${body}</tbody></table></div>
   <p class="note">${marks(['W'])} won &ensp;${marks(['L'])} lost &ensp;${marks(['D'])} draw &ensp;${marks(['T'])} to play${loose?`<br>${count(loose,'battle')} reported without a cycle number, so only counted in the total.`:''}${r.capped?'<br>Counts the latest 100 logged battles.':''}</p>`)+
   box('Matchups',`<div class="scroll grid"><table class="mid"><thead><tr><th scope="col">Read Across</th>${gs.map(g=>`<th scope="col"${g===my?' class="me"':''}><span title="${esc(g.name)}">${esc(g.name)}</span></th>`).join('')}</tr></thead><tbody>${gs.map(a=>`<tr${a===my?' class="me"':''}><td>${esc(a.name)}</td>${gs.map(b=>a===b?'<td class="self"></td>':`<td${b===my?' class="me"':''}>${marks(met(a,b))}</td>`).join('')}</tr>`).join('')}</tbody></table></div>
-  <div class="vs"><div class="pick"><label for="me">Gang</label><select id="me">${gs.map(g=>`<option value="${esc(g.id)}"${g===me?' selected':''}>${esc(g.name)}</option>`).join('')}</select></div><ul>${gs.filter(g=>g!==me).map(g=>`<li><span>${esc(g.name)}</span><span>${marks(met(me,g))||'<i>Not met yet</i>'}</span></li>`).join('')||'<li>No opponents yet</li>'}</ul></div>
+  <div class="vs"><div class="pick on"><label for="me">Gang</label><select id="me">${gs.map(g=>`<option value="${esc(g.id)}"${g===me?' selected':''}>${esc(g.name)}</option>`).join('')}</select></div><ul>${gs.filter(g=>g!==me).map(g=>`<li><span>${esc(g.name)}</span><span>${marks(met(me,g))||'<i>Not met yet</i>'}</span></li>`).join('')||'<li>No opponents yet</li>'}</ul></div>
   <p class="note grid">An empty square means those two gangs have not met yet.</p>`);
 }
 let tsort='';
