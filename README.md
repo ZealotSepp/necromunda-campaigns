@@ -41,11 +41,13 @@ When someone opens the site, their browser asks Munda Manager for the campaign n
 
 **When a campaign ends.** After its last cycle it says INACTIVE. `archiveAfterDays` (14) days later it leaves the top bar and moves to the Campaign Archive on the main page. This happens by itself.
 
-**Recording a cycle (Arbitrator).** Open `record.html` at the end of your site's address. When a cycle has ended, press the button, wait, download `history.json`, and upload it over the one on GitHub. Nothing on the site links to this page, but anyone with the address can open it. They can only download a copy for themselves; the site changes only when you upload.
+**Recording a cycle (Arbitrator).** Open `record.html` at the end of your site's address. When a cycle has ended, press the button, wait, download `history.json`, and upload it over the one on GitHub. Nothing on the site links to this page, but anyone with the address can open it. They can only download a copy for themselves; the site changes only when you upload. Each ganger is saved with their Munda Manager id. Recordings made before ids were saved keep working.
 
 **Cycle changes.** The Gangs page reads `history.json` and shows what each gang gained or lost since the recording before. Nothing to set up: upload the new `history.json` after recording a cycle and it appears. A cycle that was never recorded is skipped, and the page says which one it is comparing with.
 
-**Memorial.** Lists everyone killed or retired, from the recordings in `history.json` and any newer rosters. It fills itself in. The bar that opens it stays hidden until there is somebody to list. A ganger deleted before a recording was made can't be listed, only counted with `gone`. "By Cycle 3" means no earlier recording exists to say exactly when.
+**Memorial.** Lists everyone killed or retired, from the recordings in `history.json` and any newer rosters. It fills itself in. The bar that opens it stays hidden until there is somebody to list. A ganger deleted before a recording was made can't be listed, only counted with `gone`. "By Cycle 3" means no earlier recording exists to say exactly when. Gangers are matched between recordings by id; where a recording has no ids, by name, type and numbers.
+
+**Ganger links.** Names on the Gangers and Memorial pages open the ganger's Munda Manager page. If the ganger's id isn't known, as in the Post-Rebellion Cycle 3 recording, the name opens their gang's page instead. Munda Manager may ask visitors to sign in.
 
 **My gang.** On the Gangers page, a player can press "This is my gang" to highlight it across that campaign, and press it again to undo that. Linked gangs also show at the top of the home page: one per campaign, three at most. It is saved only on their device. To turn it off for a campaign, add `"myGang": false` to it.
 

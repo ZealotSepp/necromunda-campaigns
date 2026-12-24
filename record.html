@@ -57,7 +57,7 @@ async function snapshot(c,tell){
     tell(`gang ${i+1} of ${gangs.length}, ${g.name}`);
     const r=await ask(`/api/gangs/${encodeURIComponent(g.id)}/data`);
     if(!Array.isArray(r.fighters)) throw new Error(g.name+' came back without gangers');
-    g.fighters=r.fighters.map(f=>({name:f.name,type:f.type,subtypes:f.subtypes||[],cost:f.cost||0,xp:f.xp||0,kills:f.kills||0,...(f.is_vehicle?{vehicle:true}:{}),is:['killed','retired','enslaved','captured','recovery','starved'].filter(k=>f[k])}));
+    g.fighters=r.fighters.map(f=>({id:f.id,name:f.name,type:f.type,subtypes:f.subtypes||[],cost:f.cost||0,xp:f.xp||0,kills:f.kills||0,...(f.is_vehicle?{vehicle:true}:{}),is:['killed','retired','enslaved','captured','recovery','starved'].filter(k=>f[k])}));
   }
   const id=x=>x?.id, people=p=>{if(typeof p==='string'){try{p=JSON.parse(p)}catch{p=[]}}return (Array.isArray(p)?p:[]).map(x=>x.gang_id)};
   return {taken:new Date().toISOString(),gone:c.gone,gangs,
