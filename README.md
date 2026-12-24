@@ -4,24 +4,24 @@ A free fan site. Stats come from Munda Manager's public campaign feed.
 
 | File | What it is |
 |---|---|
-| `site.json` | Campaigns, dates, announcements, player time zones, menus. **You'll edit this one most.** |
-| `maps.json` | Where each territory sits on a campaign's map |
-| `rules.json` | The text of Campaign Rules, Narrative Events and the Tools Guide, plus the keyword list |
+| `data/site.json` | Campaigns, dates, announcements, player time zones, menus. **You'll edit this one most.** |
+| `data/maps.json` | Where each territory sits on a campaign's map |
+| `data/rules.json` | The text of Campaign Rules, Narrative Events and the Tools Guide, plus the keyword list |
 | `index.html` | The site's design and code |
-| `data.json` | A starter copy of the stats, shown only until live ones load |
-| `record.html`, `history.json` | The cycle recorder and the stats it has saved |
+| `data/data.json` | A starter copy of the stats, shown only until live ones load |
+| `record.html`, `data/history.json` | The cycle recorder and the stats it has saved |
 | `LICENSE.txt` | MIT License for the site's code. Necromunda and its names belong to Games Workshop and aren't covered by it |
-| `banner.png` | The banner picture. It is see-through ink, so each page shows it in its own colour |
-| `card.png` | The picture shown when the link is shared, on Discord for example. The words beside it are at the top of `index.html` |
-| `manifest.json`, `sw.js`, `icon-*.png` | Make the site installable and keep a copy for offline use |
+| `images/banner.png` | The banner picture. It is see-through ink, so each page shows it in its own colour |
+| `images/card.png` | The picture shown when the link is shared, on Discord for example. The words beside it are at the top of `index.html` |
+| `manifest.json`, `sw.js`, `images/icon-*.png` | Make the site installable and keep a copy for offline use |
 
 To edit on GitHub: open the file, click the pencil, make the change, click **Commit changes**. The site updates in a minute or two.
 
 ## How stats update
 
-When someone opens the site, their browser asks Munda Manager for the campaign numbers, then keeps the answer for 30 minutes before asking again. On the Gangers page it asks only for the gang they pick. A visitor never sends more than 9 requests a minute; Munda Manager's limit is 10. To change the wait, edit `refreshMinutes` in `site.json`.
+When someone opens the site, their browser asks Munda Manager for the campaign numbers, then keeps the answer for 30 minutes before asking again. On the Gangers page it asks only for the gang they pick. A visitor never sends more than 9 requests a minute; Munda Manager's limit is 10. To change the wait, edit `refreshMinutes` in `data/site.json`.
 
-## Common edits in site.json
+## Common edits in data/site.json
 
 **Set a campaign's dates.** `start` is the day Cycle 1 begins, at midnight UTC-5. `listsDue` runs to the end of that day; the sign-up link disappears when it passes. Status, countdown and Schedule all follow these two.
 
@@ -37,39 +37,39 @@ When someone opens the site, their browser asks Munda Manager for the campaign n
 
 **Add a campaign's Vox Channel button.** Paste its Discord channel link between the quotes of that campaign's `"vox": ""`. The button says Sign up until the list deadline passes, then turns into Vox Channel by itself. It stays greyed out until there is a link, and links can go in early.
 
-**Rules page.** The tiles are the `rules` list in `site.json`: `label`, `note`, `url`, and an optional `icon`. When a new FAQ comes out, change its `url` and `note` there.
+**Rules page.** The tiles are the `rules` list in `data/site.json`: `label`, `note`, `url`, and an optional `icon`. When a new FAQ comes out, change its `url` and `note` there.
 
-**Territory map.** It sits on the campaign's main page, beside the vox-log. On phones and narrow screens the map comes first and the vox-log goes below it. `maps.json` holds each campaign's layout: for every hex its column, its row, and the first 8 characters of the territory's Munda Manager id. Names, owners and colours come from the live stats, so the map keeps itself up to date. A campaign with no layout and no scene shows no map and gives the vox-log the full width, and a territory missing from the layout is named under the map.
+**Territory map.** It sits on the campaign's main page, beside the vox-log. On phones and narrow screens the map comes first and the vox-log goes below it. `data/maps.json` holds each campaign's layout: for every hex its column, its row, and the first 8 characters of the territory's Munda Manager id. Names, owners and colours come from the live stats, so the map keeps itself up to date. A campaign with no layout and no scene shows no map and gives the vox-log the full width, and a territory missing from the layout is named under the map.
 
-**Scene.** The picture behind the territory map. `"scene": "dome"` on a campaign in `site.json` draws the Dust Falls dome; without it the campaign gets the hive spire. A campaign with a scene shows its map right away, as a picture only, before it has any territories. Once it has a layout in `maps.json` and territories on Munda Manager, the hexes and the list of gangs appear by themselves. Both pictures are drawn by code in `index.html` (`domeCity()` and `backdrop()`) in the campaign's `colour`, so there are no image files.
+**Scene.** The picture behind the territory map. `"scene": "dome"` on a campaign in `data/site.json` draws the Dust Falls dome; without it the campaign gets the hive spire. A campaign with a scene shows its map right away, as a picture only, before it has any territories. Once it has a layout in `data/maps.json` and territories on Munda Manager, the hexes and the list of gangs appear by themselves. Both pictures are drawn by code in `index.html` (`domeCity()` and `backdrop()`) in the campaign's `colour`, so there are no image files.
 
 **Campaign Start** in a campaign's top bar is the day lists are due, or the first day of Cycle 1 if there is no list deadline.
 
 **When a campaign ends.** After its last cycle it says INACTIVE. `archiveAfterDays` (14) days later it leaves the top bar and moves to the Campaign Archive on the main page. This happens by itself.
 
-**Recording a cycle (Arbitrator).** Open `record.html` at the end of your site's address. When a cycle has ended, press the button, wait, download `history.json`, and upload it over the one on GitHub. Nothing on the site links to this page, but anyone with the address can open it. They can only download a copy for themselves; the site changes only when you upload. Each ganger is saved with their Munda Manager id. Recordings made before ids were saved keep working.
+**Recording a cycle (Arbitrator).** Open `record.html` at the end of your site's address. When a cycle has ended, press the button, wait, and download `history.json`. On GitHub, open the `data` folder, choose **Add file** and **Upload files**, drop it in and press **Commit changes**. It replaces the old one. Nothing on the site links to this page, but anyone with the address can open it. They can only download a copy for themselves; the site changes only when you upload. Each ganger is saved with their Munda Manager id. Recordings made before ids were saved keep working.
 
-**Cycle changes.** The Gangs page reads `history.json` and shows what each gang gained or lost since the recording before. Nothing to set up: upload the new `history.json` after recording a cycle and it appears. A cycle that was never recorded is skipped, and the page says which one it is comparing with. `"recordFrom": "Downtime"` on a campaign makes that its first recording: earlier ones are left out of Standings and the recorder no longer offers them, but the Memorial still reads any already in `history.json`.
+**Cycle changes.** The Gangs page reads `data/history.json` and shows what each gang gained or lost since the recording before. Nothing to set up: upload the new `history.json` to the `data` folder after recording a cycle and it appears. A cycle that was never recorded is skipped, and the page says which one it is comparing with. `"recordFrom": "Downtime"` on a campaign makes that its first recording: earlier ones are left out of Standings and the recorder no longer offers them, but the Memorial still reads any already in `data/history.json`.
 
-**Memorial.** Lists everyone killed or retired, from the recordings in `history.json` and any newer rosters. It fills itself in. The bar that opens it stays hidden until there is somebody to list. A ganger deleted before a recording was made can't be listed, only counted with `gone`. "By Cycle 3" means no earlier recording exists to say exactly when. Gangers are matched between recordings by id; where a recording has no ids, by name, type and numbers.
+**Memorial.** Lists everyone killed or retired, from the recordings in `data/history.json` and any newer rosters. It fills itself in. The bar that opens it stays hidden until there is somebody to list. A ganger deleted before a recording was made can't be listed, only counted with `gone`. "By Cycle 3" means no earlier recording exists to say exactly when. Gangers are matched between recordings by id; where a recording has no ids, by name, type and numbers.
 
 **Ganger links.** Pressing anywhere in a ganger's box on the Gangers and Memorial pages opens their Munda Manager page. A gang's box on the Gangs page opens the gang's. If the ganger's id isn't known, as in the Post-Rebellion Cycle 3 recording, it opens their gang's page instead. Munda Manager may ask visitors to sign in.
 
 **My gang.** A player can pick their gang in the "My gang" list on the Gangs page, or press "This is my gang" on the Gangers page. It is highlighted across that campaign, and the "My gangs" tab at the bottom of every page pulls up a tile for each of their gangs, in the campaign's colour, with its numbers and buttons to its row on the Gangs page, its gangers and its Munda Manager page. Until they pick one, the tab tells them to go to their campaign. It is hidden when no active campaign lets them pick. Choose "Pick your gang", or press the button again, to undo it. One gang per campaign, three at most. It is saved only on their device. To turn it off for a campaign, add `"myGang": false` to it.
 
-**Post-Cycle column.** The wording is under `schedule` › `postCycle` in `site.json`: `default` covers every phase without its own line. `note` is the line under the table. `"postCycle": true` on a campaign shows the column.
+**Post-Cycle column.** The wording is under `schedule` › `postCycle` in `data/site.json`: `default` covers every phase without its own line. `note` is the line under the table. `"postCycle": true` on a campaign shows the column.
 
-**Rules and sign-ups per campaign.** `books` lists which rules a campaign shows, and `"signup": true` adds the sign-up link. It can also be a link in quotes, for a campaign with its own sign-up tab. A campaign can have its own version of a rulebook: give that book an `id` in `rules.json` and list the id in `books`. Post-Rebellion does this with `pr-campaign-rules` and `pr-narrative-events`. `blurb` on a book is the line at the top of its contents page. Add `"blurbRed": true` beside it to make that line a red box.
+**Rules and sign-ups per campaign.** `books` lists which rules a campaign shows, and `"signup": true` adds the sign-up link. It can also be a link in quotes, for a campaign with its own sign-up tab. A campaign can have its own version of a rulebook: give that book an `id` in `data/rules.json` and list the id in `books`. Post-Rebellion does this with `pr-campaign-rules` and `pr-narrative-events`. `blurb` on a book is the line at the top of its contents page. Add `"blurbRed": true` beside it to make that line a red box.
 
-**Show a button in the guide.** In `rules.json`, write `[[Save]]` to make the word look like a button. `[[edit:Edit]]`, `[[swords:...]]`, `[[book:...]]` and `[[dots:...]]` add an icon. `**words**` makes them bold, and `[words](#tools-guide-post-cycles)` links to another page of the site (use the part of its address after the `#`, sign included).
+**Show a button in the guide.** In `data/rules.json`, write `[[Save]]` to make the word look like a button. `[[edit:Edit]]`, `[[swords:...]]`, `[[book:...]]` and `[[dots:...]]` add an icon. `**words**` makes them bold, and `[words](#tools-guide-post-cycles)` links to another page of the site (use the part of its address after the `#`, sign included).
 
-**The guide's drawn menus.** These are the `screens` blocks in `rules.json`. The words, and the step numbers (`n`), can be edited there.
+**The guide's drawn menus.** These are the `screens` blocks in `data/rules.json`. The words, and the step numbers (`n`), can be edited there.
 
-**Announce a section early.** In `rules.json`, a section with `"soon": true` shows a "Coming Soon" page and is marked "Coming soon" in the contents list. This repository is public, so leave `blocks` empty until the text can be seen. To publish it, fill in `blocks` and remove `"soon"`.
+**Announce a section early.** In `data/rules.json`, a section with `"soon": true` shows a "Coming Soon" page and is marked "Coming soon" in the contents list. This repository is public, so leave `blocks` empty until the text can be seen. To publish it, fill in `blocks` and remove `"soon"`.
 
-**Number a list.** Lists in `rules.json` have no numbers. Add `"num": true` beside a list's `ol` to number it, for steps that must be done in order.
+**Number a list.** Lists in `data/rules.json` have no numbers. Add `"num": true` beside a list's `ol` to number it, for steps that must be done in order.
 
-**Add a keyword.** In `rules.json`, add a line to `keywords`: `{ "term": "Frenzy", "kind": "Condition", "match": ["Frenzy"] }`. `match` lists the exact spellings to mark.
+**Add a keyword.** In `data/rules.json`, add a line to `keywords`: `{ "term": "Frenzy", "kind": "Condition", "match": ["Frenzy"] }`. `match` lists the exact spellings to mark.
 
 **Extend a cycle.** Add an `ends` line under that campaign. Later cycles move with it.
 
@@ -96,7 +96,7 @@ To show something different in one campaign, give that campaign its own list. It
 
     "timezones": { "joercoll": "AM", "another-player": "AUS" }
 
-**If the site says "The campaigns did not load"**, there's probably a missing comma or quote in `site.json`. Paste the file into jsonlint.com to find it, or undo the change from the file's History on GitHub.
+**If the site says "The campaigns did not load"**, there's probably a missing comma or quote in `data/site.json`. Paste the file into jsonlint.com to find it, or undo the change from the file's History on GitHub.
 
 ## Installing it on a phone
 
@@ -107,4 +107,4 @@ Open it once while online. After that the rules, events and last-loaded stats wo
 
 ## New versions of the site
 
-`index.html` and `sw.js` both carry a release number. When the one on GitHub is higher than the one a visitor has, their saved copy is replaced and the page reloads once by itself. Always upload those two files together. Edits to `site.json` and `rules.json` don't need any of this: they show on the next page load.
+`index.html` and `sw.js` both carry a release number. When the one on GitHub is higher than the one a visitor has, their saved copy is replaced and the page reloads once by itself. Always upload those two files together. Edits to `data/site.json` and `data/rules.json` don't need any of this: they show on the next page load.

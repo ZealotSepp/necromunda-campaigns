@@ -3,7 +3,7 @@
 <title>Cycle Recorder</title>
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex,nofollow">
-<link rel="icon" type="image/png" href="icon-192.png">
+<link rel="icon" type="image/png" href="images/icon-192.png">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:ital,wght@0,400;0,600;0,700;1,400&family=VT323&display=swap">
 <style>
 /* For the Arbitrator. Nothing on the site links here. */
@@ -20,7 +20,7 @@ main{max-width:760px;margin:auto;padding:clamp(20px,5vw,44px) 16px 60px}h1{font-
 <p>Saves every gang and ganger as they stand when a cycle ends. Press the button, then add the file it gives you to GitHub.</p>
 <button class="go" id="go" disabled>Loading…</button>
 <p id="say" role="status"></p>
-<div id="done" hidden><h2>Saved. One step left</h2><ol><li>Download the file below.</li><li>On GitHub, open the site’s files and choose Add file, then Upload files.</li><li>Drop in <b>history.json</b> and press Commit changes.</li></ol><button class="go" id="get">Download history.json</button></div>
+<div id="done" hidden><h2>Saved. One step left</h2><ol><li>Download the file below.</li><li>On GitHub, open the site’s data folder, then choose Add file and Upload files.</li><li>Drop in <b>history.json</b>, which replaces the old one, and press Commit changes.</li></ol><button class="go" id="get">Download history.json</button></div>
 <div id="list"></div>
 </main><script>
 {
@@ -97,7 +97,7 @@ addEventListener('beforeunload',e=>{if(busy) e.preventDefault()});
 (async()=>{
   try{
     const get=f=>fetch(f,{cache:'no-store'}).then(r=>r.ok?r.json():Promise.reject(new Error(f)));
-    site=await get('site.json');history=await get('history.json');
+    site=await get('data/site.json');history=await get('data/history.json');
     // anything recorded here but not on GitHub yet
     let mine={};try{mine=JSON.parse(localStorage.getItem('recorded'))||{}}catch{}
     for(const [s,all] of Object.entries(mine)) for(const [p,x] of Object.entries(all)) if(!(history[s]?.[p]?.taken>=x.taken)){(history[s]??={})[p]=x;$('done').hidden=false}

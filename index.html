@@ -7,17 +7,17 @@
 <meta property="og:url" content="https://zealotsepp.github.io/necromunda-campaigns/">
 <meta property="og:title" content="TTS Underhive Campaigns">
 <meta property="og:description" content="This is a site for organizing Necromunda campaigns on TTS.">
-<meta property="og:image" content="https://zealotsepp.github.io/necromunda-campaigns/card.png">
+<meta property="og:image" content="https://zealotsepp.github.io/necromunda-campaigns/images/card.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="An underhive city in pixel art, under the site's name">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="version" content="202612241547">
+<meta name="version" content="202612241805">
 <meta name="theme-color" content="#857a66">
 <link rel="manifest" href="manifest.json">
-<link rel="icon" type="image/png" href="icon-192.png">
-<link rel="apple-touch-icon" href="icon-180.png">
+<link rel="icon" type="image/png" href="images/icon-192.png">
+<link rel="apple-touch-icon" href="images/icon-180.png">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:ital,wght@0,400;0,600;0,700;1,400&family=VT323&display=swap">
 <style>
 /* Cogitator look: every page is a terminal. Everything coloured comes from one value, --c: bone for the site, then each campaign's own (site.json).
@@ -35,7 +35,7 @@ p{margin:0}ul{list-style:none;margin:0;padding:0}a{color:var(--link)}
 .wrap,header>div{width:100%;max-width:1360px;margin-inline:auto;padding-inline:clamp(16px,2.6vw,32px)}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 /* banner.png is drawn small, in dark ink on glass, over the page's own colour, and shown 3 times larger (2 on phones) */
-header{height:156px;display:flex;align-items:center;background:linear-gradient(90deg,#0d0a09d9,#0d0a0999 38%,#0d0a0900 62%),url(banner.png) 71% 100%/auto 156px repeat-x,var(--tile);image-rendering:pixelated}
+header{height:156px;display:flex;align-items:center;background:linear-gradient(90deg,#0d0a09d9,#0d0a0999 38%,#0d0a0900 62%),url(images/banner.png) 71% 100%/auto 156px repeat-x,var(--tile);image-rendering:pixelated}
 @media(max-width:900px){header{height:104px;background-size:auto,auto 104px,auto}}
 h1{font-size:clamp(32px,5vw,52px);text-shadow:0 1px 3px #120b09,0 0 14px #120b09}
 .strip{background:var(--panel);border-bottom:1px solid var(--line);position:sticky;top:0;z-index:5}
@@ -1003,11 +1003,11 @@ async function updateSite(){
 (async()=>{
   try{
     updateSite();
-    const mp=text('maps.json').then(t=>JSON.parse(t)||{}).catch(()=>({}));
-    const h=text('history.json').then(t=>JSON.parse(t)||{}).catch(()=>({}));
-    site=JSON.parse(await text('site.json'));
-    books=await text('rules.json').then(t=>{const j=JSON.parse(t);setWords(j.keywords);return j.books}).catch(()=>[]);
-    stats=JSON.parse(await text('data.json'));try{localStorage.removeItem('stats')}catch{}
+    const mp=text('data/maps.json').then(t=>JSON.parse(t)||{}).catch(()=>({}));
+    const h=text('data/history.json').then(t=>JSON.parse(t)||{}).catch(()=>({}));
+    site=JSON.parse(await text('data/site.json'));
+    books=await text('data/rules.json').then(t=>{const j=JSON.parse(t);setWords(j.keywords);return j.books}).catch(()=>[]);
+    stats=JSON.parse(await text('data/data.json'));try{localStorage.removeItem('stats')}catch{}
     past=await h;maps=await mp;
     draw();land();
     await Promise.all(site.campaigns.map(refresh));
