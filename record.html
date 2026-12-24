@@ -34,7 +34,9 @@ function phases(c){
   for(let n=1;n<=s.cycles;n++){all.push(['Cycle '+n,s.cycleDays]);if(n===s.downtimeAfter)all.push(['Downtime',s.downtimeDays])}
   return all.map(([name,days])=>{const e=stamp(c.ends?.[name]||''),from=t;t=isNaN(e)?t+days*864e5:e;return{name,from,to:t}});
 }
-const ended=c=>phases(c).filter(p=>p.to<=Date.now()).at(-1), current=c=>phases(c).find(p=>p.from<=Date.now()&&Date.now()<p.to);
+// "recordFrom" on a campaign in site.json names its first recording; phases before it are never offered
+const counted=c=>{const all=phases(c);return all.slice(Math.max(0,all.findIndex(p=>p.name===c.recordFrom)))};
+const ended=c=>counted(c).filter(p=>p.to<=Date.now()).at(-1), current=c=>phases(c).find(p=>p.from<=Date.now()&&Date.now()<p.to);
 const saved=(c,p)=>p&&history[c.slug]?.[p.name], due=()=>site.campaigns.filter(c=>ended(c)&&!saved(c,ended(c)));
 
 // Munda Manager allows 10 requests a minute; this stays at 8.
@@ -82,7 +84,7 @@ function draw(){
   const d=due(),next=site.campaigns.map(c=>current(c)?.to??phases(c)[0]?.to).filter(t=>t>Date.now()).sort((a,b)=>a-b)[0];
   $('go').disabled=busy||!d.length;$('go').textContent=busy?'Recording…':d.length?'Record '+d.map(c=>`${c.short||c.name} ${ended(c).name}`).join(', '):next?`Nothing to record until ${day(next)}`:'Every campaign is finished';
   $('list').innerHTML=site.campaigns.map((c,i)=>{
-    const p=ended(c),now=current(c),have=phases(c).filter(x=>saved(c,x)).map(x=>`${x.name} (${day(saved(c,x).taken)})`);
+    const p=ended(c),now=current(c),have=counted(c).filter(x=>saved(c,x)).map(x=>`${x.name} (${day(saved(c,x).taken)})`);
     const q=p&&saved(c,p)?p:now||p;
     return `<div class="row" style="--c:${esc(c.colour)}"><h2>${esc(c.name)}</h2><p>${have.length?'Saved: '+esc(have.join(', ')):'Nothing saved yet'}${now?`<br>${esc(now.name)} ends ${day(now.to)}`:''}</p>${q&&q!==p?`<button data-i="${i}" data-p="${esc(q.name)}">Save ${esc(q.name)} early</button>`:q&&saved(c,q)?`<button data-i="${i}" data-p="${esc(q.name)}">Save ${esc(q.name)} again</button>`:''}</div>`}).join('');
   if(busy) document.querySelectorAll('#list button').forEach(b=>b.disabled=true);
