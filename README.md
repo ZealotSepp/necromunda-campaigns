@@ -29,7 +29,7 @@ When someone opens the site, their browser asks Munda Manager for the campaign n
 
     "now": { "phase": "Downtime", "ends": "2027-01-03" }
 
-**Set Deaths/Retired by hand.** Add `"gone": 9` to a campaign. Without it, the site counts killed and retired gangers from the rosters.
+**Set Deaths/Retired by hand.** Add `"gone": 9` to a campaign. Without it, the site counts killed and retired gangers from the rosters. The Gangers page always counts one gang at a time, so it doesn't use this number.
 
 **Add a campaign's Vox Channel button.** Paste its Discord channel link between the quotes of that campaign's `"vox": ""`. The button says Sign up until the list deadline passes, then turns into Vox Channel by itself. It stays greyed out until there is a link, and links can go in early.
 
@@ -49,7 +49,7 @@ When someone opens the site, their browser asks Munda Manager for the campaign n
 
 **Ganger links.** Pressing anywhere in a ganger's box on the Gangers and Memorial pages opens their Munda Manager page. A gang's box on the Gangs page opens the gang's. If the ganger's id isn't known, as in the Post-Rebellion Cycle 3 recording, it opens their gang's page instead. Munda Manager may ask visitors to sign in.
 
-**My gang.** On the Gangers page, a player can press "This is my gang" to highlight it across that campaign, and press it again to undo that. Linked gangs also show at the top of the home page: one per campaign, three at most. It is saved only on their device. To turn it off for a campaign, add `"myGang": false` to it.
+**My gang.** A player can pick their gang in the "My gang" list on the Gangs page, or press "This is my gang" on the Gangers page. It is highlighted across that campaign, and a "My gang" flag appears at the bottom of every page: it pulls up the gang's numbers, with buttons to its row on the Gangs page, its gangers and its Munda Manager page. Choose "Not picked", or press the button again, to undo it. Linked gangs also show at the top of the home page: one per campaign, three at most. It is saved only on their device. To turn it off for a campaign, add `"myGang": false` to it.
 
 **Post-Cycle column.** The wording is under `schedule` › `postCycle` in `site.json`: `default` covers every phase without its own line. `note` is the line under the table. `"postCycle": true` on a campaign shows the column.
 
