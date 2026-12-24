@@ -13,7 +13,7 @@
 <meta property="og:image:alt" content="An underhive city in pixel art, under the site's name">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="version" content="202612241435">
+<meta name="version" content="202612241502">
 <meta name="theme-color" content="#857a66">
 <link rel="manifest" href="manifest.json">
 <link rel="icon" type="image/png" href="icon-192.png">
@@ -65,6 +65,7 @@ aside{position:sticky;top:80px;max-height:calc(100vh - 100px);overflow-y:auto}
 .tree a:hover{background:var(--lift)}.tree a[aria-current]{background:var(--field);color:var(--ink);font-weight:600}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 .jump{appearance:none;display:block;width:100%;min-width:0;min-height:56px;padding:8px 48px 8px 16px;border:0;background:var(--field) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23fff' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 9l7 7 7-7'/%3E%3C/svg%3E") no-repeat right 16px center/20px;color:var(--ink);font:700 25px/1.2 var(--mono);text-overflow:ellipsis;cursor:pointer}.jumpbar{display:grid;grid-template-columns:56px minmax(0,1fr) 56px;gap:8px;margin-bottom:12px}.step{display:grid;place-items:center;background:var(--field);color:var(--ink);transition:background .15s}a.step:hover{background:color-mix(in srgb,var(--field) 80%,#fff)}span.step{background:var(--panel);color:color-mix(in srgb,var(--ink) 30%,var(--panel))}.step svg{width:28px;height:28px;fill:none;stroke:currentColor;stroke-width:2.8;stroke-linecap:round;stroke-linejoin:round}@media(max-width:640px){.jumpbar{grid-template-columns:46px minmax(0,1fr) 46px;gap:6px}.jump{padding:8px 28px 8px 12px!important;background-position:right 8px center!important;background-size:16px!important}}
+.jump{overflow:hidden}
 .jump option{font:400 16px var(--mono);background:var(--panel);color:var(--ink)}
 @media(max-width:940px){.cols{grid-template-columns:196px minmax(0,1fr)}.tree a{padding-inline:9px}}
 @media(max-width:640px){.cols{grid-template-columns:minmax(0,1fr)}#open{display:flex}.strip .wrap{flex-wrap:wrap}#clock{margin-left:auto}.strip{top:calc(-1*var(--state,0px))}#state,#coming{order:-1;flex-basis:100%}#state{grid-template-columns:1fr 1fr;gap:6px}#state li:last-child:nth-child(odd){grid-column:1/-1}#coming li{flex:1 1 auto;text-align:center;font-size:14px;padding-inline:8px}
@@ -249,6 +250,7 @@ b small,.row>b small{letter-spacing:-.03em;word-spacing:normal}.row>b small{marg
 @media(min-width:641px){#coming .first{order:-1}#clock,#coming li{white-space:normal;text-wrap:balance}}@media(max-width:640px){#coming{flex-wrap:wrap}#coming li:first-child{flex-basis:100%}}
 @media(min-width:641px) and (max-width:1000px){#clock,#coming li{font-size:14px;letter-spacing:-.04em}aside{top:104px;max-height:calc(100vh - 120px)}}
 @media(max-width:400px){.row h2{font-size:17px}.row>b{font-size:24px}.row>b small{font-size:12px}.held{font-size:13.5px;letter-spacing:-.04em}.fight td,.fight th{padding-inline:7px}.fight td:first-child,.fight th:first-child{padding-left:12px;min-width:120px}#coming li{padding-inline:4px;font-size:12.5px;letter-spacing:-.05em}#clock{padding-inline:11px;font-size:14px}.row{padding-inline:12px;gap:12px}.scr .b{font-size:12px;padding-inline:9px;letter-spacing:-.05em}}
+@media(max-width:340px){.scr .r:has(.fld){gap:6px}}
 .screen{border:3px double var(--tile)}.screen::after{background:linear-gradient(160deg,#ffffff12,transparent 34%)}
 </style>
 <div id="kwp" role="dialog" aria-label="Keyword" hidden></div>
@@ -753,7 +755,7 @@ const whose=has=>{if(shown&&has(shown)) return shown;if(last&&has(last)) return 
 const inside=(t,to)=>{const k=to.slice(1),mine=b=>k===b.slug||k.startsWith(b.slug+'-');if(!books.some(b=>owned(b)&&mine(b))) return `<a href="${to}">${esc(t)}</a>`;
   const c=whose(c=>bks(c).some(b=>k===b.slug||b.sections.some(x=>k===b.slug+'-'+x.slug)));return c?`<a href="#${c.slug}-${k}">${esc(t)}${shown===c?'':` (${esc(c.short||c.name)})`}</a>`:esc(t)};
 const rich=t=>String(t).split(/(\[\[.+?\]\]|\[[^\]]+\]\((?:#[\w-]+|https:\/\/[^)\s]+)\))/).map((x,i)=>{if(!(i%2)) return prose(x);const l=/^\[([^\[\]]+)\]\((#[\w-]+|https:\/\/[^)\s]+)\)$/.exec(x);return l?l[2][0]==='#'?inside(l[1],l[2]):`<a href="${esc(l[2])}" ${ext}>${esc(l[1])}</a>`:press(x.slice(2,-2))}).join('').replace(/\*\*(.+?)\*\*/g,'<b>$1</b>')
-  .replace(/(<button type="button" class="kw"[^>]*>[^<]*<\/button>)([.,;:!?)\]”’"'%…]+)/g,'<span class="nb">$1$2</span>'); // punctuation stays on its keyword's line
+  .replace(/([(“‘]*)(<button type="button" class="kw"[^>]*>[^<]*<\/button>|<span class="ui">(?:<svg.*?<\/svg>)?[^<]*<\/span>)([.,;:!?)\]”’"'%…]*)/g,(m,a,k,z)=>a||z?`<span class="nb">${m}</span>`:m); // punctuation stays on the line of its keyword or button
 const sub=a=>a?'<ol>'+a.map(i=>`<li>${rich(i.t)}${sub(i.sub)}</li>`).join('')+'</ol>':'';
 const fresh=f=>{seen=new Set();return f()};
 const block=(b,i)=>b.discord?`<p><a class="go" href="${esc(web(site.welcome.discord))}" ${ext}>${esc(b.discord)}</a></p>`:b.verse?`<details class="verse" data-u="${i}"><summary>${esc(b.title)}</summary><p class="lore">${b.verse.map(esc).join('<br>')}</p></details>`:b.screens?`<div class="scrs" data-u="${i}">${b.screens.map(screen).join('')}</div>`:b.h?`<h3>${esc(b.h)}</h3>`:b.links?`<div class="links">${b.links.map(l=>`<a href="${esc(web(l.u))}" ${ext}>${esc(l.t)}<small>${esc(l.n)}</small></a>`).join('')}</div>`:

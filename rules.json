@@ -30,7 +30,7 @@
          "t": "Gangs are encouraged to create a lore and background for their Gang and Individual Models. Incentives for doing so at Gang creation are as follows:",
          "sub": [
           {
-           "t": "Gang Backstory: +1XP to three different models of the Players choice."
+           "t": "Gang Backstory: +1XP to three different models of the Player’s choice."
           },
           {
            "t": "Model Backstories: +1XP to each model for their own backstories."
@@ -38,7 +38,7 @@
          ]
         },
         {
-         "t": "Released and future released House Journal content is permissible. With the exception of the added Gang special ability:",
+         "t": "Released and future released House Journal content is permissible, with the exception of the added Gang special ability:",
          "sub": [
           {
            "t": "Escher Chem Alchemy"
@@ -98,7 +98,7 @@
          ]
         },
         {
-         "t": "Directly from Core Rulebook (CRB) - Take Backs & Changing One’s Mind:",
+         "t": "Directly from the Core Rulebook (CRB) - Take Backs & Changing One’s Mind:",
          "sub": [
           {
            "t": "It is not uncommon for players of any game to second guess themselves occasionally, saying they are about to do something before immediately changing their mind. As a general rule, players should be tolerant of this in their opponents, as they will likely do it themselves!"
@@ -107,7 +107,7 @@
            "t": "However, once dice have been rolled for any reason, players must abide by their decision; they can no longer go back and change anything that came before the dice roll."
           },
           {
-           "t": "This also insinuates changing “Move” actions to the “Dash” action on the fly is allowed, as a good example of application."
+           "t": "This also means changing “Move” actions to the “Dash” action on the fly is allowed, as a good example of application."
           }
          ]
         },
@@ -115,7 +115,7 @@
          "t": "If you recognize something frequently comes up as interpretable in your games, then begin to discuss these things with your opponent prior to starting the first round."
         },
         {
-         "t": "If an opponent provides leniency in a rule, such as for cover distinction or Line of sight, then the same leniency should be given in return."
+         "t": "If an opponent provides leniency in a rule, such as for cover distinction or Line of Sight, then the same leniency should be given in return."
         },
         {
          "t": "It is requested that Players quickly refer to the book when there is a rule in question, rather than guess or speculate.",
@@ -580,7 +580,7 @@
          "t": "If a circumstance arises for a player such that they are no longer able to participate, their gang may leave the Campaign at any time. They may not rejoin this campaign.",
          "sub": [
           {
-           "t": "The gang may be set aside to join another Campaign currently at the same post-cycle as the gang who left, pending approval."
+           "t": "The gang may be set aside to join another Campaign currently at the same Post-Cycle as the gang who left, pending approval."
           }
          ]
         }
@@ -613,7 +613,7 @@
        "lore": "He has not stopped his clandestine operations; rooting out the remnants of his opposition. He knows that the rumors are not just that. The truth is, the threat now resides deep inside of Hive Primus, into the far reaches of the Underhive outside his grasp."
       },
       {
-       "lore": "In secret, he sends a charge - to the six Clan House leaders, and to extraordinarily brave and skilled Bounty Hunters. In this matter, He cannot discriminate when it comes to the ability of the various militant groups of the Hive. Faithful or Heretic, Citizen or Waster - he holds no quarrel, so long as there are results. The snuffing of this rebellion's re-ignition is his only drive."
+       "lore": "In secret, he sends a charge - to the six Clan House leaders, and to extraordinarily brave and skilled Bounty Hunters. In this matter, He cannot discriminate when it comes to the ability of the various militant groups of the Hive. Faithful or Heretic, Citizen or Waster - he holds no quarrel, so long as there are results. The snuffing of this rebellion’s re-ignition is his only drive."
       },
       {
        "lore": "The Houses and Hivers respond with eager and willing Gangs of their own. Keen to please their Lord Helmawr, they rush to be the first to impress, and earn his favor. The Crown sends word, and gangs of all flags rush to its call. They are dispatched from Hive Primus."
@@ -670,7 +670,7 @@
          "t": "Event rewards are issued when performing the next Post-Cycle.",
          "sub": [
           {
-           "t": "Performing previous Cycle events ARE reward eligible, but still subject to the above."
+           "t": "Previous Cycle events ARE reward eligible, but still subject to the above."
           }
          ]
         }
@@ -1229,7 +1229,7 @@
          [
           "1",
           "Fight random engaged model with Razor-sharp Claws with +1A",
-          "Charge nearest model as if dice auto-rolls 6. Fight if Engaged"
+          "Charge nearest model as if the dice rolled a 6. Fight if Engaged"
          ],
          [
           "2",
@@ -1353,7 +1353,7 @@
          "t": "The only gang remaining on the battlefield at the end."
         },
         {
-         "t": "The gang who Out of Actioned Phantaclaws."
+         "t": "The gang who took Phantaclaws Out of Action."
         },
         {
          "t": "The gang who wounded Phantaclaws the most."
@@ -1417,7 +1417,7 @@
       {
        "ol": [
         {
-         "t": "Following Necromunda 2026 (N26) Core Rulebook and rules supplements. [Necroraw](https://necroraw.com.ru)."
+         "t": "Campaigns follow the Necromunda 2026 (N26) Core Rulebook and rules supplements. [Necroraw](https://necroraw.com.ru)."
         },
         {
          "t": "The game is played on mod-assisted [Tabletop Simulator](https://store.steampowered.com/app/286160/Tabletop_Simulator/)."
@@ -2485,7 +2485,7 @@
          ]
         },
         {
-         "t": "Provide proper time allotment for the battle based off of the UI used. For example, using Ants importer (for action clicking) or Dunami5 UI (for quick reference) will make a quicker game than using no UI."
+         "t": "Provide proper time allotment for the battle based on the UI used. For example, using Ants Importer (for action clicking) or Dunami5 UI (for quick reference) will make a quicker game than using no UI."
         }
        ]
       }
