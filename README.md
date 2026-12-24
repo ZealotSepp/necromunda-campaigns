@@ -33,6 +33,8 @@ When someone opens the site, their browser asks Munda Manager for the campaign n
 
 **Mark a retired ganger as dead.** Add their name to `"died"` on the campaign, for example `"died": ["Angel Face", "Ray Demption"]`. Use it when Munda Manager has somebody as retired who was really killed. It changes the Memorial and the Gangers page, not the totals. Leave off notes in brackets such as "(RIP)".
 
+**Time zone label.** `"zone": "NA"` on a campaign adds "NA Timezones" to its card on the home page and "(NA)" to its status bar there. `"All"` shows on the card only. Leave it out for no label.
+
 **Add a campaign's Vox Channel button.** Paste its Discord channel link between the quotes of that campaign's `"vox": ""`. The button says Sign up until the list deadline passes, then turns into Vox Channel by itself. It stays greyed out until there is a link, and links can go in early.
 
 **Rules page.** The tiles are the `rules` list in `site.json`: `label`, `note`, `url`, and an optional `icon`. When a new FAQ comes out, change its `url` and `note` there.
