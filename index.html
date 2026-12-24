@@ -13,7 +13,7 @@
 <meta property="og:image:alt" content="An underhive city in pixel art, under the site's name">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="version" content="202612241838">
+<meta name="version" content="202612241900">
 <meta name="theme-color" content="#857a66">
 <link rel="manifest" href="manifest.json">
 <link rel="icon" type="image/png" href="images/icon-192.png">
@@ -123,7 +123,7 @@ background:radial-gradient(120% 90% at 50% 40%,color-mix(in srgb,var(--c) 30%,#0
 table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums;font-size:15px}
 th,td{text-align:right;padding:12px 10px;border-top:1px solid var(--line);white-space:nowrap}thead th{border-top:0;color:var(--dim);font-weight:600;font-size:14px}
 th:first-child,td:first-child{text-align:left;white-space:normal;padding-left:18px}th:last-child,td:last-child{padding-right:18px}
-.stand thead th{padding-block:0}th button{font:600 14px var(--mono);width:100%;min-height:48px;text-align:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer;white-space:nowrap}th button:hover,th[aria-sort] button{color:var(--link)}
+:is(.stand,.held) thead th{padding-block:0}th button{font:600 14px var(--mono);width:100%;min-height:48px;text-align:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer;white-space:nowrap}th button:hover,th[aria-sort] button{color:var(--link)}
 th[aria-sort=descending] button::after{content:" ↓"}th[aria-sort=ascending] button::after{content:" ↑"}
 .stand tbody tr:hover{background:var(--lift)}.stand td:first-child{min-width:180px}td a{font-weight:700;font-size:17px;text-decoration:none}td a:hover{text-decoration:underline}td small{display:block;font-size:14px;line-height:1.4;color:var(--dim)}
 .chip{display:inline-block;width:11px;height:11px;margin-right:9px;box-shadow:0 0 0 1.5px #ffffff8c}
@@ -726,16 +726,17 @@ function battles(c,r){
   box('Matchups',`<div class="scroll grid"><table class="mid"><thead><tr><th scope="col">Read Across</th>${gs.map(g=>`<th scope="col"${tracks(c,g.id)?' class="me"':''}><span title="${esc(g.name)}">${esc(g.name)}</span></th>`).join('')}</tr></thead><tbody>${gs.map(a=>`<tr${tracks(c,a.id)?' class="me"':''}><td>${esc(a.name)}</td>${gs.map(b=>a===b?'<td class="self"></td>':`<td${tracks(c,b.id)?' class="me"':''}>${marks(met(a,b))}</td>`).join('')}</tr>`).join('')}</tbody></table></div>
   <div class="vs"><div class="pick on"><label for="me">Gang</label><select id="me">${gs.map(g=>`<option value="${esc(g.id)}"${g===me?' selected':''}>${esc(g.name)}</option>`).join('')}</select></div><ul>${gs.filter(g=>g!==me).map(g=>`<li><span>${esc(g.name)}</span><span>${marks(met(me,g))||'<i>Not met yet</i>'}</span></li>`).join('')||'<li>No opponents yet</li>'}</ul></div>`);
 }
-let tsort='';
+let tsort='name',tdir=1;const TSORT=[['name','Territory'],['gang','Held by'],['status','Status']],setT=(k,d=1)=>{tsort=k;tdir=d;draw()};
 function territories(c,r){
   if(!r?.lands.length){$('main').innerHTML=box('Territories','<div class="msg"><h2>No territories yet</h2><p>Territories show up here once they are added to this campaign on Munda Manager.</p></div>');return}
   const staked=new Set(r.challenges.filter(b=>b.status==='challenge_issued'||b.status==='challenge_accepted').map(b=>b.campaign_territory_id).filter(Boolean));
   const hue=id=>r.gangs.find(g=>g.id===id)?.colour||'#888888';
   const holder=g=>held_(g,hue(g.id));
   const az=(a,b)=>String(a.name).localeCompare(String(b.name)), holds=t=>t.owning_gangs?.[0]?.name;
-  const order=(a,b)=>!tsort?az(a,b):!holds(a)-!holds(b)||String(holds(a)).localeCompare(String(holds(b)))||az(a,b); // unclaimed last
-  $('main').innerHTML=box('Territories',`<div class="pick on"><label for="ts">Sort by</label><select id="ts"><option value="">Territory</option><option value="gang"${tsort?' selected':''}>Held by</option></select></div><table class="held"><thead><tr><th scope="col">Territory</th><th scope="col">Held by</th><th scope="col">Status</th></tr></thead><tbody>${[...r.lands].sort(order).map(t=>{
-    const by=t.owning_gangs||[], st=staked.has(t.id)?'Staked':by.length?'Owned':'Unclaimed';
+  const state_=t=>staked.has(t.id)?'Staked':t.owning_gangs?.length?'Owned':'Unclaimed', rank=t=>['Staked','Owned','Unclaimed'].indexOf(state_(t));
+  const order=(a,b)=>tsort==='name'?tdir*az(a,b):tsort==='status'?tdir*(rank(a)-rank(b))||az(a,b):!holds(a)-!holds(b)||tdir*String(holds(a)).localeCompare(String(holds(b)))||az(a,b); // by holder, unclaimed is always last
+  $('main').innerHTML=box('Territories',`<table class="held"><thead><tr>${TSORT.map(([k,l])=>`<th scope="col"${k===tsort?` aria-sort="${tdir<0?'descending':'ascending'}"`:''}><button type="button" id="t-${k}" data-t="${k}" title="Sort by ${l.toLowerCase()}">${l}</button></th>`).join('')}</tr></thead><tbody>${[...r.lands].sort(order).map(t=>{
+    const by=t.owning_gangs||[], st=state_(t);
     return `<tr${by.some(g=>tracks(c,g.id))?' class="me"':''}><td>${esc(t.name)}</td><td${by.length?'':' class="free"'}>${by.length?by.map(holder).join(''):'Unclaimed'}</td><td><span class="st ${st}">${st}</span></td></tr>`}).join('')}</tbody></table>`);
 }
 // ---- Rules pages. All text lives in rules.json; **bold** is the only markup.
@@ -943,6 +944,7 @@ $('flag').addEventListener('keydown',e=>{ // the same with a keyboard
 });
 small.addEventListener('change',()=>{wide=false;if(site) flag()});
 addEventListener('resize',()=>{if(site&&small.matches) flag()});
+$('main').addEventListener('click',e=>{const k=e.target.closest('.held th button')?.dataset.t;if(k){setT(k,k===tsort?-tdir:1);$('t-'+k).focus()}});
 document.addEventListener('click',e=>{if(flagUp&&e.target.isConnected&&!$('flag').contains(e.target)) pull(false)});
 addEventListener('keydown',e=>{if(e.key==='Escape'&&flagUp){pull(false);$('ftab')?.focus()}});
 const views={memorial,gangs,battles,territories,schedule};
@@ -1018,7 +1020,6 @@ for(const box of [$('main'),$('kwp')]) box.addEventListener('click',e=>{
 $('main').addEventListener('change',e=>{if(e.target.id==='by'){const k=e.target.value;sort={k,d:k==='name'?1:-1};draw();$('by').focus()}
   if(e.target.id==='asof'){asof[shown.slug]=e.target.value;draw();$('asof').focus()}
   if(e.target.id==='mg'&&e.target.value){tracked.push({c:shown.slug,g:e.target.value});keepTracked();draw();$('mg')?.focus();nudge()}
-  if(e.target.id==='ts'){tsort=e.target.value;draw();$('ts').focus()}
   if(e.target.id==='jump'){location.hash=e.target.value;setTimeout(()=>$('jump')?.focus({preventScroll:true}),60)}
   if(e.target.id==='me'){mine=e.target.value;draw();$('me').focus()}});
 // Phone menu: opens over the page, just under the bar
