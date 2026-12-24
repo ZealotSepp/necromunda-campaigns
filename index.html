@@ -13,7 +13,7 @@
 <meta property="og:image:alt" content="An underhive city in pixel art, under the site's name">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="version" content="202612240325">
+<meta name="version" content="202612240328">
 <meta name="theme-color" content="#857a66">
 <link rel="manifest" href="manifest.json">
 <link rel="icon" type="image/png" href="icon-192.png">
@@ -395,10 +395,12 @@ function news(c){
   const src=c?read(c)?.name||c.name:'All campaigns';
   return `<section class="screen" aria-label="Latest"><p class="vh">+++ VOX-LOG // ${esc(src.toUpperCase())} +++</p><ul class="news">${h}</ul><p class="vf">+++ END OF TRANSMISSION +++</p></section>`;
 }
-// One Leaders entry with a subheading per stat; a stat nobody has scored on yet is skipped
+// One Leaders entry with a subheading per stat; a stat nobody has scored on yet is skipped.
+// OoA is added up from the rosters, so it waits until every gang has one.
 function leaders(r){
-  const h=[['rating','Rating'],['wealth','Wealth'],['rep','Reputation'],['wins','Wins']].map(([k,l])=>{const m=Math.max(0,...r.gangs.map(g=>g[k]));if(!m)return '';
-    const g=r.gangs.filter(g=>g[k]===m).map(g=>g.name);
+  const all=r.gangs.every(g=>stats.gangs[g.id]),gs=r.gangs.map(g=>({...g,ooa:all?stats.gangs[g.id].fighters.reduce((n,f)=>n+f.kills,0):0}));
+  const h=[['rating','Rating'],['wealth','Wealth'],['rep','Reputation'],['wins','Wins'],['ooa','OoA']].map(([k,l])=>{const m=Math.max(0,...gs.map(g=>g[k]));if(!m)return '';
+    const g=gs.filter(g=>g[k]===m).map(g=>g.name);
     return `<div><dt>${l}</dt><dd>${g.length>2?`${g.length} gangs tied at ${num(m)}`:`${esc(list(g))} <span>(${num(m)})</span>`}</dd></div>`}).join('');
   return h&&`<li class="lead8"><b>Leaders</b><dl>${h}</dl></li>`;
 }
@@ -883,7 +885,7 @@ function side(c,r,h,bk,pre){
   const list=(x,ms,p)=>{let was='';return ms.map(m=>{
     const k=m.view?'view':'more', g=x&&was&&was!==k, on=m.book?(bk&&p===pre&&m.book===bk.slug?' aria-current="true"':''):cur(m.page||(m.view?p+m.view:' ')); was=k;
     return `<li${g?' class="gap"':''}><a ${link(x,m)}${on}>${esc(m.label)}</a></li>`}).join('')};
-  const top=[...(site.welcome?[{label:'Welcome',page:'welcome'}]:[]),...(site.shared||[]),...(site.campaigns.some(fallen)?[{label:'Memorial',page:'memorial'}]:[])];
+  const top=[...(site.welcome?[{label:'Welcome',page:'welcome'}]:[]),...(site.shared||[])];
   const own_=x=>{const a=menu(x),i=a.findLastIndex(m=>m.view);if(fallen(x)) a.splice(i+1,0,{label:'Memorial',view:'memorial'});return a};
   $('side').innerHTML='<nav aria-label="Site"><ul class="tree"><li'+tint()+'><a href="#campaigns"'+(c||bk||h==='welcome'||h==='memorial'||h==='rules'?'':' aria-current="page"')+'>Home</a><ul>'+
     list(null,top,'')+'</ul></li></ul>'+[['Campaigns','cg',site.campaigns.filter(x=>!archived(x))],['Campaign Archive','ca',site.campaigns.filter(archived)]].map(([t,id,l])=>l.length?`<p class="group" id="${id}">${t}</p><ul class="tree" aria-labelledby="${id}">`+
