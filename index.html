@@ -13,7 +13,7 @@
 <meta property="og:image:alt" content="An underhive city in pixel art, under the site's name">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="version" content="202612240256">
+<meta name="version" content="202612240303">
 <meta name="theme-color" content="#857a66">
 <link rel="manifest" href="manifest.json">
 <link rel="icon" type="image/png" href="icon-192.png">
@@ -537,6 +537,9 @@ function moved(v,g){
 }
 // ---- Memorial: everyone killed or retired. The recordings come first, oldest to newest, so somebody deleted from a roster later stays listed;
 // then the rosters this device has, for anyone lost since. Nobody is asked for more rosters.
+// Munda Manager can have somebody as retired who really died: "died" on a campaign in site.json names them. A note in brackets after the name, such as "(RIP)", doesn't matter.
+const bare=n=>String(n||'').replace(/\s*\([^)]*\)\s*$/,'').trim().toLowerCase();
+const fate=(c,f)=>f.is.includes('retired')&&c.died?.some(n=>bare(n)===bare(f.name))?[...new Set(f.is.map(x=>x==='retired'?'killed':x))]:f.is;
 function lost(c){
   const ph=(phases(c)||[]).map(p=>p.name),tapes=taped(c),end=tapes.at(-1),live=stats.campaigns[c.mundamanagerId]?read(c):null,out=[];
   const looks=tapes.map((t,i)=>({name:t.name,prev:tapes[i-1]?.name,gangs:t.gangs}));
@@ -547,7 +550,7 @@ function lost(c){
   for(const t of looks) for(const g of t.gangs){
     const known=out.filter(x=>x.gid===g.id),free=new Set(known),off=[];
     for(const f of g.fighters||[]) if(f.is.includes('killed')||f.is.includes('retired')) off.push(f);
-    const take=(f,o)=>{free.delete(o);Object.assign(o,{id:f.id||o.id,name:f.name,xp:f.xp,kills:f.kills,dead:f.is.includes('killed')})},left=[],rest=[];
+    const take=(f,o)=>{free.delete(o);Object.assign(o,{id:f.id||o.id,name:f.name,xp:f.xp,kills:f.kills,dead:fate(c,f).includes('killed')})},left=[],rest=[];
     for(const f of off){const o=[...free].find(o=>ids(o,f)&&o.id===f.id);o?take(f,o):rest.push(f)}
     for(const f of rest){const o=[...free].find(o=>!ids(o,f)&&o.name===f.name&&o.type===f.type);o?take(f,o):left.push(f)}
     for(const f of left){ // the same ganger under a new name, such as "Ray (RIP)", or a new loss
@@ -590,13 +593,13 @@ const RANK=['Leader','Champion','Ganger','Prospect','Juve','Brute','Pet','Crew']
 const STATE={killed:'Dead',retired:'Retired',enslaved:'Enslaved',captured:'Captured',recovery:'In recovery',starved:'Starved'};
 const fcols=[['name','Ganger'],['rank','Type','w'],['state','Status','w'],['cost','Rating'],['xp','XP'],['kills','OoA']];
 let fsort={k:'cost',d:-1},only='';
-const fighters=g=>(stats.gangs[g.id]?.fighters||[]).map(f=>({...f,rank:RANK.find(x=>f.subtypes.includes(x))||(f.vehicle?'Vehicle':f.subtypes[0]||''),state:f.is.map(x=>STATE[x]||x).join(', ')||(f.vehicle?'':'Healthy'),gone:f.is.some(x=>x==='killed'||x==='retired')}));
+const fighters=(g,c)=>(stats.gangs[g.id]?.fighters||[]).map(f=>({...f,is:fate(c,f)})).map(f=>({...f,rank:RANK.find(x=>f.subtypes.includes(x))||(f.vehicle?'Vehicle':f.subtypes[0]||''),state:f.is.map(x=>STATE[x]||x).join(', ')||(f.vehicle?'':'Healthy'),gone:f.is.some(x=>x==='killed'||x==='retired')}));
 const loading={};
 function gangers(c,r){
   if(!r?.gangs.length){$('main').innerHTML=box('Gangers','<div class="msg"><h2>No gangers yet</h2><p>Rosters show up here once gangs have joined this campaign on Munda Manager.</p></div>');return}
   const gs=[...r.gangs].sort((a,b)=>a.name.localeCompare(b.name)), my=own(c,r), g=gs.find(g=>g.id===only)||my||gs[0], full=!my&&!archived(c)&&ours().length>=MINE; only=g.id;
   if(!(g.id in loading)){loading[g.id]=true;roster(g.id).then(()=>{loading[g.id]=false;if(only===g.id&&$('gf')) draw()})}
-  const {k,d}=fsort, all=fighters(g), at=stats.gangs[g.id]?.fetched;
+  const {k,d}=fsort, all=fighters(g,c), at=stats.gangs[g.id]?.fetched;
   const val=f=>k==='rank'?(RANK.indexOf(f.rank)+99)%99:k==='state'&&!f.is.length?'':f[k]; // healthy gangers sort after everyone with something wrong
   const rows=all.sort((a,b)=>{const x=val(a),y=val(b);return (typeof x==='number'?x-y:!x-!y||x.localeCompare(y))*d||b.cost-a.cost||a.name.localeCompare(b.name)});
   const table=`<div class="scroll"><table class="fight"><thead><tr>${fcols.map(([i,l,w])=>`<th scope="col"${w?' class="w"':''}${i===k?` aria-sort="${d<0?'descending':'ascending'}"`:''}><button id="f-${i}" data-f="${i}" title="Sort by ${l==='XP'?l:l.toLowerCase()}">${l}</button></th>`).join('')}</tr></thead><tbody>${rows.map(f=>`<tr${f.gone?' class="gone"':''}><td><b><a ${sheet(f.id,g.id)}>${esc(f.name||'Unnamed')}</a></b><small>${esc(f.type)}</small>${f.state?`<small class="nar">${esc(f.state)}</small>`:''}</td><td class="w">${esc(f.rank)}</td><td class="w">${esc(f.state)}</td><td>${num(f.cost)}</td><td>${num(f.xp)}</td><td>${num(f.kills)}</td></tr>`).join('')}</tbody></table></div>
