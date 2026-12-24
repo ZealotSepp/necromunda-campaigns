@@ -35,7 +35,7 @@ When someone opens the site, their browser asks Munda Manager for the campaign n
 
 **Rules page.** The tiles are the `rules` list in `site.json`: `label`, `note`, `url`, and an optional `icon`. When a new FAQ comes out, change its `url` and `note` there.
 
-**Territory map.** `maps.json` holds each campaign's layout: for every hex its column, its row, and the first 8 characters of the territory's Munda Manager id. Names, owners and colours come from the live stats, so the map keeps itself up to date. A campaign with no layout shows no map, and a territory missing from the layout is named under the map.
+**Territory map.** It sits at the top of a campaign's Territories page. `maps.json` holds each campaign's layout: for every hex its column, its row, and the first 8 characters of the territory's Munda Manager id. Names, owners and colours come from the live stats, so the map keeps itself up to date. A campaign with no layout shows no map, and a territory missing from the layout is named under the map.
 
 **Campaign Start** in a campaign's top bar is the day lists are due, or the first day of Cycle 1 if there is no list deadline.
 
@@ -47,7 +47,7 @@ When someone opens the site, their browser asks Munda Manager for the campaign n
 
 **Memorial.** Lists everyone killed or retired, from the recordings in `history.json` and any newer rosters. It fills itself in. The bar that opens it stays hidden until there is somebody to list. A ganger deleted before a recording was made can't be listed, only counted with `gone`. "By Cycle 3" means no earlier recording exists to say exactly when. Gangers are matched between recordings by id; where a recording has no ids, by name, type and numbers.
 
-**Ganger links.** Names on the Gangers and Memorial pages open the ganger's Munda Manager page. If the ganger's id isn't known, as in the Post-Rebellion Cycle 3 recording, the name opens their gang's page instead. Munda Manager may ask visitors to sign in.
+**Ganger links.** Pressing anywhere in a ganger's box on the Gangers and Memorial pages opens their Munda Manager page. A gang's box on the Gangs page opens the gang's. If the ganger's id isn't known, as in the Post-Rebellion Cycle 3 recording, it opens their gang's page instead. Munda Manager may ask visitors to sign in.
 
 **My gang.** On the Gangers page, a player can press "This is my gang" to highlight it across that campaign, and press it again to undo that. Linked gangs also show at the top of the home page: one per campaign, three at most. It is saved only on their device. To turn it off for a campaign, add `"myGang": false` to it.
 
