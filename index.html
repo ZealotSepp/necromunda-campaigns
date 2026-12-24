@@ -13,7 +13,7 @@
 <meta property="og:image:alt" content="An underhive city in pixel art, under the site's name">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="version" content="202612240512">
+<meta name="version" content="202612240516">
 <meta name="theme-color" content="#857a66">
 <link rel="manifest" href="manifest.json">
 <link rel="icon" type="image/png" href="icon-192.png">
@@ -219,6 +219,8 @@ h1,h2,h3,b,.jump{letter-spacing:-.045em;word-spacing:-.12em}h1{font-size:clamp(2
 /* rulebooks */
 .blurb{margin-bottom:14px;padding:11px 16px;background:var(--lift);border:1px solid var(--tile)}.blurb.red{background:#5e1410;border-color:#d9483b;color:#ffe6e1;font-weight:600}
 .verse{margin-bottom:20px;border:1px solid var(--line);background:var(--lift)}.verse summary{padding:12px 16px;font-weight:600;color:var(--link);cursor:pointer}.verse summary:hover{background:var(--field)}.verse .lore{margin:0;padding:4px 16px 16px;line-height:1.75}
+/* gangs table: four groups of stats, a bold line before each and the first and third shaded. Phones show cards instead */
+@container(min-width:641px){.stand :is(th,td):not(:first-child){padding-inline:6px 6.5px;border-left:1px solid color-mix(in srgb,var(--line) 55%,transparent)}.stand :is(th,td):last-child{padding-right:14px}.stand :is(th,td):is(:nth-child(2),:nth-child(5),:nth-child(8),:nth-child(11)){border-left:2px solid var(--tile)}.stand tr:not(.me) :is(th,td):is(:nth-child(n+2):nth-child(-n+4),:nth-child(n+8):nth-child(-n+10)){background:color-mix(in srgb,var(--field) 20%,transparent)}}
 /* my gangs: a tab at the foot of the screen that pulls up */
 #flag{position:fixed;z-index:5;right:max(12px,calc(50vw - 648px));bottom:0;width:min(350px,calc(100vw - 24px));pointer-events:none;color:var(--ink)}#flag>*{pointer-events:auto}.flagged footer{padding-bottom:68px}
 #ftab{display:flex;align-items:center;gap:9px;min-height:44px;margin-left:auto;padding:5px 14px 5px 10px;border:1px solid var(--tile);border-bottom:0;background:var(--field);color:var(--ink);font:700 15px var(--mono);letter-spacing:-.04em;cursor:pointer}#ftab:hover{background:color-mix(in srgb,var(--field) 84%,#fff)}#ftab svg{display:block;width:24px;height:24px}.flags{display:flex}.flags svg+svg{margin-left:-5px}#ftab::after{content:"▲";font-size:11px}.up #ftab::after{content:"▼"}
@@ -239,7 +241,7 @@ h1,h2,h3,b,.jump{letter-spacing:-.045em;word-spacing:-.12em}h1{font-size:clamp(2
 @container(max-width:300px){.nums{gap:5px}.nums a{padding-inline:6px}.nums span{font-size:11px}}
 b small,.row>b small{letter-spacing:-.03em;word-spacing:normal}.row>b small{margin-left:2px}.grid thead span{max-height:270px;letter-spacing:-.04em}th button,thead th{font-size:13.5px;letter-spacing:-.04em}
 .scr .b{font-size:12px;letter-spacing:-.05em}.scr .wide .b{flex:1 1 auto}
-@container(min-width:641px) and (max-width:930px){.hub .row h2{font-size:17px}.hub .row{padding-inline:14px;gap:12px}table{font-size:13.5px;letter-spacing:-.035em}th,td{padding-inline:6px}th:first-child,td:first-child{padding-left:12px!important}th:last-child,td:last-child{padding-right:12px}.stand td:first-child{min-width:140px}.stand th:not(:first-child),.stand td:not(:first-child){padding-inline:4px}.stand th:last-child,.stand td:last-child{padding-right:8px}.stand th button{font-size:12.5px;letter-spacing:-.05em}.stand td:first-child{width:36%;padding-right:2px}.stand td:first-child a{font-size:14.5px}.stand .chip{margin-right:6px}td a{font-size:15.5px}td small{font-size:12.5px}.mid th:first-child,.mid td:first-child{min-width:104px}.mid th,.mid td{padding-inline:3px}.m{width:23px;height:23px;margin:0}}
+@container(min-width:641px) and (max-width:930px){.hub .row h2{font-size:17px}.hub .row{padding-inline:14px;gap:12px}table{font-size:13.5px;letter-spacing:-.035em}th,td{padding-inline:6px}th:first-child,td:first-child{padding-left:12px!important}th:last-child,td:last-child{padding-right:12px}.stand td:first-child{min-width:140px}.stand th:not(:first-child),.stand td:not(:first-child){padding-inline:3px 3.5px}.stand th:last-child,.stand td:last-child{padding-right:8px}.stand th button{font-size:12.5px;letter-spacing:-.05em}.stand td:first-child{width:36%;padding-right:3px}.stand td:first-child a{font-size:14.5px}.stand .chip{margin-right:5px}td a{font-size:15.5px}td small{font-size:12.5px}.mid th:first-child,.mid td:first-child{min-width:104px}.mid th,.mid td{padding-inline:3px}.m{width:23px;height:23px;margin:0}}
 /* campaign bar: the countdown and the dates share the row evenly */
 @media(min-width:641px){.strip .wrap{gap:10px}#clock,#coming li{flex:1 1 0;display:grid;place-content:center;min-height:57px;padding:4px 8px;text-align:center;font-size:16px;white-space:nowrap}#coming:not([hidden]){display:contents}#clock[hidden]{display:none}.hub .row>b{white-space:nowrap}.hub .row>b small{font-size:13.5px}}
 @media(min-width:641px){#coming .first{order:-1}#clock,#coming li{white-space:normal;text-wrap:balance}}@media(max-width:640px){#coming{flex-wrap:wrap}#coming li:first-child{flex-basis:100%}}
