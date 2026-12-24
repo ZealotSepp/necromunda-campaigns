@@ -13,7 +13,7 @@
 <meta property="og:image:alt" content="An underhive city in pixel art, under the site's name">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="version" content="202612240505">
+<meta name="version" content="202612240512">
 <meta name="theme-color" content="#857a66">
 <link rel="manifest" href="manifest.json">
 <link rel="icon" type="image/png" href="icon-192.png">
@@ -259,7 +259,7 @@ const count=(n,w)=>num(n)+' '+w+(n===1?'':'s');
 const web=u=>/^https:\/\//.test(u||'')?u:'#campaigns';
 let site, books=[], stats={campaigns:{},gangs:{}}, sort={k:'rating',d:-1};
 
-const cols=[['name','Gang'],['rating','Rating'],['wealth','Wealth'],['credits','Creds'],['rep','Reputation'],['terr','Turf'],['size','Scum'],['games','GP'],['wins','W/L/D'],['pct','Win%'],['ooa','OoA'],['per','OoA/GP'],['dead','D/R']];
+const cols=[['name','Gang'],['rating','Rating'],['wealth','Wealth'],['credits','Creds'],['rep','Rep'],['terr','Turf'],['size','Scum'],['games','GP'],['wins','W/L/D'],['pct','Win%'],['ooa','OoA'],['per','OoA/GP'],['dead','D/R']];
 // Win% and OoA/GP, for the Gangs page and the My gangs tab. A gang with no games, or no roster yet, has no number and shows a dash.
 const downs=fighters=>fighters?fighters.reduce((n,f)=>n+f.kills,0):null;
 const rates=(g,ooa)=>({pct:g.games?100*g.wins/g.games:null,per:g.games&&ooa!==null?ooa/g.games:null});
@@ -587,13 +587,13 @@ function gangs(c,r){
   // Gang size, out of actions and losses are counted from rosters: the recorded ones, or for Now the newest this device has.
   const full_=v.list.map(g=>{const f=v.at?g.fighters:stats.gangs[g.id]?.fighters;const ooa=downs(f);return {...g,...rates(g,ooa),size:f?f.filter(x=>!x.vehicle&&!x.is.includes('killed')&&!x.is.includes('retired')).length:null,ooa,dead:v.at?(f||[]).filter(x=>x.is.includes('killed')||x.is.includes('retired')).length:f?gone.filter(x=>x.gid===g.id).length:null}});
   const rows=full_.sort((a,b)=>(k==='name'?a.name.localeCompare(b.name):(a[k]??-1)-(b[k]??-1))*d||b.rating-a.rating||a.name.localeCompare(b.name));
-  const short={rep:'Rep'}, full=!mid&&!archived(c)&&ours().length>=MINE;
+  const full=!mid&&!archived(c)&&ours().length>=MINE;
   const was=g=>v.was?.find(x=>x.id===g.id), left=(v.was||[]).filter(o=>!v.list.some(g=>g.id===o.id)).map(g=>g.name);
   const told=[v.at?`These are the standings recorded for ${v.at.name} on ${when(v.at.taken)}.`:'',
     v.was?differs(v.list,v.was)?`Changes are since ${v.from.name}, recorded ${when(v.from.taken)}. Arrows are places gained or lost by rating.`:`Nothing has changed since ${v.from.name}, recorded ${when(v.from.taken)}.`:v.at?'Nothing was recorded before this, so there are no changes to show.':'',
     left.length?`No longer in the campaign: ${list(left)}.`:''].filter(Boolean).join(' ');
   $('main').innerHTML=box('Gangs',`${c.myGang===false?'':`<div class="mybar"><div><label for="mg"><svg viewBox="0 0 16 16" shape-rendering="crispEdges" aria-hidden="true"${mid?` style="--deep:${r.gangs.find(g=>g.id===mid).colour}"`:''}>${pixels('flag')}</svg>My gang</label><select id="mg"${full?' disabled title="Unlink a gang in another campaign first"':''}><option value="">${full?`${MINE} linked already`:'Pick your gang'}</option>${[...r.gangs].sort((a,b)=>a.name.localeCompare(b.name)).map(g=>`<option value="${esc(g.id)}"${g.id===mid?' selected':''}>${esc(g.name)}</option>`).join('')}</select></div>${mid||full?'':'<p>Marks your gang across this campaign.</p>'}</div>`}<div class="picks">${v.t.length?`<div class="pick on"><label for="asof">Standings</label><select id="asof"><option value="">Now</option>${[...v.t].reverse().map(x=>`<option${x===v.at?' selected':''}>${esc(x.name)}</option>`).join('')}</select></div>`:''}<div class="pick on by"><label for="by">Sort by</label><select id="by">${cols.map(([i,l])=>`<option value="${i}"${i===k?' selected':''}>${l}</option>`).join('')}</select></div></div>
-  <div class="scroll"><table class="stand"><thead><tr>${cols.map(([i,l])=>`<th scope="col"${i===k?` aria-sort="${d<0?'descending':'ascending'}"`:''}><button id="s-${i}" data-k="${i}" title="Sort by ${['games','pct','ooa','per','dead'].includes(i)?l:i==='wins'?'wins':l.toLowerCase()}">${short[i]||l}</button></th>`).join('')}</tr></thead><tbody>${rows.map(g=>`<tr${g.id===mid?' class="me"':''}><td><a href="${MM}/gang/${encodeURIComponent(g.id)}" ${ext}><span class="chip" style="background:${g.colour}"></span>${esc(g.name)}</a>${moved(v,g)}${g.id===mid?YOU:''}<small>${esc(g.type)}, ${esc(g.player)}</small><small>${esc(zone(g.player,c))}</small></td>${cols.slice(1).map(([i,l])=>`<td data-l="${l}">${i==='wins'?[g.wins,g.losses,g.draws].join('/'):stat(i,g[i])}${MOVES.includes(i)&&was(g)?shift(g[i]-was(g)[i],i==='wins'?' W':''):''}</td>`).join('')}</tr>`).join('')}</tbody></table></div>
+  <div class="scroll"><table class="stand"><thead><tr>${cols.map(([i,l])=>`<th scope="col"${i===k?` aria-sort="${d<0?'descending':'ascending'}"`:''}><button id="s-${i}" data-k="${i}" title="Sort by ${['games','pct','ooa','per','dead'].includes(i)?l:i==='wins'?'wins':l.toLowerCase()}">${l}</button></th>`).join('')}</tr></thead><tbody>${rows.map(g=>`<tr${g.id===mid?' class="me"':''}><td><a href="${MM}/gang/${encodeURIComponent(g.id)}" ${ext}><span class="chip" style="background:${g.colour}"></span>${esc(g.name)}</a>${moved(v,g)}${g.id===mid?YOU:''}<small>${esc(g.type)}, ${esc(g.player)}</small><small>${esc(zone(g.player,c))}</small></td>${cols.slice(1).map(([i,l])=>`<td data-l="${l}">${i==='wins'?[g.wins,g.losses,g.draws].join('/'):stat(i,g[i])}${MOVES.includes(i)&&was(g)?shift(g[i]-was(g)[i],i==='wins'?' W':''):''}</td>`).join('')}</tr>`).join('')}</tbody></table></div>
   <p class="note">D/R = Dead/Retired<br>GP = Games Played</p>${told?`<p class="note">${esc(told)}</p>`:''}${r.capped?'<p class="note">Games, wins, losses and draws count the latest 100 logged battles.</p>':''}`);
 }
 // ---- Gangers: every fighter in the campaign, one gang at a time
