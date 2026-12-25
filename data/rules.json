@@ -52,6 +52,9 @@
          ]
         },
         {
+         "t": "Gang Tactics and Side Jobs that temporarily grant one of these are still legal."
+        },
+        {
          "t": "No enduring gangs - although I am open to future campaigns that I run featuring gangs from this one.",
          "sub": [
           {
@@ -1353,7 +1356,7 @@
          "t": "**Uncanny:** Phantaclaws can move through solid obstacles and models given the entire base can reach the other side within its movement."
         },
         {
-         "t": "**Bigger Problems:** While Phantaclaws is within 12” of a model, that model must target Phantaclaws with any of their attacks."
+         "t": "**Bigger Problems:** While Phantaclaws is within 12” of a model, that model must target Phantaclaws with any of their attacks. Engaged models are exempt."
         }
        ]
       },
@@ -1470,7 +1473,7 @@
          ],
          [
           "Phantaclaws wounded",
-          "+1XP"
+          "+1XP (once per activation)"
          ],
          [
           "Phantaclaws S.I.",
