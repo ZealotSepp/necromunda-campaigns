@@ -13,7 +13,7 @@
 <meta property="og:image:alt" content="An underhive city in pixel art, under the site's name">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="version" content="202612251531">
+<meta name="version" content="202612251723">
 <meta name="theme-color" content="#857a66">
 <link rel="manifest" href="manifest.json">
 <link rel="icon" type="image/png" href="images/icon-192.png">
@@ -237,6 +237,8 @@ h1,h2,h3,b,.jump{letter-spacing:-.045em;word-spacing:-.12em}h1{font-size:clamp(2
 @container(max-width:640px){.gk{grid-template-columns:minmax(0,1fr)}.gp .low{grid-template-columns:minmax(0,1fr)}.gp .low table{font-size:13.5px;letter-spacing:-.05em}.gp .low :is(th,td){padding-inline:6px}.gp .low :is(th,td):first-child{padding-left:10px}.gp .st{min-width:44px;padding:3px 6px;font-size:13px}.held2{grid-template-columns:1fr 1fr}.gp h2{font-size:23px}.gp .gh .fgo{flex:1 0 100%}.gs dd{font-size:17px}}
 @container(max-width:350px){.last span{font-size:13px;letter-spacing:-.05em;margin-right:5px}.last .m{width:22px;height:22px;font-size:12px}}
 @container(max-width:320px){.gp .low table{font-size:12.5px;letter-spacing:-.07em}.gp .low th{font-size:12px}.gp .low :is(th,td){padding-inline:4px}.gp .st{min-width:38px;padding-inline:4px;font-size:12px}.gs div{padding-inline:6px}.gs dt{font-size:12px}.gs dd{font-size:15px}.gk .n span{min-width:35px}}
+/* its own vox-log, on the gang's colour. Every word is plain black or white, whichever reads better on it */
+.gp .screen{margin:22px 0 0;background:var(--gang);color:var(--on);text-shadow:none}.gp .screen::after{content:none}.gp .screen :is(b,span,dt,dd,p,li){color:inherit;opacity:1;text-shadow:none}.gp :is(.vh,.vf,.news li){border-color:color-mix(in srgb,var(--on) 45%,transparent)}
 /* tracked gangs: a tab at the foot of the screen that pulls up */
 #flag{position:fixed;z-index:5;right:max(12px,calc(50vw - 648px));bottom:0;width:min(370px,calc(100vw - 24px));pointer-events:none;color:var(--ink)}#flag>*{pointer-events:auto}.flagged footer{padding-bottom:68px}
 #ftab{display:flex;align-items:center;gap:9px;min-height:44px;margin-left:auto;padding:5px 14px 5px 10px;border:1px solid var(--tile);border-bottom:0;background:var(--field);color:var(--ink);font:700 15px var(--mono);letter-spacing:-.04em;cursor:pointer}#ftab:hover{background:color-mix(in srgb,var(--field) 84%,#fff)}#ftab svg{display:block;width:24px;height:24px}.flags{display:flex}.flags svg+svg{margin-left:-5px}#ftab::after{content:"▲";font-size:11px}.up #ftab::after{content:"▼"}#ftab.new{animation:lit 1.2s}@keyframes lit{0%,50%{background:var(--tile);color:#1b1917}51%{background:var(--field);color:var(--ink)}}
@@ -440,37 +442,38 @@ function events(r){
   const out=r.fought.map(({b,who,won})=>{
     const w=[...won].map(nm), by=b.territory_claimer, land=b.territory_name||'Territory';
     const res=by?`${nm(by.id)} seized ${land}.`:w.length?`${list(w)} victorious.`:who.size>1?'Stalemate.':'Outcome not recorded.';
-    return {d:b.created_at,e:'Engagement',who:[...who].map(nm),res,n:b.cycle};
+    return {ids:who,d:b.created_at,e:'Engagement',who:[...who].map(nm),res,n:b.cycle};
   });
   for(const b of r.challenges){
     if(!b.challenger_gang_id||!b.challenged_gang_id) continue;
     const stake=b.territory_name?` ${b.territory_name} at stake.`:'';
     const e={challenge_issued:['Challenge issued','Awaiting response.'+stake],challenge_accepted:['Challenge accepted','Engagement pending.'+stake],challenge_declined:['Challenge declined','No engagement.']}[b.status];
-    if(e) out.push({d:b.updated_at||b.created_at,e:e[0],who:[nm(b.challenger_gang_id),nm(b.challenged_gang_id)],res:e[1],n:b.cycle});
+    if(e) out.push({ids:new Set([b.challenger_gang_id,b.challenged_gang_id]),d:b.updated_at||b.created_at,e:e[0],who:[nm(b.challenger_gang_id),nm(b.challenged_gang_id)],res:e[1],n:b.cycle});
   }
   return out;
 }
 // Vox-log dates: day, month and the year in Imperial style, so 2026 reads 026.M3.
 const imperial=d=>{const x=day(d);return isNaN(x)?'':`${String(x.getDate()).padStart(2,'0')} ${x.toLocaleDateString('en-US',{month:'short'})} ${String(x.getFullYear()%1000).padStart(3,'0')}.M${Math.floor(x.getFullYear()/1000)+1}`};
 // Order: your announcements, then dated events, then captives, then leaders (campaign pages only).
-function news(c){
+// With g, a gang: only what that gang took part in, for the foot of its own page.
+function news(c,g){
   const on=c?[c]:site.campaigns, multi=!c&&site.campaigns.length>1;
-  const pins=(site.news||[]).filter(n=>!n.campaign||on.some(x=>x.slug===n.campaign));
+  const pins=g?[]:(site.news||[]).filter(n=>!n.campaign||on.some(x=>x.slug===n.campaign));
   const ev=[],cap=[];
   for(const x of on){const r=read(x);if(!r)continue;
-    for(const e of events(r)) ev.push({...e,x:[multi?x.short||r.name:'',e.n?'Cycle '+e.n:''].filter(Boolean).join(', ')});
-    const by={};for(const p of r.captives)(by[p.holding_gang_name]??=[]).push(p);
-    for(const g in by) cap.push({e:'Captives held',who:[g,...new Set(by[g].map(p=>p.original_gang_name))],res:`${list(by[g].map(p=>p.fighter_name))} in ${g} custody.`,x:multi?x.short||r.name:''});
+    for(const e of events(r)) if(!g||e.ids.has(g.id)) ev.push({...e,x:[multi?x.short||r.name:'',e.n?'Cycle '+e.n:''].filter(Boolean).join(', ')});
+    const by={};for(const p of r.captives) if(!g||[p.holding_gang_name,p.original_gang_name].includes(g.name)) (by[p.holding_gang_name]??=[]).push(p);
+    for(const h in by) cap.push({e:'Captives held',who:[h,...new Set(by[h].map(p=>p.original_gang_name))],res:`${list(by[h].map(p=>p.fighter_name))} in ${h} custody.`,x:multi?x.short||r.name:''});
   }
   ev.sort((a,b)=>new Date(b.d)-new Date(a.d));
   // one record: Date, Event, Participants, Result
   const f=(k,v)=>`<div><dt>${k}</dt><dd>${v}</dd></div>`;
   const rec=o=>`<li><dl>${f('Date',esc(o.d?imperial(o.d):'Ongoing'))}${f('Event',esc(o.e)+(o.x?` <span>${esc(o.x)}</span>`:''))}${f('Participants',o.who.length?o.who.map(esc).join(' <span>vs.</span> '):'Not recorded')}${f('Result',esc(o.res))}</dl></li>`;
-  const h=(c&&read(c)?leaders(read(c)):'')+pins.map(n=>`<li class="pin"><b>${esc(['Arbitrator notice',imperial(n.date)].filter(Boolean).join(', '))}</b> ${esc(n.text)}</li>`).join('')+
+  const h=(c&&!g&&read(c)?leaders(read(c)):'')+pins.map(n=>`<li class="pin"><b>${esc(['Arbitrator notice',imperial(n.date)].filter(Boolean).join(', '))}</b> ${esc(n.text)}</li>`).join('')+
     (ev.length||cap.length?'<li class="cols4" aria-hidden="true"><span>Date</span><span>Event</span><span>Participants</span><span>Result</span></li>':'')+
-    (ev.length?ev.slice(0,c?10:20).map(rec).join(''):'<li class="none">No engagements recorded.</li>')+cap.map(rec).join('');
-  const src=c?read(c)?.name||c.name:'All campaigns';
-  return `<section class="screen" aria-label="Latest"><p class="vh">+++ VOX-LOG // ${esc(src.toUpperCase())} +++</p><ul class="news">${h}</ul><p class="vf">+++ END OF TRANSMISSION +++</p></section>`;
+    (ev.length?ev.slice(0,g?Math.max(0,10-cap.length):c?10:20).map(rec).join(''):'<li class="none">No engagements recorded.</li>')+(g?cap.slice(0,10):cap).map(rec).join(''); // a gang's own log: 10 entries in all, captives included
+  const src=g?g.name:c?read(c)?.name||c.name:'All campaigns';
+  return `<section class="screen" aria-label="${g?esc(g.name)+' vox-log':'Latest'}"${g?` style="--gang:#${six(g.colour)};--on:${lum(g.colour)>.179?'#000':'#fff'}"`:''}><p class="vh">+++ VOX-LOG // ${esc(src.toUpperCase())} +++</p><ul class="news">${h}</ul><p class="vf">+++ END OF TRANSMISSION +++</p></section>`;
 }
 // One Leaders entry with a subheading per stat; a stat nobody has scored on yet is skipped.
 // OoA is added up from the rosters, so it waits until every gang has one.
@@ -690,6 +693,7 @@ function sheetOf(c,g){
   const log=r.fought.filter(f=>f.who.has(g.id)).sort((a,b)=>new Date(b.b.created_at)-new Date(a.b.created_at)),turf=r.lands.filter(t=>t.owning_gangs?.some(o=>o.id===g.id)).map(t=>t.name).sort((a,b)=>String(a).localeCompare(String(b)));
   const on=(fs||[]).filter(f=>!f.is.includes('killed')&&!f.is.includes('retired')),kind=f=>TYPES.find(t=>t[1](f))[0],lead=f=>+!!f.subtypes?.includes('Leader');
   const one=(f,sub,v)=>`<li><a ${sheet(f.id,g.id)}><span><b>${esc(f.name||'Unnamed')}</b><small>${esc(sub)}</small></span><span class="n">${v.map(([l,x])=>`<span><i>${l}</i>${x}</span>`).join('')}</span></a></li>`;
+  const to=(v,t)=>menu(c).some(m=>m.view===v)?`<a class="gl" href="#${esc(c.slug)}-${v}">${t}</a>`:t; // a heading that opens the campaign's page of that name
   const part=(t,a,k='')=>a.length?`<h3>${t}<small>${a.length}</small></h3><ul class="gk${k}">${a.join('')}</ul>`:'';
   const names=new Map([...r.fought.flatMap(({b})=>[b.attacker,b.defender,...(b.winners||[])]).filter(Boolean),...r.gangs].map(x=>[x.id,x.name])),hue=id=>r.gangs.find(x=>x.id===id)?.colour||'#888';
   const foe=f=>[...f.who].filter(i=>i!==g.id).map(id=>`<span class="chip" style="background:${hue(id)}"></span>${named(c,{id,name:names.get(id)||'Unknown gang'})}`).join('<br>')||'–';
@@ -699,9 +703,10 @@ function sheetOf(c,g){
   <dl class="gs">${[['Rating',num(g.rating)],['Wealth',num(g.wealth)],['Creds',num(g.credits)],['Rep',num(g.rep)],['Turf',num(g.terr)],['W/L/D',[g.wins,g.losses,g.draws].join('/')],['Win%',stat('pct',q.pct)],['OoA',stat('ooa',ooa)]].map(([l,x])=>`<div><dt>${l}</dt><dd>${x}</dd></div>`).join('')}</dl>
   ${log.length?`<p class="last"><span>Last battles</span>${marks(log.slice(0,8).map(f=>result(f,g.id)))}</p>`:''}
   ${fs?ORDER.map(t=>part(t,on.filter(f=>kind(f)===t).sort((a,b)=>lead(b)-lead(a)||(b.cost||0)-(a.cost||0)||b.xp-a.xp).map(f=>one(f,f.type,[['cr','cost' in f?num(f.cost):'–'],['XP',num(f.xp)],['OoA',num(f.kills)]])),t===ORDER[0]?' top':'')).join(''):'<h3>Gangers</h3><p class="nil">Gangers show up here once their roster has loaded from Munda Manager.</p>'}
-  ${part('Fallen',gone.map(f=>one(f,(f.dead?'Dead':'Retired')+', '+f.type,[['XP',num(f.xp)],['OoA',num(f.kills)]])),' gone')}
-  <div class="low"><div><h3>Battles<small>${log.length}</small></h3>${log.length?`<table><thead><tr><th scope="col">Opponent</th><th scope="col">Fought over</th><th scope="col">Cycle</th><th scope="col">Result</th></tr></thead><tbody>${log.map(f=>{const w={W:'Won',L:'Lost',D:'Draw'}[result(f,g.id)];return `<tr><td>${foe(f)}</td><td>${esc(f.b.territory_name||'–')}</td><td>${f.b.cycle||'–'}</td><td><span class="st ${w}">${w}</span></td></tr>`}).join('')}</tbody></table>`:'<p class="nil">No battles yet</p>'}</div>
-  <div><h3>Territories<small>${turf.length}</small></h3>${turf.length?`<ul class="held2">${turf.map(t=>`<li>${esc(t)}</li>`).join('')}</ul>`:'<p class="nil">No territories yet</p>'}</div></div>`;
+  ${part(to('memorial','Fallen'),gone.map(f=>one(f,(f.dead?'Dead':'Retired')+', '+f.type,[['XP',num(f.xp)],['OoA',num(f.kills)]])),' gone')}
+  <div class="low"><div><h3>${to('battles','Battles')}<small>${log.length}</small></h3>${log.length?`<table><thead><tr><th scope="col">Opponent</th><th scope="col">Fought over</th><th scope="col">Cycle</th><th scope="col">Result</th></tr></thead><tbody>${log.map(f=>{const w={W:'Won',L:'Lost',D:'Draw'}[result(f,g.id)];return `<tr><td>${foe(f)}</td><td>${esc(f.b.territory_name||'–')}</td><td>${f.b.cycle||'–'}</td><td><span class="st ${w}">${w}</span></td></tr>`}).join('')}</tbody></table>`:'<p class="nil">No battles yet</p>'}</div>
+  <div><h3>${to('territories','Territories')}<small>${turf.length}</small></h3>${turf.length?`<ul class="held2">${turf.map(t=>`<li>${esc(t)}</li>`).join('')}</ul>`:'<p class="nil">No territories yet</p>'}</div></div>
+  ${news(c,g)}`;
 }
 function gang(c,r,id){
   const g=r?.gangs.find(g=>g.id===id);
