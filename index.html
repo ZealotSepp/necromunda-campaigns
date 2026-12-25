@@ -13,7 +13,7 @@
 <meta property="og:image:alt" content="An underhive city in pixel art, under the site's name">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="version" content="202612250236">
+<meta name="version" content="202612250252">
 <meta name="theme-color" content="#857a66">
 <link rel="manifest" href="manifest.json">
 <link rel="icon" type="image/png" href="images/icon-192.png">
@@ -37,9 +37,9 @@ p{margin:0}ul{list-style:none;margin:0;padding:0}a{color:var(--link)}
 /* banner.png is drawn small, in dark ink on glass, over the page's own colour, and shown 3 times larger (2 on phones) */
 header{height:156px;display:flex;align-items:center;background:linear-gradient(90deg,#0d0a09d9,#0d0a0999 38%,#0d0a0900 62%),url(images/banner.png) 71% 100%/auto 156px repeat-x,var(--tile);image-rendering:pixelated}
 @media(max-width:900px){header{height:104px;background-size:auto,auto 104px,auto}}
-/* the sign-up button in the banner, while a campaign takes sign-ups */
-header{position:relative}#join{position:absolute;top:14px;right:max(32px,calc(50vw - 618px));padding:8px 18px;background:var(--ink);color:#1b1917;font:600 16px var(--mono);text-decoration:none;white-space:nowrap}#join:hover{background:#fff}#join::after{content:"";position:absolute;inset:-8px -10px}#join[hidden]{display:none}
-@media(max-width:900px){#join{top:10px;right:20px;padding:5px 12px;font-size:14px}}@media(max-width:640px){#join{top:8px;right:16px;padding:4px 12px;font-size:13px}#join:not([hidden]){display:block}.signing header>div{padding-top:30px}}
+/* the buttons in the banner, while a campaign takes sign-ups */
+header{position:relative}#ups{position:absolute;top:14px;right:max(32px,calc(50vw - 648px));display:flex;gap:12px;margin:0}#ups[hidden],#ups [hidden]{display:none}#ups a{position:relative;padding:8px 18px;background:var(--ink);color:#1b1917;font:600 16px var(--mono);text-decoration:none;white-space:nowrap}#ups a:hover{background:#fff}#ups a::after{content:"";position:absolute;inset:-8px -6px}
+@media(max-width:1200px){.signing header>div{padding-top:28px}}@media(max-width:900px){#ups{top:10px;right:20px}#ups a{padding:5px 12px;font-size:14px}}@media(max-width:640px){#ups{top:8px;right:16px}#ups a{padding:4px 12px;font-size:13px}.signing header>div{padding-top:30px}}
 h1{font-size:clamp(32px,5vw,52px);text-shadow:0 1px 3px #120b09,0 0 14px #120b09}
 .strip{background:var(--panel);border-bottom:1px solid var(--line);position:sticky;top:0;z-index:5}
 .strip .wrap{display:flex;align-items:center;gap:8px 16px;min-height:54px;padding-block:6px}
@@ -52,7 +52,7 @@ h1{font-size:clamp(32px,5vw,52px);text-shadow:0 1px 3px #120b09,0 0 14px #120b09
 #open{display:none;align-items:center;gap:9px;min-height:44px;padding:0 14px 0 12px;border:0;background:var(--lift);color:var(--ink);font:600 16px var(--mono);cursor:pointer}
 #open::before{content:"";width:18px;height:12px;border-block:2px solid;background:linear-gradient(currentColor,currentColor) 0 50%/100% 2px no-repeat}
 </style></head><body>
-<header><div><h1 id="title">TTS Underhive Campaigns</h1></div><a id="join" target="_blank" rel="noopener" hidden>Sign up</a></header>
+<header><div><h1 id="title">TTS Underhive Campaigns</h1></div><p id="ups" hidden><a id="make">Gang Creation Rules</a><a id="join" target="_blank" rel="noopener">Sign up</a></p></header>
 <div class="strip" id="strip"><div class="wrap"><button id="open" type="button" aria-expanded="false" aria-controls="side">Menu</button><ul id="state" aria-label="Campaign status" hidden></ul><a id="clock" hidden></a><ul id="coming" aria-label="Coming up" hidden></ul></div></div>
 <style>
 .cols{display:grid;grid-template-columns:232px minmax(0,1fr);gap:clamp(20px,2.6vw,36px);padding-block:clamp(20px,2.6vw,34px) 48px;align-items:start;flex:1}
@@ -801,7 +801,7 @@ const rich=t=>String(t).split(/(\[\[.+?\]\]|\[[^\]]+\]\((?:#[\w-]+|https:\/\/[^)
   .replace(/([(“‘]*)(<button type="button" class="kw"[^>]*>[^<]*<\/button>|<span class="ui">(?:<svg.*?<\/svg>)?[^<]*<\/span>)([.,;:!?)\]”’"'%…]*)/g,(m,a,k,z)=>a||z?`<span class="nb">${m}</span>`:m); // punctuation stays on the line of its keyword or button
 const sub=a=>a?'<ol>'+a.map(i=>`<li>${rich(i.t)}${sub(i.sub)}</li>`).join('')+'</ol>':'';
 const fresh=f=>{seen=new Set();return f()};
-const block=(b,i)=>b.discord?`<p><a class="go" href="${esc(web(site.welcome.discord))}" ${ext}>${esc(b.discord)}</a></p>`:b.verse?`<details class="verse" data-u="${i}"><summary>${esc(b.title)}</summary><p class="lore">${b.verse.map(esc).join('<br>')}</p></details>`:b.screens?`<div class="scrs" data-u="${i}">${b.screens.map(screen).join('')}</div>`:b.h?`<h3>${esc(b.h)}</h3>`:b.links?`<div class="links">${b.links.map(l=>`<a href="${esc(web(l.u))}" ${ext}>${esc(l.t)}<small>${esc(l.n)}</small></a>`).join('')}</div>`:
+const block=(b,i)=>b.discord?`<p><a class="go" href="${esc(web(site.welcome.discord))}" ${ext}>${esc(b.discord)}</a></p>`:b.verse?`<details class="verse" data-u="${i}"><summary>${esc(b.title)}</summary><p class="lore">${b.verse.map(esc).join('<br>')}</p></details>`:b.screens?`<div class="scrs" data-u="${i}">${b.screens.map(screen).join('')}</div>`:b.h?`<h3 data-u="h${i}">${esc(b.h)}</h3>`:b.links?`<div class="links">${b.links.map(l=>`<a href="${esc(web(l.u))}" ${ext}>${esc(l.t)}<small>${esc(l.n)}</small></a>`).join('')}</div>`:
   b.dos?`<div class="dos">${[['do','Do',b.dos],['dont','Don’t',b.donts]].map(([k,t,l])=>`<div class="${k}"><h4>${t}</h4><ul>${l.map((x,j)=>fresh(()=>`<li data-u="${i}-${k}${j}"><span>${rich(x)}</span></li>`)).join('')}</ul></div>`).join('')}</div>`:
   b.ol?`<ol class="rules${b.num?' num':''}"${b.start?` style="counter-reset:t ${b.start-1}"`:''}>`+b.ol.map((o,j)=>fresh(()=>`<li data-u="${i}-${j}"><div>${rich(o.t)}${sub(o.sub)}</div></li>`)).join('')+'</ol>':
   b.table?`<table${b.table.tight?' class="tight"':''}><thead><tr>${b.table.head.map(h=>`<th scope="col">${esc(h)}</th>`).join('')}</tr></thead><tbody>${b.table.rows.map((w,j)=>fresh(()=>`<tr data-u="${i}-${j}">${w.map((x,k)=>`<td data-l="${esc(b.table.head[k])}">${rich(x)}</td>`).join('')}</tr>`)).join('')}</tbody></table>`:
@@ -856,9 +856,12 @@ function find(){
   const q=(asked[scope.key]||'').trim(),on=q.length>1;
   $('found').hidden=!on;$('body').hidden=on;$('found').innerHTML=on?search(q,scope):'';
 }
+// Where a heading is in a campaign's own rules
+const heading=(c,h)=>{for(const b of bks(c)) for(const x of b.sections){const i=x.soon?-1:(x.blocks||[]).findIndex(y=>y.h===h);if(i>=0) return {to:`#${c.slug}-${b.slug}-${x.slug}`,u:'h'+i}}};
 function land(){ // open a result at its rule
   const e=goTo&&document.querySelector(`[data-u="${goTo}"]`);goTo='';
-  if(e){if(e.matches('details')) e.open=true;e.classList.add('here');e.scrollIntoView({block:'center'})} else scrollTo(0,0);
+  if(e&&e.matches('h3')){e.scrollIntoView();scrollBy(0,e.getBoundingClientRect().top-document.querySelector('.strip').getBoundingClientRect().bottom-16)} // just under the status bar
+  else if(e){if(e.matches('details')) e.open=true;e.classList.add('here');e.scrollIntoView({block:'center'})} else scrollTo(0,0);
 }
 // The heading of a rulebook or guide is a dropdown: its contents page first, then every section.
 // Long section titles shrink a little on phones so they fit between the arrows.
@@ -1005,7 +1008,8 @@ function draw(){
   document.documentElement.style.setProperty('--c',hue);
   document.querySelector('meta[name=theme-color]')?.setAttribute('content',hue);
   $('title').textContent=name||bk?.label||(wel?'Welcome':mem?'Memorial':rul?'N26 Rules':T);
-  const up=!!c&&!over(c)&&!!signup(c),jn=$('join');jn.hidden=!up;document.documentElement.classList.toggle('signing',up);if(up){jn.href=web(joinUrl(c));jn.setAttribute('aria-label','Sign up, '+(c.short||c.name))} // goes when sign-ups close
+  const up=!!c&&!over(c)&&!!signup(c),jn=$('join'),mk=$('make'),how=up&&heading(c,'Gang Creation Rules');$('ups').hidden=!up;document.documentElement.classList.toggle('signing',up); // both go when sign-ups close
+  if(up){jn.href=web(joinUrl(c));jn.setAttribute('aria-label','Sign up, '+(c.short||c.name));mk.hidden=!how;if(how){mk.href=how.to;mk.dataset.go=how.u}}
   document.title=[sec?.title||m?.label||(c&&bk?.label),name||bk?.label||(wel?'Welcome':mem?'Memorial':rul?'N26 Rules':''),T].filter(Boolean).join(' | ');
   const f=(c?[r]:site.campaigns.map(read)).filter(Boolean).map(x=>x.fetched).sort()[0];
   $('when').textContent=f&&!bk&&!wel&&!rul?' | Stats updated '+new Date(f).toLocaleString([], {dateStyle:'medium',timeStyle:'short'}):'';
@@ -1039,7 +1043,7 @@ document.addEventListener('click',e=>{
   const f=document.createElement('iframe');f.hidden=true;f.src=l.href.replace('https://discord.com/','discord://-/');document.body.append(f); // a frame, so a missing app never replaces this page
   setTimeout(()=>{removeEventListener('blur',left);document.removeEventListener('visibilitychange',seen);f.remove();if(!gone) window.open(l.href,'_blank','noopener')},1500);
 });
-for(const box of [$('main'),$('kwp')]) box.addEventListener('click',e=>{
+for(const box of [$('main'),$('kwp'),$('ups')]) box.addEventListener('click',e=>{
   const hit=e.target.closest('[data-go]'),wide=e.target.closest('[data-wide]');
   if(wide) asked[wide.dataset.wide]=asked[scope.key];
   if(!hit) return;
