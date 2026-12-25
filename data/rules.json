@@ -993,7 +993,7 @@
          ]
         },
         {
-         "t": "It is still limited to +1XP per model per battle."
+         "t": "It is still limited to +1XP for one friendly model per objective per round, and +1XP per model per battle."
         }
        ]
       }
@@ -1372,7 +1372,7 @@
          "t": "Models can only carry one loot token at a time."
         },
         {
-         "t": "If a model with a loot token becomes S.I., the loot token is placed back on the battlefield next to that model."
+         "t": "If a model with a loot token becomes S.I., the loot token is placed back on the battlefield next to that model. If the model is taken straight Out of Action (OoA), place the loot token where the model was."
         },
         {
          "t": "Whenever a model uses Interact (Single) to pick up a loot token, if Phantaclaws is on the battlefield, place it in base contact with that model and resolve 1A against it with its Razor-sharp Claws weapon profile.",
