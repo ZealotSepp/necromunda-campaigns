@@ -13,7 +13,7 @@
 <meta property="og:image:alt" content="An underhive city in pixel art, under the site's name">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="version" content="202612251738">
+<meta name="version" content="202612251917">
 <meta name="theme-color" content="#857a66">
 <link rel="manifest" href="manifest.json">
 <link rel="icon" type="image/png" href="images/icon-192.png">
@@ -51,6 +51,15 @@ h1{font-size:clamp(32px,5vw,52px);text-shadow:0 1px 3px #120b09,0 0 14px #120b09
 #coming{display:flex;gap:8px;list-style:none}#coming li{border:1px solid var(--line);padding:5px 14px;font-weight:600;font-size:15px;white-space:nowrap}
 #open{display:none;align-items:center;gap:9px;min-height:44px;padding:0 14px 0 12px;border:0;background:var(--lift);color:var(--ink);font:600 16px var(--mono);cursor:pointer}
 #open::before{content:"";width:18px;height:12px;border-block:2px solid;background:linear-gradient(currentColor,currentColor) 0 50%/100% 2px no-repeat}
+/* campaign replay: the map, filled in one event at a time */
+.rp{container-type:inline-size}.rp h2.ct{margin:18px 0 12px;color:var(--link);font-size:28px}.rpg{display:grid;gap:14px}@container(min-width:660px){.rpg{grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);align-items:start}}
+.rp .tmap{padding:10px}.rp .hx path{transition:fill .35s,stroke .35s}.rp .hx.now path{stroke:#fff;stroke-width:7;stroke-dasharray:none;animation:rpnow .32s steps(1) 2}@keyframes rpnow{50%{stroke:var(--g)}}
+.rpc{padding:12px;background:var(--panel);border:1px solid var(--line)}.rpb{display:grid;grid-template-columns:46px minmax(0,1fr) 46px 56px;gap:8px}.rpb button,.rpj button{min-height:46px;padding:0 4px;border:1px solid var(--line);background:var(--field);color:var(--ink);font:700 15px var(--mono);letter-spacing:-.04em;cursor:pointer}.rpb button:hover,.rpj button:hover{background:color-mix(in srgb,var(--field) 84%,#fff)}
+.rpb svg{display:block;width:20px;height:20px;margin:auto;fill:currentColor}.rpb .pl{display:flex;align-items:center;justify-content:center;gap:9px}.rpb .pl svg{margin:0}
+.rpc input{display:block;width:100%;height:36px;margin:8px 0 2px;accent-color:var(--tile);cursor:pointer}.rpj{display:flex;flex-wrap:wrap;gap:6px}.rpj button{flex:1 1 60px;min-height:40px;background:var(--lift);font-weight:400;font-size:14px;white-space:nowrap}.rpj [aria-pressed=true]{background:var(--ink);color:#12100c;font-weight:700}
+.rpe{display:flex;flex-direction:column;min-height:158px;padding:12px 14px;background:var(--panel);border:1px solid var(--line)}.rpe p{margin:0}.rpe .d{display:flex;justify-content:space-between;color:var(--dim);font-size:14px}.rpe h3{margin:8px 0;font-size:20px;color:var(--link)}.rpe .v b{font-weight:600}.rpe .o{margin-top:auto;padding-top:8px;color:var(--ink);font-weight:600}
+.rpk{padding:6px 12px 10px;background:var(--panel);border:1px solid var(--line)}.rpk p{margin:6px 0;color:var(--dim);font-size:14px}.rpk button{display:grid;grid-template-columns:14px minmax(0,1fr) 2ch;align-items:center;gap:3px 9px;width:100%;min-height:40px;padding:4px 0;border:0;border-top:1px dashed var(--line);background:none;color:var(--ink);font:600 14px/1.25 var(--mono);letter-spacing:-.04em;text-align:left;cursor:pointer}.rpk button b{text-align:right;font-size:16px}.rpk .bar{grid-column:2/4;height:5px;margin:0;padding:0;border:0;background:var(--lift)}.rpk .bar i{display:block;height:100%;background:var(--g);box-shadow:inset 0 0 0 1px #ffffff40;transition:width .3s}.rpk .chip{margin:0}.rpk button[aria-pressed=true]{background:var(--lift);box-shadow:0 0 0 1px var(--tile)}.rpk button.dim{opacity:.45}.rpside{display:grid;gap:14px}
+.rpgo{margin:0 0 12px}@container(max-width:659px){.rpside{display:contents}.rpe{order:-1;min-height:146px}.rpk{order:3}.rp .tmap{padding:6px}.rpc{padding:10px}}
 </style></head><body>
 <header><div><h1 id="title">TTS Underhive Campaigns</h1></div><p id="ups" hidden><a id="make">Gang Creation Rules</a><a id="join" target="_blank" rel="noopener">Sign up</a></p></header>
 <div class="strip" id="strip"><div class="wrap"><button id="open" type="button" aria-expanded="false" aria-controls="side">Menu</button><ul id="state" aria-label="Campaign status" hidden></ul><a id="clock" hidden></a><ul id="coming" aria-label="Coming up" hidden></ul></div></div>
@@ -590,7 +599,7 @@ function domeCity(){
   return o.join('');
 }
 function chart(c,r){
-  const m=maps[c.slug],dome=c.scene==='dome',art=dome?domeCity:backdrop,frame=(label,inside,under)=>`<section class="box maps"><div class="tmap"><h2 class="bar">Territory Map</h2><svg viewBox="26 0 912 1000" role="img" aria-label="${label}">${art()}${inside}</svg>${under}</div></section>`;
+  const m=maps[c.slug],dome=c.scene==='dome',art=dome?domeCity:backdrop,frame=(label,inside,under)=>`<section class="box maps"><div class="tmap"><h2 class="bar">Territory Map</h2>${maps[c.slug]&&r?.lands.some(t=>t.owning_gangs?.length)?`<p class="rpgo"><a class="go" href="#${esc(c.slug)}-replay">Watch the Replay</a></p>`:''}<svg viewBox="26 0 912 1000" role="img" aria-label="${label}">${art()}${inside}</svg>${under}</div></section>`;
   if(!m||!r?.lands.length) return dome?frame('Territory map. It has no territories yet.','',''):''; // a scene of its own shows before there is anything to put on it
   if(!r.gangs.some(g=>g.id===show_)) show_='';
   const land=new Map(r.lands.map(t=>[t.id.slice(0,8),t])),hue=id=>r.gangs.find(g=>g.id===id)?.colour||'#888888',on=new Set(m.map(h=>h[2]));
@@ -860,7 +869,7 @@ function territories(c,r){
   const az=(a,b)=>String(a.name).localeCompare(String(b.name)), holds=t=>t.owning_gangs?.[0]?.name;
   const state_=t=>staked.has(t.id)?'Staked':t.owning_gangs?.length?'Owned':'Unclaimed', rank=t=>['Staked','Owned','Unclaimed'].indexOf(state_(t));
   const order=(a,b)=>tsort==='name'?tdir*az(a,b):tsort==='status'?tdir*(rank(a)-rank(b))||az(a,b):!holds(a)-!holds(b)||tdir*String(holds(a)).localeCompare(String(holds(b)))||az(a,b); // by holder, unclaimed is always last
-  $('main').innerHTML=box('Territories',`<table class="held"><thead><tr>${TSORT.map(([k,l])=>`<th scope="col"${k===tsort?` aria-sort="${tdir<0?'descending':'ascending'}"`:''}><button type="button" id="t-${k}" data-t="${k}" title="Sort by ${l.toLowerCase()}">${l}</button></th>`).join('')}</tr></thead><tbody>${[...r.lands].sort(order).map(t=>{
+  $('main').innerHTML=box('Territories',`${maps[c.slug]&&r.lands.some(t=>t.owning_gangs?.length)?`<a class="hello" href="#${esc(c.slug)}-replay"><b>Watch the Replay</b><span>See how the map filled in, one territory at a time.</span></a>`:''}<table class="held"><thead><tr>${TSORT.map(([k,l])=>`<th scope="col"${k===tsort?` aria-sort="${tdir<0?'descending':'ascending'}"`:''}><button type="button" id="t-${k}" data-t="${k}" title="Sort by ${l.toLowerCase()}">${l}</button></th>`).join('')}</tr></thead><tbody>${[...r.lands].sort(order).map(t=>{
     const by=t.owning_gangs||[], st=state_(t);
     return `<tr${by.some(g=>tracks(c,g.id))?' class="me"':''}><td>${esc(t.name)}</td><td${by.length?'':' class="free"'}>${by.length?by.map(holder).join(''):'Unclaimed'}</td><td><span class="st ${st}">${st}</span></td></tr>`}).join('')}</tbody></table>`);
 }
@@ -1072,6 +1081,69 @@ addEventListener('resize',()=>{if(site&&small.matches) flag()});
 $('main').addEventListener('click',e=>{const k=e.target.closest('.held th button')?.dataset.t;if(k){setT(k,k===tsort?-tdir:1);$('t-'+k).focus()}});
 document.addEventListener('click',e=>{if(flagUp&&e.target.isConnected&&!$('flag').contains(e.target)) pull(false)});
 addEventListener('keydown',e=>{if(e.key==='Escape'&&flagUp){pull(false);$('ftab')?.focus()}});
+// ---- Campaign Replay: the territory map from the first day to now, one event at a time: territories assigned at the start, then the battles. Nothing here is recorded separately.
+// It starts from who holds what today and undoes the battles, newest first, so it always ends on the real map.
+function replay(c,r){
+  const own=new Map(r.lands.map(t=>[t.id,t.owning_gangs?.[0]?.id||''])),lost=[],steps=[];
+  const late=b=>b.cycle>site.schedule.downtimeAfter&&b.defender?.id; // Takeover: every fight is over a territory the defender owns
+  const bs=r.fought.map(x=>x.b).filter(b=>b.territory_name&&(b.territory_claimer?.id||late(b))).map((b,i)=>({b,i})).sort((x,y)=>Date.parse(x.b.created_at)-Date.parse(y.b.created_at)||x.i-y.i).map(x=>x.b);
+  for(let i=bs.length-1;i>=0;i--){
+    const b=bs[i],w=b.territory_claimer?.id||b.defender.id,l=[b.attacker?.id,b.defender?.id].find(x=>x&&x!==w)||'',same=r.lands.filter(t=>t.name===b.territory_name);
+    const t=same.find(t=>own.get(t.id)===w);if(!t){lost.push(b);continue} // the map disagrees, so it is left out and listed
+    // who had it before: the winner if they had already won this one, the loser if they had won it and hold no other by that name, otherwise nobody (before the Downtime, gangs fight over unclaimed ones)
+    const free=same.filter(x=>x!==t),won=g=>bs.slice(0,i).filter(x=>x.territory_name===b.territory_name&&(x.territory_claimer?.id||x.defender.id)===g).length,has=g=>free.filter(x=>own.get(x.id)===g).length;
+    const was=late(b)?b.defender.id:won(w)>has(w)?w:l&&won(l)>has(l)?l:'';
+    steps.unshift({b,t:t.id,w,l,was});own.set(t.id,was)}
+  // whatever is left was assigned at the start: one each in turn, a gang's home first
+  const nm=id=>r.gangs.find(g=>g.id===id)?.name||'',home=t=>/^settlement$|base camp/i.test(t.name)?0:1,got={};
+  const set=r.lands.filter(t=>own.get(t.id)).sort((a,b)=>home(a)-home(b)||a.name.localeCompare(b.name)).map(t=>{const w=own.get(t.id);got[w]=(got[w]||0)+1;return {set:got[w],t:t.id,w,l:'',was:''}}).sort((a,b)=>a.set-b.set||nm(a.w).localeCompare(nm(b.w)));
+  return {first:new Map(r.lands.map(t=>[t.id,''])),steps:[...set,...steps],sets:set.length,lost}}
+let rp={slug:'',i:0,on:false,speed:1,gang:''},rpT=0;
+const PL='<path d="M4 1h2v2h2v2h2v2h2v2h-2v2H8v2H6v2H4z"/>',PA='<path d="M3 2h4v12H3zM9 2h4v12H9z"/>',BK='<path d="M3 3h2v10H3zM12 3v10h-2v-2H8V9H6V7h2V5h2V3z"/>',FW='<path d="M11 3h2v10h-2zM4 3h2v2h2v2h2v2H8v2H6v2H4z"/>',px=(p,k='')=>`<svg viewBox="0 0 16 16" shape-rendering="crispEdges" aria-hidden="true">${p}</svg>`;
+const rpAt=(R,i)=>{const o=new Map(R.first);R.steps.slice(0,i).forEach(s=>o.set(s.t,s.w));return o};
+function rerun(c,r){
+  if(rp.slug!==c.slug){clearTimeout(rpT);rp={slug:c.slug,i:0,on:false,speed:rp.speed,gang:''}}
+  const m=maps[c.slug],R=m&&r?.lands.length?replay(c,r):null,top=`<a class="go" href="#${esc(c.slug)}-territories">← Territories</a><h2 class="ct">Campaign Replay</h2>`;
+  if(!R?.steps.length){$('main').innerHTML=`<section class="box rp">${top}<div class="msg"><h2>Nothing to replay yet</h2><p>It starts once territories are assigned to gangs.</p></div></section>`;return}
+  const rpTop=Math.max(0,Math.round(Math.min(...m.map(([q,k])=>hexAt(q,k)[1]))-80)); // leaves out the empty top of the picture, so the map and the buttons fit one screen
+  rp.R=R;rp.r=r;rp.c=c;rp.i=Math.min(rp.i,R.steps.length);
+  const cy=[...new Set(R.steps.filter(s=>!s.set).map(s=>s.b.cycle))];
+  $('main').innerHTML=`<section class="box rp">${top}<div class="rpg"><div class="tmap"><svg viewBox="26 ${rpTop} 912 ${1000-rpTop}" role="img" aria-label="Territory map at this point in the replay" id="rpm">${c.scene==='dome'?domeCity():backdrop()}<g id="rph"></g></svg></div>
+  <div class="rpside"><div class="rpe" id="rpe" aria-live="off"></div>
+  <div class="rpc"><div class="rpb"><button type="button" data-rp="back" aria-label="Previous">${px(BK)}</button><button type="button" class="pl" data-rp="play"></button><button type="button" data-rp="next" aria-label="Next">${px(FW)}</button><button type="button" data-rp="speed"></button></div>
+  <input type="range" id="rps" min="0" max="${R.steps.length}" step="1" aria-label="Event"><div class="rpj"><button type="button" data-to="0">Start</button>${cy.map(n=>`<button type="button" data-cy="${esc(String(n))}">Cycle ${esc(String(n))}</button>`).join('')}</div></div>
+  <div class="rpk"><p>Territories held. Pick a gang to follow it.</p><div id="rpk">${[...r.gangs].sort((a,b)=>a.name.localeCompare(b.name)).map(g=>`<button type="button" data-g="${esc(g.id)}" style="--g:${g.colour}"><span class="chip" style="background:${g.colour}"></span><span>${esc(g.name)}</span><b></b><span class="bar"><i></i></span></button>`).join('')}</div></div></div></div>
+  ${r.capped?'<p class="note">Only the latest 100 battles are available, so the start is not exact.</p>':''}${R.lost.length?`<p class="note">Not shown, because the map disagrees: ${esc(list(R.lost.map(b=>b.territory_name)))}.</p>`:''}</section>`;
+  rpShow()}
+function rpShow(){
+  const {R,r,c,i}=rp,own=rpAt(R,i),s=R.steps[i-1],g=id=>r.gangs.find(x=>x.id===id),nm=id=>`<b style="color:${letters(g(id)?.colour||'#888888')}">${esc(g(id)?.name||'Unknown')}</b>`,m=maps[c.slug],land=new Map(r.lands.map(t=>[t.id.slice(0,8),t]));
+  const wrap=n=>{const o=[];for(const w of n.split(' ')) o.length&&(o.at(-1)+' '+w).length<=9?o[o.length-1]+=' '+w:o.push(w);return o};
+  let hx='',tx='';
+  for(const [q,k,id] of m){const t=land.get(id);if(!t) continue;const [x,y]=hexAt(q,k),o=own.get(t.id),h=o&&(g(o)?.colour||'#888888'),now=s?.t===t.id&&rpMine(s),off=rp.gang&&o!==rp.gang&&!now;
+    hx+=`<g class="hx${o?'':' no'}${h&&lum(h)<.035?' dk':''}${off?' off':''}${now?' now':''}"${h?` style="--g:#${six(h)}"`:''}><path d="${hexd(x,y,42)}"/></g>`;
+    if(o){const L=wrap(t.name),n=L.length,d=n>2?16:18;tx+=`<text class="hl${off?' off':''}" x="${x}" y="${y-(n-1)*d/2+6}">${L.map((w,j)=>`<tspan x="${x}" dy="${j?d:0}"${n>2||w.length>11?' class="lw"':''}>${esc(w)}</tspan>`).join('')}</text>`}}
+  $('rph').innerHTML=hx+tx;
+  const n=R.steps.length,k=R.sets,end=i===n?'. That is the map today.':'';
+  $('rpe').innerHTML=s?.set?`<p class="d"><span>Campaign start</span><span>${i} of ${k}</span></p><h3>${esc(land.get(s.t.slice(0,8)).name)}</h3><p class="v">Assigned to ${nm(s.w)}</p><p class="o">${end.slice(2)}</p>`:s?`<p class="d"><span>Cycle ${esc(String(s.b.cycle))}, ${when(s.b.created_at)}</span><span>Battle ${i-k} of ${n-k}</span></p><h3>${esc(r.lands.find(t=>t.id===s.t).name)}</h3><p class="v">${s.b.attacker?.id&&s.b.defender?.id?`${nm(s.b.attacker.id)} attacked ${nm(s.b.defender.id)}`:nm(s.w)}</p><p class="o">${esc(g(s.w)?.name||'Unknown')} ${s.was===s.w?'held it':s.was?'took it from '+esc(g(s.was)?.name||'another gang'):'claimed it'}${end}</p>`
+    :`<p class="d"><span>Campaign start</span><span></span></p><h3>An empty map</h3><p class="v">${r.gangs.length} gangs, ${r.lands.length} unclaimed territories.</p><p class="o">Press play.</p>`;
+  const cnt=id=>[...own.values()].filter(x=>x===id).length,top=Math.max(...r.gangs.map(x=>r.lands.filter(t=>t.owning_gangs?.[0]?.id===x.id).length),1);
+  const btn=[...$('rpk').children],was=new Map(btn.map(b=>[b,b.getBoundingClientRect().top]));
+  btn.forEach(b=>{const k=cnt(b.dataset.g);b.querySelector('b').textContent=k;b.querySelector('i').style.width=Math.min(100,k/top*100)+'%';b.setAttribute('aria-pressed',rp.gang===b.dataset.g);b.classList.toggle('dim',!!rp.gang&&rp.gang!==b.dataset.g);b.n=k});
+  const f=document.activeElement;btn.sort((a,b)=>b.n-a.n||a.children[1].textContent.localeCompare(b.children[1].textContent)).forEach((b,j,l)=>{if($('rpk').children[j]!==b) $('rpk').insertBefore(b,$('rpk').children[j])});if(f?.dataset?.g&&document.activeElement!==f) f.focus({preventScroll:true});
+  if(!matchMedia('(prefers-reduced-motion:reduce)').matches) btn.forEach(b=>{const d=was.get(b)-b.getBoundingClientRect().top;if(d) b.animate?.([{transform:`translateY(${d}px)`},{transform:'none'}],{duration:260,easing:'ease-out'})});
+  $('rps').value=i;$('rps').setAttribute('aria-valuetext',s?`${s.set?`Assigned ${i} of ${k}`:`Battle ${i-k} of ${n-k}`}, ${r.lands.find(t=>t.id===s.t).name}`:'Campaign start');
+  const at=s&&!s.set?String(s.b.cycle):'';document.querySelectorAll('.rpj button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.to?!at:b.dataset.cy===at));
+  document.querySelector('[data-rp=play]').innerHTML=rp.on?px(PA)+'Pause':px(PL)+(i>=rpEnd()?'Play again':'Play');const sp=document.querySelector('[data-rp=speed]');sp.textContent=rp.speed+'x';sp.setAttribute('aria-label',`Speed ${rp.speed}x`)}
+// following a gang plays only its own battles
+const rpMine=s=>!rp.gang||s.w===rp.gang||s.l===rp.gang,rpNext=()=>{for(let j=rp.i;j<rp.R.steps.length;j++) if(rpMine(rp.R.steps[j])) return j+1;return rp.i},rpBack=()=>{for(let j=rp.i-2;j>=0;j--) if(rpMine(rp.R.steps[j])) return j+1;return 0},rpEnd=()=>{const j=rp.R.steps.findLastIndex(rpMine);return j<0?0:j+1};
+function rpGo(){clearTimeout(rpT);if(!rp.on) return;rpT=setTimeout(()=>{if(!$('rph')){rp.on=false;return}rp.i=rpNext();if(rp.i>=rpEnd()) rp.on=false;rpShow();rpGo()},(rp.R.steps[rpNext()-1]?.set?650:1700)/rp.speed)} // assignments go by faster than battles
+$('main').addEventListener('click',e=>{const b=e.target.closest('.rp button');if(!b) return;const k=b.dataset;
+  if(k.rp==='play'){rp.on=!rp.on;if(rp.on&&rp.i>=rpEnd()) rp.i=0}
+  else if(k.rp==='speed') rp.speed=rp.speed===4?1:rp.speed*2;
+  else if(k.g) rp.gang=rp.gang===k.g?'':k.g;
+  else{rp.on=false;rp.i=k.rp==='back'?rpBack():k.rp==='next'?rpNext():k.to?0:rp.R.steps.findIndex(s=>!s.set&&String(s.b.cycle)===k.cy)+1}
+  rpShow();rpGo()});
+$('main').addEventListener('input',e=>{if(e.target.id==='rps'){rp.on=false;rp.i=+e.target.value;clearTimeout(rpT);rpShow()}});
 const views={memorial,gangs,battles,territories,schedule};
 // Sidebar: only the campaign you are in is open. Sections of a rulebook or guide are in the dropdown on its own pages.
 const zoneName=c=>(c.short||c.name)+(c.zone&&c.zone!=='All'?` (${c.zone})`:''); // "Vigil (NA)", in the side menu and the status bars
@@ -1098,6 +1170,7 @@ function draw(){
   if(c&&rest==='gangers'){location.replace('#'+pre+'gangs');return} // links from before the Gangers page went
   const gid=c&&/^gang-([\w-]{36})$/.exec(rest)?.[1]; // a gang's own page
   const cm=c&&/^compare(?:-([\w-]{36}))?(?:-([\w-]{36}))?$/.exec(rest); // Compare Gangs, with none, one or both picked
+  const rn=c&&rest==='replay'; // Campaign Replay
   const m=c&&menu(c).find(m=>m.view&&views[m.view]&&m.view===rest);
   const bk=(c?bks(c):books.filter(b=>site.shared?.some(m=>m.book===b.slug))).find(b=>rest===b.slug||rest.startsWith(b.slug+'-')), sec=bk?.sections.find(x=>rest===bk.slug+'-'+x.slug);
   const r=c&&read(c), name=c&&(r?.name||c.name), wel=h==='welcome'&&site.welcome, mem=h==='memorial', rul=h==='rules'&&site.rules, hue=c?.colour||site.colour, T=site.title||'TTS Underhive Campaigns';
@@ -1106,14 +1179,14 @@ function draw(){
   $('title').textContent=name||bk?.label||(wel?'Welcome':mem?'Memorial':rul?'N26 Rules':T);
   const up=!!c&&!over(c)&&!!signup(c),jn=$('join'),mk=$('make'),how=up&&heading(c,'Gang Creation Rules');$('ups').hidden=!up;document.documentElement.classList.toggle('signing',up); // both go when sign-ups close
   if(up){jn.href=web(joinUrl(c));jn.setAttribute('aria-label','Sign up, '+(c.short||c.name));mk.hidden=!how;if(how){mk.href=how.to;mk.dataset.go=how.u}}
-  document.title=[sec?.title||(gid&&r?.gangs.find(g=>g.id===gid)?.name)||(cm&&([cm[1],cm[2]].map(i=>r?.gangs.find(g=>g.id===i)?.name).filter(Boolean).join(' vs ')||'Compare Gangs'))||m?.label||(c&&bk?.label),name||bk?.label||(wel?'Welcome':mem?'Memorial':rul?'N26 Rules':''),T].filter(Boolean).join(' | ');
+  document.title=[sec?.title||(gid&&r?.gangs.find(g=>g.id===gid)?.name)||(cm&&([cm[1],cm[2]].map(i=>r?.gangs.find(g=>g.id===i)?.name).filter(Boolean).join(' vs ')||'Compare Gangs'))||(rn&&'Campaign Replay')||m?.label||(c&&bk?.label),name||bk?.label||(wel?'Welcome':mem?'Memorial':rul?'N26 Rules':''),T].filter(Boolean).join(' | ');
   const f=(c?[r]:site.campaigns.map(read)).filter(Boolean).map(x=>x.fetched).sort()[0];
   $('when').textContent=f&&!bk&&!wel&&!rul?' | Stats updated '+new Date(f).toLocaleString([], {dateStyle:'medium',timeStyle:'short'}):'';
   $('clock').hidden=!c; if(c) $('clock').textContent=clock(c); $('state').hidden=!!c; if(!c) state(); coming(c); // every page outside a campaign shows all campaigns' status
   bar();
   const typing=document.activeElement?.id==='q'?[$('q').selectionStart,$('q').selectionEnd]:null;
   kwShut();where_={c,sec,view:m?.view,gid,duo:cm&&[cm[1]||(half?'':r?.gangs.find(g=>tracks(c,g.id))?.id)||'',cm[2]||half]};if(!cm) half='';shown=c;if(c){last=c;try{sessionStorage.setItem('last',c.slug)}catch{}}else if(!last) try{last=site.campaigns.find(x=>x.slug===sessionStorage.getItem('last'))}catch{}
-  side(c,r,gid?pre+'gangs':cm?pre+'battles':h,bk,pre); cm?compared(c,r,where_.duo):gid?gang(c,r,gid):bk?book(bk,sec,pre):c?(m?views[m.view](c,r):hub(c,r)):wel?welcome():mem?memorial():rul?sources():home();
+  side(c,r,gid?pre+'gangs':cm?pre+'battles':rn?pre+'territories':h,bk,pre); rn?rerun(c,r):cm?compared(c,r,where_.duo):gid?gang(c,r,gid):bk?book(bk,sec,pre):c?(m?views[m.view](c,r):hub(c,r)):wel?welcome():mem?memorial():rul?sources():home();
   if(c||bk||wel||mem||rul) $('main').insertAdjacentHTML('beforeend','<p class="homeward"><a class="go" href="#campaigns">Return Home</a></p>'); // every page but home ends with this
   flag(); find(); if(typing&&$('q')){$('q').focus({preventScroll:true});$('q').setSelectionRange(...typing)}
 }
