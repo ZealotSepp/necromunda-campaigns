@@ -1285,7 +1285,7 @@
          "t": "When Phantaclaws activates:",
          "sub": [
           {
-           "t": "If it is engaged, place 1 loot token behind it."
+           "t": "If it is engaged and this is the first time it has activated while engaged, place 1 loot token behind it."
           },
           {
            "t": "If it has a limiting condition (web, insanity, etc.), remove it, drop a loot token in base contact, and activate it normally."
