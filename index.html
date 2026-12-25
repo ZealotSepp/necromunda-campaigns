@@ -13,7 +13,7 @@
 <meta property="og:image:alt" content="An underhive city in pixel art, under the site's name">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="version" content="202612250159">
+<meta name="version" content="202612250236">
 <meta name="theme-color" content="#857a66">
 <link rel="manifest" href="manifest.json">
 <link rel="icon" type="image/png" href="images/icon-192.png">
@@ -239,8 +239,8 @@ h1,h2,h3,b,.jump{letter-spacing:-.045em;word-spacing:-.12em}h1{font-size:clamp(2
 #fmore{flex:none;min-height:44px;border:1px solid var(--tile);border-bottom:0;background:var(--field);color:var(--ink);font:700 14px var(--mono);letter-spacing:-.04em;cursor:pointer}#fmore:hover{background:color-mix(in srgb,var(--field) 84%,#fff)}
 .fgo{display:flex;flex-wrap:wrap;gap:6px}.fgo a{flex:1 1 auto;display:grid;place-items:center;min-height:40px;padding:4px 8px;border:1px solid var(--line);background:var(--field);color:var(--ink);font:600 13px var(--mono);letter-spacing:-.045em;text-decoration:none}.fgo a:hover{background:color-mix(in srgb,var(--field) 84%,#fff)}
 .mybar{display:flex;flex-wrap:wrap;align-items:center;gap:8px 16px;margin-bottom:16px}.mybar>div{display:flex}.mybar label{display:flex;flex:none;align-items:center;gap:9px;height:46px;padding:0 16px 0 9px;background:var(--tile);color:#1b1917;font-weight:700}.mybar svg{display:block;width:28px;height:28px}.mybar select{height:46px;min-width:200px;font-weight:700;border-color:var(--tile)}.mybar p{margin:0;font-size:14px;color:var(--dim)}@media(max-width:640px){.mybar>div{flex:1 0 100%}.mybar select{flex:1;min-width:0}}
-/* Update Rosters, at the right of that row, with its message above it */
-.mybar{position:relative}#rb{min-width:154px;min-height:46px;margin-left:auto;padding:0 12px;border:1px solid var(--tile);font:600 14px var(--mono);cursor:pointer}.mybar #rerr{flex:1 0 100%;color:#ff7a6b;font-weight:600;text-align:right}#rerr[hidden]{display:none}#hint{flex:1 1 110px}@container(max-width:879px){.mybar>div{flex:1 0 100%}}@container(min-width:880px){.mybar #rerr{position:absolute;right:0;bottom:calc(100% + 8px)}}@media(max-width:340px){.mybar #rerr{font-size:13px;letter-spacing:-.04em}}
+/* Update Rosters, at the right of that row, with a credit above it that gives way to its messages */
+.mybar{position:relative}#rb{min-width:154px;min-height:46px;margin-left:auto;padding:0 12px;border:1px solid var(--tile);font:600 14px var(--mono);cursor:pointer}#rb small{display:block;font-size:11px;font-weight:400;line-height:1.2}.mybar #rerr{flex:1 0 100%;text-align:right}.mybar #rerr.bad{color:#ff7a6b;font-weight:600}#hint{flex:1 1 110px}@container(max-width:879px){.mybar>div{flex:1 0 100%}}@container(min-width:880px){.mybar #rerr{position:absolute;right:0;bottom:calc(100% + 8px)}}@media(max-width:340px){.mybar #rerr{font-size:13px;letter-spacing:-.04em}}
 .picks{display:flex;flex-wrap:wrap;gap:0 26px}.pick.by{display:none}@container(max-width:640px){.pick.by{display:flex}}@media(max-width:640px){.picks .pick{flex:1 0 100%}.picks label{flex:0 0 88px}.picks .pick select{min-width:0}}
 /* memorial */
 .graves{display:grid;gap:12px;grid-template-columns:minmax(0,1fr)}@container(min-width:680px){.graves{grid-template-columns:1fr 1fr}}
@@ -347,17 +347,18 @@ async function fill(){
 // It can be pressed once in WAIT per campaign, remembered on the device. Pressing it sooner only says how long is left.
 const WAIT=18e4,press_={},says={},pressed=kept('mm-pressed')||{};let sayT=0;
 const left_=c=>{const t=Math.max(pressed[c.slug]||0,kept('mm-pressed')?.[c.slug]||0),n=t+WAIT-Date.now();return n>0&&n<=WAIT?n:0};
-const refused=c=>{delete press_[c.slug];says[c.slug]=navigator.onLine?'Request refused by Munda Manager.':'No internet connection.';$('rsay').textContent=says[c.slug]};
-const renew=c=>archived(c)?'':`<p id="rerr" hidden></p>`,renewBtn=c=>archived(c)?'':'<button type="button" class="go" id="rb">Update Rosters</button>';
+const NO='Request refused by Munda Manager.',refused=c=>{delete press_[c.slug];says[c.slug]=navigator.onLine?NO:'No internet connection.';$('rsay').textContent=says[c.slug]};
+const renew=c=>archived(c)?'':'<p id="rerr">Stats by Munda Manager</p>',renewBtn=c=>archived(c)?'':'<button type="button" class="go" id="rb">Update Rosters</button>';
 function tell(c){ // the button's words and the message above it
   const b=$('rb'),e=$('rerr');clearTimeout(sayT);if(!b||where_.c!==c) return;
   const p=press_[c.slug],n=left_(c),s=Math.ceil(n/1e3);if(says[c.slug]==='wait'&&!n&&!p) says[c.slug]='';
   const w=says[c.slug],m=w!=='wait'?w||'':n?`Please wait ${Math.floor(s/60)}:${String(s%60).padStart(2,'0')} before refreshing again.`:'Still updating. Please wait.';
-  b.textContent=p?p.ids?`Updating ${Math.min(p.all,p.all-p.ids.size+1)}/${p.all}`:'Updating…':'Update Rosters';
-  e.hidden=!m;if(e.textContent!==m) e.textContent=m;if(w==='wait') sayT=setTimeout(()=>tell(c),250);
+  const l=p?(p.ids?`Updating ${Math.min(p.all,p.all-p.ids.size+1)}/${p.all}`:'Updating…')+'<small>(1-2min)</small>':'Update Rosters';if(b.innerHTML!==l) b.innerHTML=l;
+  const x=m||'Stats by Munda Manager';e.classList.toggle('bad',!!m);if(e.textContent!==x) e.textContent=x;if(w==='wait') sayT=setTimeout(()=>tell(c),250);
 }
 async function update(c){
-  if(press_[c.slug]||left_(c)){says[c.slug]='wait';tell(c);$('rsay').textContent=$('rerr').textContent;return}
+  if(press_[c.slug]||left_(c)){if(says[c.slug]!==NO) says[c.slug]='wait';tell(c); // a refusal stays up rather than the countdown
+    $('rsay').textContent=$('rerr').textContent;return}
   if(!navigator.onLine){refused(c);tell(c);return} // nothing was sent, so there is nothing to wait for
   const p=press_[c.slug]={};pressed[c.slug]=Date.now();store('mm-pressed',{...kept('mm-pressed'),[c.slug]:pressed[c.slug]});
   says[c.slug]='';asof[c.slug]='';tell(c);$('rsay').textContent='Updating rosters.';
@@ -1045,7 +1046,7 @@ for(const box of [$('main'),$('kwp')]) box.addEventListener('click',e=>{
   goTo=hit.dataset.go;asked[hit.hash.slice(1)]='';
   kwShut();if(hit.hash===location.hash){e.preventDefault();draw();land()}
 });
-$('main').addEventListener('click',e=>{if(e.target.id==='rb') update(shown)});
+$('main').addEventListener('click',e=>{if(e.target.closest('#rb')) update(shown)});
 $('main').addEventListener('change',e=>{if(e.target.id==='by'){const k=e.target.value;sort={k,d:k==='name'?1:-1};draw();$('by').focus()}
   if(e.target.id==='asof'){asof[shown.slug]=e.target.value;draw();$('asof').focus()}
   if(e.target.id==='mg'&&e.target.value){tracked.push({c:shown.slug,g:e.target.value});keepTracked();draw();$('mg')?.focus();nudge()}
