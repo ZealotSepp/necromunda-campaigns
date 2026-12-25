@@ -1,7 +1,7 @@
 {
   "title": "TTS Underhive Campaigns",
   "refreshMinutes": 30,
-  "rosterHours": 6,
+  "rosterHours": 0.5,
   "colour": "#857a66",
   "news": [],
   "signup": "https://docs.google.com/spreadsheets/d/1N1JQxFf4F2h7kbznIM38HafADL31PDFCMVRYu5pYStw/edit?usp=drivesdk",

@@ -13,7 +13,7 @@
 <meta property="og:image:alt" content="An underhive city in pixel art, under the site's name">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="version" content="202612250134">
+<meta name="version" content="202612250159">
 <meta name="theme-color" content="#857a66">
 <link rel="manifest" href="manifest.json">
 <link rel="icon" type="image/png" href="images/icon-192.png">
@@ -239,6 +239,8 @@ h1,h2,h3,b,.jump{letter-spacing:-.045em;word-spacing:-.12em}h1{font-size:clamp(2
 #fmore{flex:none;min-height:44px;border:1px solid var(--tile);border-bottom:0;background:var(--field);color:var(--ink);font:700 14px var(--mono);letter-spacing:-.04em;cursor:pointer}#fmore:hover{background:color-mix(in srgb,var(--field) 84%,#fff)}
 .fgo{display:flex;flex-wrap:wrap;gap:6px}.fgo a{flex:1 1 auto;display:grid;place-items:center;min-height:40px;padding:4px 8px;border:1px solid var(--line);background:var(--field);color:var(--ink);font:600 13px var(--mono);letter-spacing:-.045em;text-decoration:none}.fgo a:hover{background:color-mix(in srgb,var(--field) 84%,#fff)}
 .mybar{display:flex;flex-wrap:wrap;align-items:center;gap:8px 16px;margin-bottom:16px}.mybar>div{display:flex}.mybar label{display:flex;flex:none;align-items:center;gap:9px;height:46px;padding:0 16px 0 9px;background:var(--tile);color:#1b1917;font-weight:700}.mybar svg{display:block;width:28px;height:28px}.mybar select{height:46px;min-width:200px;font-weight:700;border-color:var(--tile)}.mybar p{margin:0;font-size:14px;color:var(--dim)}@media(max-width:640px){.mybar>div{flex:1 0 100%}.mybar select{flex:1;min-width:0}}
+/* Update Rosters, at the right of that row, with its message above it */
+.mybar{position:relative}#rb{min-width:154px;min-height:46px;margin-left:auto;padding:0 12px;border:1px solid var(--tile);font:600 14px var(--mono);cursor:pointer}.mybar #rerr{flex:1 0 100%;color:#ff7a6b;font-weight:600;text-align:right}#rerr[hidden]{display:none}#hint{flex:1 1 110px}@container(max-width:879px){.mybar>div{flex:1 0 100%}}@container(min-width:880px){.mybar #rerr{position:absolute;right:0;bottom:calc(100% + 8px)}}@media(max-width:340px){.mybar #rerr{font-size:13px;letter-spacing:-.04em}}
 .picks{display:flex;flex-wrap:wrap;gap:0 26px}.pick.by{display:none}@container(max-width:640px){.pick.by{display:flex}}@media(max-width:640px){.picks .pick{flex:1 0 100%}.picks label{flex:0 0 88px}.picks .pick select{min-width:0}}
 /* memorial */
 .graves{display:grid;gap:12px;grid-template-columns:minmax(0,1fr)}@container(min-width:680px){.graves{grid-template-columns:1fr 1fr}}
@@ -262,6 +264,7 @@ b small,.row>b small{letter-spacing:-.03em;word-spacing:normal}.row>b small{marg
 <div id="kwp" role="dialog" aria-label="Keyword" hidden></div>
 <footer><p>Arbitrated by Zealot | <a href="mailto:zealotdiscord330@gmail.com">zealotdiscord330@gmail.com</a></p><p>Stats provided by <a href="https://www.mundamanager.com" target="_blank" rel="noopener">Munda Manager</a><span id="when"></span></p><p>Unofficial fan site, not affiliated with Games Workshop | <a href="LICENSE.txt">MIT License</a></p></footer>
 <div id="flag" hidden></div>
+<p id="rsay" class="sr" role="status"></p>
 <script>
 {
 const MM='https://www.mundamanager.com', $=i=>document.getElementById(i);
@@ -312,17 +315,17 @@ const age=k=>Date.now()-Date.parse(k?.fetched||0), keep=()=>(Number(site.refresh
 const kept=k=>{try{return JSON.parse(localStorage.getItem(k))}catch{return null}};
 const store=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch{}};
 // Campaign numbers, on page load. If Munda Manager can't be reached, the last ones seen stay on screen. True once they are up to date.
-async function refresh(c){
+async function refresh(c,now){ // now: the Update Rosters button was pressed
   const id=c.mundamanagerId; if(!id) return;
   const k=kept('mm-'+id); if(k&&age(k)<=age(stats.campaigns[id])) stats.campaigns[id]=k;
-  if(k&&age(k)<keep()) return true;
+  if(!now&&k&&age(k)<keep()) return true;
   try{stats.campaigns[id]={fetched:new Date().toISOString(),data:await ask(`/api/campaigns/${encodeURIComponent(id)}/data`)};store('mm-'+id,stats.campaigns[id]);return true}catch{}
 }
 // One gang's roster, unless the one at hand is less than rosterHours (site.json) old. False when Munda Manager refuses or can't be reached.
 const STATE=['killed','retired','enslaved','captured','recovery','starved'];
-async function roster(id){
+async function roster(id,now){
   const k=kept('mmg-'+id); if(k&&age(k)<=age(stats.gangs[id])) stats.gangs[id]=k;
-  if(age(stats.gangs[id])<(Number(site.rosterHours)||6)*36e5) return true;
+  if(age(stats.gangs[id])<(now?6e4:(Number(site.rosterHours)||.5)*36e5)) return true; // the button takes any but one from the last minute
   let d;try{d=await ask(`/api/gangs/${encodeURIComponent(id)}/data`)}catch(e){return e.message==='404'}
   if(Array.isArray(d?.fighters)){stats.gangs[id]={fetched:new Date().toISOString(),fighters:d.fighters.map(f=>({id:f.id,name:f.name,type:f.type,xp:f.xp||0,kills:f.kills||0,vehicle:!!f.is_vehicle,is:STATE.filter(x=>f[x])}))};
     store('mmg-'+id,stats.gangs[id])}
@@ -335,10 +338,31 @@ const filled=()=>where_.view==='gangs'&&where_.c&&!archived(where_.c)&&ready.has
 async function fill(){
   if(filling) return;filling=true;
   try{for(let c;c=filled();){
-    const r=read(c),g=[...r.gangs.filter(g=>tracks(c,g.id)),...r.gangs].find(g=>!sent.has(g.id));if(!g) break;
+    const r=read(c),p=press_[c.slug],g=[...r.gangs.filter(g=>tracks(c,g.id)),...r.gangs].find(g=>p?.ids?p.ids.has(g.id):!sent.has(g.id));if(!g){if(p?.ids){delete press_[c.slug];tell(c);continue}break}
     if(full_up()){await second();continue} // wait here, so leaving the page or picking a gang still counts
-    sent.add(g.id);const ok=await roster(g.id);restand();if(!ok) break;
+    sent.add(g.id);const ok=await roster(g.id,!!p?.ids);p?.ids?.delete(g.id);if(!ok&&p?.ids) refused(c);restand();if(!ok) break;
   }}finally{filling=false}
+}
+// The Update Rosters button: the campaign's numbers with one request, then every gang's roster through fill(), so it pauses and waits its turn in the same way.
+// It can be pressed once in WAIT per campaign, remembered on the device. Pressing it sooner only says how long is left.
+const WAIT=18e4,press_={},says={},pressed=kept('mm-pressed')||{};let sayT=0;
+const left_=c=>{const t=Math.max(pressed[c.slug]||0,kept('mm-pressed')?.[c.slug]||0),n=t+WAIT-Date.now();return n>0&&n<=WAIT?n:0};
+const refused=c=>{delete press_[c.slug];says[c.slug]=navigator.onLine?'Request refused by Munda Manager.':'No internet connection.';$('rsay').textContent=says[c.slug]};
+const renew=c=>archived(c)?'':`<p id="rerr" hidden></p>`,renewBtn=c=>archived(c)?'':'<button type="button" class="go" id="rb">Update Rosters</button>';
+function tell(c){ // the button's words and the message above it
+  const b=$('rb'),e=$('rerr');clearTimeout(sayT);if(!b||where_.c!==c) return;
+  const p=press_[c.slug],n=left_(c),s=Math.ceil(n/1e3);if(says[c.slug]==='wait'&&!n&&!p) says[c.slug]='';
+  const w=says[c.slug],m=w!=='wait'?w||'':n?`Please wait ${Math.floor(s/60)}:${String(s%60).padStart(2,'0')} before refreshing again.`:'Still updating. Please wait.';
+  b.textContent=p?p.ids?`Updating ${Math.min(p.all,p.all-p.ids.size+1)}/${p.all}`:'Updating…':'Update Rosters';
+  e.hidden=!m;if(e.textContent!==m) e.textContent=m;if(w==='wait') sayT=setTimeout(()=>tell(c),250);
+}
+async function update(c){
+  if(press_[c.slug]||left_(c)){says[c.slug]='wait';tell(c);$('rsay').textContent=$('rerr').textContent;return}
+  if(!navigator.onLine){refused(c);tell(c);return} // nothing was sent, so there is nothing to wait for
+  const p=press_[c.slug]={};pressed[c.slug]=Date.now();store('mm-pressed',{...kept('mm-pressed'),[c.slug]:pressed[c.slug]});
+  says[c.slug]='';asof[c.slug]='';tell(c);$('rsay').textContent='Updating rosters.';
+  if(await refresh(c,true)){ready.add(c.slug);const l=read(c).gangs;p.ids=new Set(l.map(g=>g.id));p.all=l.length;if(!p.all) delete press_[c.slug]} else{refused(c);tell(c);return}
+  if(where_.c===c&&where_.view==='gangs'){const f=document.activeElement?.id,y=scrollY;draw();if(f) $(f)?.focus({preventScroll:true});if(scrollY!==y) scrollTo(0,y)} // draw() carries on with fill()
 }
 
 // Tracked gangs: a list the visitor keeps, in their own order, on this device only. "myGang": false on a campaign in site.json turns it off there.
@@ -625,18 +649,18 @@ let stood='';
 function restand(){ // a roster has arrived
   const c=filled(),b=c&&document.querySelector('.stand tbody'),h=b&&stand(c,read(c));
   if(b&&h!==stood){const at=b.contains(document.activeElement)&&document.activeElement.getAttribute('href');b.innerHTML=stood=h;if(at) b.querySelector(`a[href="${at}"]`)?.focus({preventScroll:true})}
-  flag();
+  flag();if(where_.c&&where_.view==='gangs') tell(where_.c);
 }
 function gangs(c,r){
-  if(!r?.gangs.length){$('main').innerHTML=box('Gangs','<div class="msg"><h2>No gangs yet</h2><p>Gangs show up here once they have joined this campaign on Munda Manager.</p></div>');return}
+  if(!r?.gangs.length){$('main').innerHTML=box('Gangs',(archived(c)?'':`<div class="mybar">${renew(c)}${renewBtn(c)}</div>`)+'<div class="msg"><h2>No gangs yet</h2><p>Gangs show up here once they have joined this campaign on Munda Manager.</p></div>');tell(c);return}
   const {k,d}=sort, v=compare(c,r), left=(v.was||[]).filter(o=>!v.list.some(g=>g.id===o.id)).map(g=>g.name);
   const told=[v.at?`These are the standings recorded for ${v.at.name} on ${when(v.at.taken)}.`:'',
     v.was?differs(v.list,v.was)?`Changes are since ${v.from.name}, recorded ${when(v.from.taken)}. Arrows are places gained or lost by rating.`:`Nothing has changed since ${v.from.name}, recorded ${when(v.from.taken)}.`:v.at?'Nothing was recorded before this, so there are no changes to show.':'',
     left.length?`No longer in the campaign: ${list(left)}.`:''].filter(Boolean).join(' ');
-  $('main').innerHTML=box('Gangs',`${c.myGang===false?'':`<div class="mybar"><div><label for="mg"><svg viewBox="0 0 16 16" shape-rendering="crispEdges" aria-hidden="true">${pixels('flag')}</svg>Track a Gang</label><select id="mg"><option value="">${r.gangs.every(g=>tracks(c,g.id))?'All tracked':'Pick a gang'}</option>${[...r.gangs].filter(g=>!tracks(c,g.id)).sort((a,b)=>a.name.localeCompare(b.name)).map(g=>`<option value="${esc(g.id)}">${esc(g.name)}</option>`).join('')}</select></div><p>Adds it to Tracked Gangs at the bottom of every page.</p></div>`}<div class="picks">${v.t.length?`<div class="pick on"><label for="asof">Standings</label><select id="asof"><option value="">Now</option>${[...v.t].reverse().map(x=>`<option${x===v.at?' selected':''}>${esc(x.name)}</option>`).join('')}</select></div>`:''}<div class="pick on by"><label for="by">Sort by</label><select id="by">${cols.map(([i,l])=>`<option value="${i}"${i===k?' selected':''}>${l}</option>`).join('')}</select></div></div>
+  $('main').innerHTML=box('Gangs',`${c.myGang===false&&archived(c)?'':`<div class="mybar">${c.myGang===false?'':`<div><label for="mg"><svg viewBox="0 0 16 16" shape-rendering="crispEdges" aria-hidden="true">${pixels('flag')}</svg>Track a Gang</label><select id="mg"><option value="">${r.gangs.every(g=>tracks(c,g.id))?'All tracked':'Pick a gang'}</option>${[...r.gangs].filter(g=>!tracks(c,g.id)).sort((a,b)=>a.name.localeCompare(b.name)).map(g=>`<option value="${esc(g.id)}">${esc(g.name)}</option>`).join('')}</select></div>`}${renew(c)}${c.myGang===false?'':'<p id="hint">Adds it to Tracked Gangs.</p>'}${renewBtn(c)}</div>`}<div class="picks">${v.t.length?`<div class="pick on"><label for="asof">Standings</label><select id="asof"><option value="">Now</option>${[...v.t].reverse().map(x=>`<option${x===v.at?' selected':''}>${esc(x.name)}</option>`).join('')}</select></div>`:''}<div class="pick on by"><label for="by">Sort by</label><select id="by">${cols.map(([i,l])=>`<option value="${i}"${i===k?' selected':''}>${l}</option>`).join('')}</select></div></div>
   <div class="scroll"><table class="stand"><thead><tr>${cols.map(([i,l])=>`<th scope="col"${i===k?` aria-sort="${d<0?'descending':'ascending'}"`:''}><button id="s-${i}" data-k="${i}" title="Sort by ${['games','pct','ooa','per','dead'].includes(i)?l:i==='wins'?'wins':l.toLowerCase()}">${l}</button></th>`).join('')}</tr></thead><tbody>${stood=stand(c,r)}</tbody></table></div>
   <p class="note">D/R = Dead/Retired<br>GP = Games Played</p>${told?`<p class="note">${esc(told)}</p>`:''}${r.capped?'<p class="note">Games, wins, losses and draws count the latest 100 logged battles.</p>':''}`);
-  fill();
+  tell(c);fill();
 }
 // A campaign's own "timezones" list wins over the site-wide one under "players".
 const zone=(p,c)=>{const at=o=>Object.entries(o||{}).find(([k])=>k.toLowerCase()===p.toLowerCase())?.[1];return at(c?.timezones)||at(site.players)?.timezone||'Timezone not set'};
@@ -1021,6 +1045,7 @@ for(const box of [$('main'),$('kwp')]) box.addEventListener('click',e=>{
   goTo=hit.dataset.go;asked[hit.hash.slice(1)]='';
   kwShut();if(hit.hash===location.hash){e.preventDefault();draw();land()}
 });
+$('main').addEventListener('click',e=>{if(e.target.id==='rb') update(shown)});
 $('main').addEventListener('change',e=>{if(e.target.id==='by'){const k=e.target.value;sort={k,d:k==='name'?1:-1};draw();$('by').focus()}
   if(e.target.id==='asof'){asof[shown.slug]=e.target.value;draw();$('asof').focus()}
   if(e.target.id==='mg'&&e.target.value){tracked.push({c:shown.slug,g:e.target.value});keepTracked();draw();$('mg')?.focus();nudge()}
