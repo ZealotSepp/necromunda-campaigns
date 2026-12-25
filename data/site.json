@@ -156,11 +156,6 @@
       "view": "gangs"
     },
     {
-      "label": "Memorial",
-      "note": "The dead and the retired of this campaign.",
-      "view": "memorial"
-    },
-    {
       "label": "Battles",
       "note": "Results by cycle, and who has met whom.",
       "view": "battles"
@@ -169,6 +164,11 @@
       "label": "Territories",
       "note": "Who holds what, and what is staked.",
       "view": "territories"
+    },
+    {
+      "label": "Memorial",
+      "note": "The dead and the retired of this campaign.",
+      "view": "memorial"
     },
     {
       "label": "Schedule",
