@@ -13,7 +13,7 @@
 <meta property="og:image:alt" content="An underhive city in pixel art, under the site's name">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="version" content="202612260107">
+<meta name="version" content="202612260142">
 <meta name="theme-color" content="#857a66">
 <link rel="manifest" href="manifest.json">
 <link rel="icon" type="image/png" href="images/icon-192.png">
@@ -266,8 +266,8 @@ h1,h2,h3,b,.jump{letter-spacing:-.045em;word-spacing:-.12em}h1{font-size:clamp(2
 @container(max-width:640px){.gk{grid-template-columns:minmax(0,1fr)}.gp .low{grid-template-columns:minmax(0,1fr)}.gp .low table{font-size:13.5px;letter-spacing:-.05em}.gp .low :is(th,td){padding-inline:6px}.gp .low :is(th,td):first-child{padding-left:10px}.gp .st{min-width:44px;padding:3px 6px;font-size:13px}.held2{grid-template-columns:1fr 1fr}.gp h2{font-size:23px}.gp .gh .fgo{flex:1 0 100%}.gs dd{font-size:17px}}
 @container(max-width:350px){.last span{font-size:13px;letter-spacing:-.05em;margin-right:5px}.last .m{width:22px;height:22px;font-size:12px}}
 @container(max-width:320px){.gp .low table{font-size:12.5px;letter-spacing:-.07em}.gp .low th{font-size:12px}.gp .low :is(th,td){padding-inline:4px}.gp .st{min-width:38px;padding-inline:4px;font-size:12px}.gs div{padding-inline:6px}.gs dt{font-size:12px}.gs dd{font-size:15px}.gk .n span{min-width:35px}}
-/* its own vox-log, on the gang's colour. Every word is plain black or white, whichever reads better on it */
-.gp .screen{margin:22px 0 0;background:var(--gang);color:var(--on);text-shadow:none}.gp .screen::after{content:none}.gp .screen :is(b,span,dt,dd,p,li){color:inherit;opacity:1;text-shadow:none}.gp :is(.vh,.vf,.news li){border-color:color-mix(in srgb,var(--on) 45%,transparent)}
+/* its own vox-log: the same screen, in the gang's colour */
+.gp .screen{margin:22px 0 0}
 /* Battles by Cycle on phones: a list for one cycle at a time instead of the wide table */
 @container(max-width:640px){.box>.scroll.wd{display:none}}.vs li>span{overflow-wrap:anywhere}.vs li>span+span{text-align:right}.vs .me{background:color-mix(in srgb,var(--field) 50%,var(--panel));box-shadow:inset 4px 0 var(--tile)}
 /* two gangs compared, on bars in their colours */
@@ -464,6 +464,8 @@ const pic={
 const ink={'#':'#1c1513','o':'#fff4e0','x':'var(--deep)','a':'color-mix(in srgb,var(--tile) 88%,#1c1513)','b':'color-mix(in srgb,var(--tile) 74%,#1c1513)','c':'color-mix(in srgb,var(--tile) 60%,#1c1513)','d':'color-mix(in srgb,var(--tile) 46%,#1c1513)','e':'color-mix(in srgb,var(--tile) 33%,#1c1513)','h':'color-mix(in srgb,var(--tile) 21%,#1c1513)','i':'color-mix(in srgb,var(--tile) 11%,#1c1513)','B':'color-mix(in srgb,var(--tile) 74%,#fff4e0)','C':'color-mix(in srgb,var(--tile) 60%,#fff4e0)','g':'color-mix(in srgb,var(--tile) 58%,#fff4e0)','n':'#ff9a2e','q':'#a8401a','L':'#1f3bff','W':'#7a5432','w':'#4a311e','k':'#22160e','v':'#8ff06a','V':'#3f7a37','R':'#d2301f','r':'#8a1d16'};
 const pixels=k=>{const d={};pic[k].split('/').forEach((w,y)=>{if(w.length<16)w+=[...w].reverse().join('');for(const m of w.matchAll(/([^.])\1*/g))d[m[1]]=(d[m[1]]||'')+`M${m.index} ${y}h${m[0].length}v1h-${m[0].length}Z`});
   return Object.entries(d).map(([c,p])=>`<path style="fill:${ink[c]}" d="${p}"/>`).join('')};
+// A gang's colour for its own vox-log. Only near-black and near-white ones move, to a mid tone; the hue stays. The screen sets how bright its text is by itself, so any colour a player picks can be read.
+const voxed=h=>window.CSS?.supports?.('color','oklch(from red .5 .1 h)')?`oklch(from #${six(h)} clamp(.45,l,.6) min(c,.17) h)`:'#'+six(h);
 const tint=c=>` style="--c:${esc(c?.colour||site.colour)}"`;
 const big=p=>pic[p].split('/').length>16;
 const icon=p=>`<span class="ico"><svg ${big(p)?'class="big" viewBox="0 0 24 24"':'viewBox="0 0 16 16"'} shape-rendering="crispEdges" aria-hidden="true">${pixels(p)}</svg></span>`;
@@ -512,7 +514,7 @@ function news(c,g){
     (ev.length||cap.length?'<li class="cols4" aria-hidden="true"><span>Date</span><span>Event</span><span>Participants</span><span>Result</span></li>':'')+
     (ev.length?ev.slice(0,g?Math.max(0,10-cap.length):c?10:20).map(rec).join(''):'<li class="none">No engagements recorded.</li>')+(g?cap.slice(0,10):cap).map(rec).join(''); // a gang's own log: 10 entries in all, captives included
   const src=g?g.name:c?read(c)?.name||c.name:'All campaigns';
-  return `<section class="screen" aria-label="${g?esc(g.name)+' vox-log':'Latest'}"${g?` style="--gang:#${six(g.colour)};--on:${lum(g.colour)>.179?'#000':'#fff'}"`:''}><p class="vh">+++ VOX-LOG // ${esc(src.toUpperCase())} +++</p><ul class="news">${h}</ul><p class="vf">+++ END OF TRANSMISSION +++</p></section>`;
+  return `<section class="screen" aria-label="${g?esc(g.name)+' vox-log':'Latest'}"${g?` style="--c:${voxed(g.colour)}"`:''}><p class="vh">+++ VOX-LOG // ${esc(src.toUpperCase())} +++</p><ul class="news">${h}</ul><p class="vf">+++ END OF TRANSMISSION +++</p></section>`;
 }
 // One Leaders entry with a subheading per stat; a stat nobody has scored on yet is skipped.
 // OoA is added up from the rosters, so it waits until every gang has one.
