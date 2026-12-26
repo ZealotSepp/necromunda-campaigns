@@ -74,7 +74,7 @@ Rosters load on an active campaign's Gangs page, once the campaign's own numbers
 
 A side stays "Blank" until the phase after the battle's cycle ends, and Downtime counts as a phase: Cycle 2 battles close when Cycle 3 ends, Cycle 3 battles when Downtime ends. Then it says "Record lost" and the button to write goes away. The last cycle stays open for one more cycle's length. This follows the Schedule by itself, `ends` included. A report added to the file later still shows.
 
-**Narrative events.** Each event is a file on the campaign's Narrative Events page, with one tape: Side A is the briefing, Side B the conclusion. While an event is open it also shows, with the time left, on the campaign's main page and on its card on the home page. Several can be open at once; the one closing soonest comes first.
+**Narrative events.** Each event is a file on the campaign's Narrative Events page, with one tape: Side A is the briefing, Side B the conclusion. While an event is open it also shows, with the time left, on the campaign's main page and on its card on the home page. Before the campaign starts, a released event can be read but neither of those shows, and its file gives its dates in place of a countdown. Several can be open at once; the one closing soonest comes first.
 
 `lists` in `data/events.json` holds the events of each Narrative Events book, by the book's `id` in `data/rules.json`, or its `slug` if it has none. `when` is the phase it belongs to and `section` is the `slug` of its text in that book:
 

@@ -13,7 +13,7 @@
 <meta property="og:image:alt" content="An underhive city in pixel art, under the site's name">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="version" content="202612261600">
+<meta name="version" content="202612261731">
 <meta name="theme-color" content="#857a66">
 <link rel="manifest" href="manifest.json">
 <link rel="icon" type="image/png" href="images/icon-192.png">
@@ -1243,7 +1243,7 @@ $('main').addEventListener('change',e=>{if(e.target.id==='wsg'){only_=e.target.v
 $('main').addEventListener('click',e=>{const s=e.target.closest('.deck [data-side]');if(!s) return;const h=location.hash.replace(/[0-9a-f]{8}$/,s.dataset.side);try{history.replaceState(null,'',h)}catch{}side_={at:location.hash.slice(shown.slug.length+2),n:s.dataset.side}; // some previews lock the address, the side still turns
   const y=scrollY;reports(shown,read(shown));scrollTo(0,y);document.querySelector(`.deck [data-side="${s.dataset.side}"]`).focus({preventScroll:true})});
 // ---- Narrative events. The text of an event is a section of the campaign's Narrative Events book in rules.json; data/events.json says when each one runs and how it ended.
-// An event is open from the moment its text is in rules.json until its cycle ends. Before that its file is sealed, and there is nothing of it on the site to find.
+// An event can be read from the moment its text is in rules.json, and is open until its cycle ends. Its countdown and the "Event running" boxes wait for the campaign to start. Before that its file is sealed, and there is nothing of it on the site to find.
 let saga={};
 const waxy=k=>`<svg viewBox="0 0 16 16" shape-rendering="crispEdges" aria-hidden="true">${pixels(k)}</svg>`;
 const evBook=c=>bks(c).find(b=>b.slug==='narrative-events'), evList=b=>b&&saga.lists?.[b.id||b.slug], isEv=(b,x)=>!!evList(b)?.some(e=>e.section===x.slug);
@@ -1253,9 +1253,9 @@ function evs(c){
   const b=evBook(c),l=evList(b);if(!l) return null;
   const p=phases(c)||[],t=Date.now(),hint=b.sections.find(x=>x.slug==='schedule')?.blocks.find(x=>x.table)?.table.rows||[];
   return l.map(e=>{const f=p.find(x=>x.name===e.when),x=b.sections.find(x=>x.slug===e.section),up=x&&!x.soon,end=stamp(e.ends||''),to=isNaN(end)?f?.to??Infinity:end;
-    return {...e,x,from:f?.from,to,title:x?x.title.replace(/^Event \d+: /,''):'',lead:e.lead||plain(hint.find(w=>plain(w[0])===e.when)?.[1]||''),r:saga.results?.[c.slug]?.[e.section]||{},at:`#${c.slug}-narrative-events-${e.section}`,st:!up?'shut':t<to?'on':'was'}});
+    return {...e,x,from:f?.from,to,title:x?x.title.replace(/^Event \d+: /,''):'',lead:e.lead||plain(hint.find(w=>plain(w[0])===e.when)?.[1]||''),r:saga.results?.[c.slug]?.[e.section]||{},at:`#${c.slug}-narrative-events-${e.section}`,st:!up?'shut':t<to?'on':'was',early:t<(p[0]?.from??0)}});
 }
-const evOn=c=>(evs(c)||[]).filter(e=>e.st==='on').sort((a,b)=>a.to-b.to); // soonest to close first
+const evOn=c=>(evs(c)||[]).filter(e=>e.st==='on'&&!e.early).sort((a,b)=>a.to-b.to); // soonest to close first
 const stampOf=e=>e.r.won===true?'<span class="stamp">Complete</span>':e.r.won===false?'<span class="stamp bad">Failed</span>':e.r.outcome?'<span class="stamp">Closed</span>':'<span class="stamp tbd">Awaiting conclusion</span>';
 const evBanner=c=>{const l=evOn(c);return l.length?`<div class="nows">${l.map(e=>`<a class="now${l.length>1?' slim':''}" href="${e.at}">${waxy('unsealed')}<div><small>Event running${isFinite(e.to)?`, closes in ${evTime(e)}`:''}</small><h2>${esc(e.title)}</h2>${l.length>1||!e.lead?'':`<p>${esc(e.lead)}</p>`}</div><span class="op">Open the file</span></a>`).join('')}</div>`:''};
 const evCard=c=>{const l=evOn(c);return l.length?`<div class="evc${l.length>1?' two':''}">${l.map(e=>`<a href="${e.at}">${waxy('unsealed')}<span><small>Event running</small><b>${esc(e.title)}</b></span>${isFinite(e.to)?`<span class="lf"><small>Closes in </small><b>${evTime(e)}</b></span>`:''}</a>`).join('')}</div>`:''};
@@ -1270,8 +1270,8 @@ function evPage(c,bk,sec,rest){
 function evFiles(c,bk){
   const l=evs(c),t=Date.now();
   $('main').innerHTML=box('Narrative Events',(bk.blurb?`<p class="blurb${bk.blurbRed?' red':''}">${esc(bk.blurb)}</p>`:'')+evTabs(c,'')+finder(c.slug+'-narrative-events','Search '+bk.label,{bks:[bk],pre:c.slug+'-'},`<ol class="files${l.length<5?' few':''}">${l.map((e,i)=>{const shut=e.st==='shut';
-    const inn=`<span class="tab">${esc(e.when)}</span><span class="bd"><span>${e.title?`<span class="nm">${esc(e.title)}</span>`:`<span class="redact" style="--w:${46+(i+1)*9%40}px"></span><span class="sr">Sealed event.</span>`}<span class="ld">${esc(e.lead)}</span></span>${waxy(shut?'seal':'unsealed')}<span class="ft">${shut?e.from>t?`Seal breaks ${dated(e.from)}`:e.from===undefined?'Sealed':'Not issued yet':e.st==='on'?isFinite(e.to)?`Open now, closes ${dated(e.to)}`:'Open now':stampOf(e)}</span></span>`;
-    return `<li${e.when==='Downtime'&&l.length>4?' class="wide"':''}>${shut?`<div class="file">${inn}</div>`:`<a class="file ${e.st}" href="${e.at}">${inn}</a>`}</li>`}).join('')}</ol>`));
+    const inn=`<span class="tab">${esc(e.when)}</span><span class="bd"><span>${e.title?`<span class="nm">${esc(e.title)}</span>`:`<span class="redact" style="--w:${46+(i+1)*9%40}px"></span><span class="sr">Sealed event.</span>`}<span class="ld">${esc(e.lead)}</span></span>${waxy(shut?'seal':'unsealed')}<span class="ft">${shut?e.from>t?`Seal breaks ${dated(e.from)}`:e.from===undefined?'Sealed':'Not issued yet':e.early?`Runs ${dated(e.from)} to ${dated(e.to)}`:e.st==='on'?isFinite(e.to)?`Open now, closes ${dated(e.to)}`:'Open now':stampOf(e)}</span></span>`;
+    return `<li${e.when==='Downtime'&&l.length>4?' class="wide"':''}>${shut?`<div class="file">${inn}</div>`:`<a class="file${e.st==='on'&&!e.early?' on':''}" href="${e.at}">${inn}</a>`}</li>`}).join('')}</ol>`));
 }
 let evtab={}; // the open side or rules page, and which event it belongs to
 function evFile(c,r,e,bk){
@@ -1288,7 +1288,7 @@ function evFile(c,r,e,bk){
     t==='quick'?`<p class="vxl">+++ QUICKSTART (ABRIDGED) RULES +++</p><ul class="evq">${part.quick.length?part.quick.map(({b,n})=>(b.ol||[]).map((o,j)=>fresh(()=>`<li data-u="${n}-${j}">${rich(o.t)}${sub(o.sub)}</li>`)).join('')).join(''):e.quick.map(q=>fresh(()=>`<li>${rich(q)}</li>`)).join('')}</ul>`:'';
   const went=e.r.gangs||[],all=site.campaigns.filter(x=>evBook(x)===bk).map(x=>({x,g:saga.results?.[x.slug]?.[e.section]?.gangs})).filter(y=>y.g?.length),mine=n=>r?.gangs.find(g=>g.name===n);
   const deck={f:{b:{territory_name:e.title}},d:e.when,t:[{g:{name:'Briefing',colour:c.colour}}]};
-  $('main').innerHTML=`<section class="box"><h2 class="bar">Narrative Events</h2><div class="deck"><div class="dkh"><div class="bay ev">${tape(deck,2,done?1:0)}</div><div><p class="d">${esc(e.when)} event${on&&isFinite(e.to)?`, closes ${dated(e.to)}, ${evTime(e)} left`:''}</p><h2>${esc(e.title)}</h2>${e.lead?`<p>${esc(e.lead)}</p>`:''}${on?'':`<p>${stampOf(e)}</p>`}</div></div>
+  $('main').innerHTML=`<section class="box"><h2 class="bar">Narrative Events</h2><div class="deck"><div class="dkh"><div class="bay ev">${tape(deck,2,done?1:0)}</div><div><p class="d">${esc(e.when)} event${e.early?`, ${dated(e.from)} to ${dated(e.to)}`:on&&isFinite(e.to)?`, closes ${dated(e.to)}, ${evTime(e)} left`:''}</p><h2>${esc(e.title)}</h2>${e.lead?`<p>${esc(e.lead)}</p>`:''}${on?'':`<p>${stampOf(e)}</p>`}</div></div>
     ${e.facts?`<dl class="facts">${e.facts.map(([a,b])=>`<div><dt>${esc(a)}</dt><dd>${esc(b)}</dd></div>`).join('')}</dl>`:''}
     <div class="dkeys evk" style="--k:${tabs.length}">${tabs.map(([k,m,n])=>`<button type="button" data-ev="${k}" aria-pressed="${k===t}"><small>${m}</small>${n}</button>`).join('')}</div>
     ${t==='full'?finder(key,'Search '+e.title,{bk,sec:e.x,pre:c.slug+'-'},`<div class="read">${part.full.map(({b,n})=>block(b,n)).join('')}</div>`):`<div class="screen" aria-live="polite">${body}</div>`}</div>

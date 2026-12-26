@@ -390,12 +390,29 @@
     },
     {
      "slug": "post-battle-reports",
-     "title": "Post-Battle Reports",
+     "title": "Battle Reports",
      "blocks": [
       {
        "ol": [
         {
-         "t": "Gangs are encouraged to submit Post-Battle Reports from their gang’s perspective in narrative form. None are required, and they do not award XP."
+         "t": "Gangs are encouraged to submit a Battle Report after each battle, written narratively from their gang’s perspective. None are required."
+        },
+        {
+         "t": "There is no length requirement. 2 sentences is as good as 2 paragraphs."
+        },
+        {
+         "t": "Submitting a report awards **+1XP to one model** in your gang, assigned in the next Post-Cycle.",
+         "sub": [
+          {
+           "t": "This is for your own report only. A report written by your opponent does not award your gang XP."
+          },
+          {
+           "t": "**Cycle 6 exception:** there is no Post-Cycle after Cycle 6, so its reports do not award XP. They are still welcome, and are considered for Accolades."
+          }
+         ]
+        },
+        {
+         "t": "To submit one, open your gang’s page and press [[Write report]], or press it on the blank side of your battle’s tape in Battle Reports."
         }
        ]
       }
@@ -673,7 +690,7 @@
          "t": "Event rewards are issued when performing the next Post-Cycle.",
          "sub": [
           {
-           "t": "Previous Cycle events ARE reward eligible, but still subject to the above."
+           "t": "Rewards can no longer be earned once an event closes. The closing date is shown on the event’s file."
           }
          ]
         }
@@ -891,10 +908,13 @@
          "t": "The Coordinates are held by the VIP. When the VIP goes Out of Action, The model who performed it automatically receives the Coordinate Token."
         },
         {
+         "t": "The VIP only loses the Coordinates when it goes **Out of Action**. It keeps them while Seriously Injured."
+        },
+        {
          "t": "Once the VIP is Out of Action, Other Player models are no longer considered “Friendly”. Extract the Coordinates, take the credit!"
         },
         {
-         "t": "If a model carrying the coordinates becomes Seriously Injured or Out of Action while holding the Coordinates token:",
+         "t": "If a Player’s model becomes Seriously Injured or Out of Action while holding the Coordinates token:",
          "sub": [
           {
            "t": "If happening in Close Combat, the performing model receives the token."
@@ -911,7 +931,7 @@
          "t": "If at the end of the round, before Bottle checks, a model in possession of the coordinates is within 1” of a battlefield edge, remove them from the battlefield; end the scenario."
         },
         {
-         "t": "If a model with the Coordinates Bottles while it is not within 1” of a battlefield edge, it drops the Coordinates."
+         "t": "If a model with the Coordinates Bottles while it is not within 1” of a battlefield edge, the token goes to the nearest model that is not Seriously Injured."
         }
        ]
       },
@@ -1066,10 +1086,10 @@
          "t": "**All Players models are considered “Friendly” until the VIP is OoA.**"
         },
         {
-         "t": "The model that OoA the VIP picks up the Coordinates token."
+         "t": "The VIP only loses the Coordinates token when **OoA**, not when S.I. The model that OoA the VIP picks it up."
         },
         {
-         "t": "S.I./OoA gives the token to the performing model if engaged. If not or there’s no performing model it is taken by the nearest non-S.I. model."
+         "t": "After that, S.I./OoA gives the token to the performing model if engaged. If not or there’s no performing model it is taken by the nearest non-S.I. model."
         },
         {
          "t": "Models with the token consolidate half their Initiative (rounded up)."
@@ -1081,7 +1101,7 @@
          "t": "If a model with the token is within 1” of Battlefield edge at the end of the round (checked before Bottle checks), or if only one Player has models in play, end the game."
         },
         {
-         "t": "If a model with the token Bottles while it is not within 1” of a Battlefield edge, it drops the token."
+         "t": "If a model with the token Bottles while it is not within 1” of a Battlefield edge, the token goes to the nearest non-S.I. model."
         },
         {
          "t": "If VIP lives & only one Player has models on the Battlefield. The remaining Player bottles out. The scenario ends in defeat."
