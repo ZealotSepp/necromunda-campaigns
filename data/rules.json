@@ -471,7 +471,7 @@
          "t": "Knockback does not “stack”."
         },
         {
-         "t": "The Hand Weapon can only be used if the model has no light weapon available (as per Core Rulebook (CRB)). A light weapon that is Out of Ammo does not count as available, so the Hand Weapon can be used."
+         "t": "The Hand Weapon can only be used if the model has no Melee or Light weapon available (as per Core Rulebook (CRB)). A Light weapon that is Out of Ammo does not count as available, so the Hand Weapon can be used."
         },
         {
          "t": "Players may not buy equipment from other Players via the Player Market system that they would normally not be able to obtain via their equipment list or a trip to the Trading Post."
