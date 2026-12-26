@@ -13,7 +13,7 @@
 <meta property="og:image:alt" content="An underhive city in pixel art, under the site's name">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="version" content="202612261516">
+<meta name="version" content="202612261600">
 <meta name="theme-color" content="#857a66">
 <link rel="manifest" href="manifest.json">
 <link rel="icon" type="image/png" href="images/icon-192.png">
@@ -83,6 +83,25 @@ a.tape:hover{border-color:var(--tile);transform:translateY(-5px)}a.tape{transiti
 @container(max-width:460px){.tapes{grid-template-columns:repeat(auto-fill,minmax(150px,1fr))}}
 #tl .due{margin:8px 0;padding:6px 10px;font-size:13px}#tl .due a{color:inherit}
 @container(max-width:345px){.gp .low .wr{white-space:normal;padding-inline:5px;gap:5px;font-size:12px;text-align:left}.gp .low .wr.lost,.gp .low .wr.their{padding-inline:0}.gp .low td{overflow-wrap:anywhere}}
+/* Narrative events: one file per event, with a tape and its rules */
+.bay.ev .lb b{font-size:14px;white-space:normal;line-height:16px;min-height:20px}
+.evtop{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 18px}.evtop a{flex:1 1 150px;display:flex;align-items:center;justify-content:center;min-height:48px;padding:6px 10px;border:1px solid var(--line);border-bottom:5px solid var(--line);background:var(--lift);color:var(--ink);font-weight:600;text-align:center;text-decoration:none}.evtop a[aria-current]{background:var(--field);border-color:var(--tile);border-bottom-width:1px;margin-top:4px}
+.files{list-style:none;margin:0;padding:0;display:grid;gap:22px 16px;grid-template-columns:minmax(0,1fr)}@container(min-width:720px){.files{grid-template-columns:repeat(3,minmax(0,1fr))}.files .wide{grid-column:1/-1}.files.few{grid-template-columns:repeat(2,minmax(0,1fr))}.files.few>:only-child{grid-column:1/-1}}
+.file{display:flex;flex-direction:column;height:100%;box-sizing:border-box;color:var(--ink);text-decoration:none}.file .tab{align-self:flex-start;max-width:86%;box-sizing:border-box;padding:6px 26px 5px 14px;background:var(--panel);border:1px solid var(--line);border-bottom:0;color:var(--dim);font-weight:600;font-size:14px;clip-path:polygon(0 0,calc(100% - 18px) 0,100% 100%,0 100%)}
+.file .bd{flex:1;display:grid;grid-template-columns:minmax(0,1fr) 56px;gap:6px 14px;align-content:space-between;padding:16px 16px 14px;border:1px solid var(--line);background:var(--panel)}.file .bd>span{min-width:0}.file .nm{display:block;margin:0 0 4px;font:700 20px/1.3 var(--mono);color:var(--link)}.file .ld{display:block;color:var(--dim);font-size:15px;line-height:1.5}.file svg{width:56px;height:56px;display:block}.file .ft{grid-column:1/-1;margin-top:8px;padding-top:9px;border-top:1px dashed var(--line);font-size:14px;font-weight:600;color:var(--dim)}
+a.file:hover .bd,a.file:hover .tab{background:var(--lift)}.file.on .tab{background:var(--field);color:var(--ink);border-color:var(--tile)}.file.on .bd{border-color:var(--tile);box-shadow:inset 0 0 0 1px var(--tile)}.file.on .ft{color:var(--ink)}
+.redact{display:block;height:20px;margin:3px 0 9px;max-width:92%;background:repeating-linear-gradient(90deg,var(--line) 0 var(--w),transparent var(--w) calc(var(--w) + 9px))}
+.stamp{display:inline-block;padding:3px 9px;border:2px solid currentColor;font:700 14px/1.2 var(--mono);text-transform:uppercase;transform:rotate(-3deg);color:#7fc98a}.stamp.bad{color:#f08a7d}.stamp.tbd{color:var(--dim);border-style:dashed}
+.nows{display:grid;gap:8px}.now{display:grid;grid-template-columns:56px minmax(0,1fr) auto;align-items:center;gap:6px 16px;padding:13px 16px;border:1px solid var(--tile);box-shadow:inset 0 0 0 1px var(--tile);background:var(--panel);color:var(--ink);text-decoration:none}.now:hover{background:var(--lift)}.now svg{width:56px;height:56px;display:block}.now small{display:block;color:var(--dim);font-size:14px}.now h2{margin:2px 0;color:var(--link);font-size:22px}.now p{margin:0;color:var(--dim);font-size:15px}.now .op{padding:10px 14px;background:var(--field);font-weight:600;text-align:center;white-space:nowrap}
+.now.slim{padding:8px 14px;grid-template-columns:36px minmax(0,1fr) auto}.now.slim svg{width:36px;height:36px}.now.slim h2{font-size:18px}@container(max-width:560px){.now{grid-template-columns:44px minmax(0,1fr)}.now svg{width:44px;height:44px}.now .op{grid-column:1/-1}.now.slim{grid-template-columns:36px minmax(0,1fr)}.now.slim .op{display:none}}
+.evc{position:relative;z-index:1;display:grid;gap:6px}.evc a{display:grid;grid-template-columns:36px minmax(0,1fr) auto;align-items:center;gap:2px 12px;padding:9px 12px;border:1px solid var(--tile);background:var(--lift);color:var(--ink);text-decoration:none;transition:background .15s}.evc a:hover{background:var(--field)}.evc svg{display:block;width:36px;height:36px}.evc small{display:block;color:var(--dim);font-size:14px;line-height:1.35}.evc b{display:block;font:700 17px/1.3 var(--mono);letter-spacing:-.03em;color:var(--link);overflow-wrap:anywhere}.evc a:hover :is(small,b){color:var(--ink)}.evc .lf{text-align:right;white-space:nowrap}.evc .lf b{color:var(--ink)}
+.evc.two a{grid-template-columns:24px minmax(0,1fr) auto;padding:7px 12px}.evc.two svg{width:24px;height:24px}.evc.two small{display:none}.evc.two b{font-size:16px}.evc.two .lf :is(small,b){display:inline}@container(max-width:400px){.evc.two .lf small{display:none}}
+.facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:1px;margin:16px 0 0;background:var(--line);border:1px solid var(--line)}.facts>div{padding:9px 12px;background:var(--panel)}.facts dt{color:var(--dim);font-size:13px}.facts dd{margin:2px 0 0;font-weight:600;font-size:15px;line-height:1.4}
+.evq{list-style:none;margin:14px 0 0;padding:0;text-shadow:none}.evq li{position:relative;padding:9px 0 9px 24px;border-top:1px dashed var(--line);font:16px/1.55 var(--mono);letter-spacing:-.02em;color:var(--ink)}.evq li:first-child{border:0}.evq li::before{content:"-";position:absolute;left:6px;color:var(--dim)}.evq ol{list-style:none;margin:6px 0 0;padding:0}.evq ol li{padding:4px 0 4px 20px;border:0}.evq .here,.vxt .here{background:var(--lift)}
+.evs{margin-top:26px}.evs>h3{margin:0 0 10px;color:var(--link);font-size:22px}.roll{list-style:none;margin:0;padding:0;border:1px solid var(--line);background:var(--panel)}.roll li{display:grid;grid-template-columns:26px minmax(0,1fr) auto;gap:4px 12px;align-items:center;padding:10px 14px;border-top:1px solid var(--line)}.roll li:first-child{border:0}.roll svg{width:26px;height:26px;display:block}.roll small{color:var(--dim);font-size:14px;text-align:right}.roll .no svg{opacity:.28;filter:grayscale(1)}@container(max-width:460px){.roll small{grid-column:2/-1;text-align:left}}
+.shifts{display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(170px,1fr))}.shifts>div{padding:12px 14px;border:1px solid var(--line);background:var(--panel)}.shifts .pips{display:flex;gap:4px;margin:8px 0 6px}.shifts .pips i{flex:1;height:12px;background:var(--lift);border:1px solid var(--line)}.shifts .pips .y{background:var(--p)}.shifts small{color:var(--dim)}
+.leads{display:block;margin-top:16px;padding:12px 14px;border:1px dashed var(--line);color:var(--ink);text-decoration:none}.leads small{display:block;color:var(--dim)}@container(max-width:640px){.evk{grid-template-columns:1fr 1fr}}.deck .find{margin-top:0}
+.saga{list-style:none;margin:0 0 0 7px;padding:0 0 0 22px;border-left:3px solid var(--line)}.saga>li{position:relative;padding:0 0 30px}.saga>li::before{content:"";position:absolute;left:-31px;top:8px;width:11px;height:11px;background:var(--field);border:2px solid var(--tile)}.saga h3{margin:0;color:var(--link);font-size:24px}.saga h3 small{margin-left:10px;color:var(--dim);font-size:14px;font-weight:400}.saga .say{margin:10px 0 0;max-width:80ch;font-size:16px;line-height:1.65}.saga .tot{margin:8px 0 0;color:var(--dim);font-size:15px}.saga .ev{display:grid;grid-template-columns:34px minmax(0,1fr) auto;gap:4px 12px;align-items:center;margin-top:12px;padding:10px 12px;border:1px solid var(--line);background:var(--panel);color:var(--ink);text-decoration:none}.saga .ev:hover{background:var(--lift)}.saga .ev svg{width:34px;height:34px;display:block}.saga .ev small{display:block;color:var(--dim)}.saga .heard{list-style:none;margin:12px 0 0;padding:0}.saga .heard li{padding:7px 0;border-top:1px dashed var(--line)}.saga .heard small{color:var(--dim)}@container(max-width:560px){.saga .ev{grid-template-columns:34px minmax(0,1fr)}.saga .ev>:last-child{grid-column:2;justify-self:start}}
 </style></head><body>
 <header><div><h1 id="title">TTS Underhive Campaigns</h1></div><p id="ups" hidden><a id="make">Gang Creation Rules</a><a id="join" target="_blank" rel="noopener">Sign up</a></p></header>
 <div class="strip" id="strip"><div class="wrap"><button id="open" type="button" aria-expanded="false" aria-controls="side">Menu</button><ul id="state" aria-label="Campaign status" hidden></ul><a id="clock" hidden></a><ul id="coming" aria-label="Coming up" hidden></ul></div></div>
@@ -448,6 +467,8 @@ const menu=c=>[...site.menu,...bks(c).map(b=>({label:b.label,note:b.note,book:b.
   ...(hail(c)?.url?[hail(c)]:over(c)&&c.vox?[{label:'Vox Channel',note:'This campaign’s channel on Discord.',url:c.vox,icon:'vox'}]:[]),...(c.menu||[])];
 // 16x16 pixel icons, one row per slash: # dark, o light, x the page's colour, the rest are in "ink" below. A half-width row is mirrored. 24 rows make a full-tile icon at the same pixel size.
 const pic={
+  seal:'......####....../....###RRR#...../...#RRRRRRRR##../..##RRRRRRRRR#../.#RRRRRRRRRRRR../.#RRRR####RRRR#./##RRRR####RRRRR#/#RRRRR####RRRRR#/#RRRRRR##RRRRRR#/#RRRRRR##RRRRR##/.#RRRR####RRRR#./..RRRRRRRRRRRR#./..#RRRRRRRRR##../..##RRRRRRRR#.../.....#RRR###..../......####......',
+  unsealed:'......###......./....###R..#...../...#RRRR..RR##../..##RRR..RRRR#../.#RRRRR..RRRRR../.#RRRR##..RRRR#./##RRRR###..RRRR#/#RRRRR##..RRRRR#/#RRRRRR..RRRRRR#/#RRRRR..#RRRRR##/.#RRRR#..#RRRR#./..RRRRRR..RRRR#./..#RRRRR..RR##../..##RRR..RRR#.../.....#R..###..../......##........',
   tape:'................/................/.##############./#oooooooooooooo#/#oxxxxxxxxxxxxo#/#oxxxxxxxxxxxxo#/#oooooooooooooo#/#oo##########oo#/#oo#x##oo##x#oo#/#oo#x##oo##x#oo#/#oo##########oo#/#oooooooooooooo#/#ooo#oooooo#ooo#/.##############./................/................',
   quill:'.............##./...........##oo#/..........#oooo#/.........#oxoo#./........#oxoo#../.......#oxooo#../......#oxooo#.../......#xooo#..../.....#xooo#...../.....#xo##....../....#x##......../....##........../...#............/..##..######..../.#............../................',
   memorial:'....########..../...#oooooooo#.../..#oooooooooo#../..#oooooooooo#../..#oo######oo#../..#oooooooooo#../..#ooo####ooo#../..#oooooooooo#../..#oo######oo#../..#oooooooooo#../..#oooooooooo#../..#oooooooooo#../..#oooooooooo#../.V#oooooooooo#V./VvV##########VvV/VVVVVVVVVVVVVVVV',
@@ -544,7 +565,7 @@ function track(c){
 function card(c){
   const r=read(c), t=toll(r), kind=[r?.type,c.zone&&c.zone+' Timezones'].filter(Boolean).join(', '), n=r?.gangs.length||0, top=n&&r.gangs.reduce((a,b)=>b.rating>a.rating?b:a), to=v=>`href="#${esc(c.slug)}-${v}"`;
   return `<li${tint(c)}><div class="card"><div class="top">${icon('hive')}<div><h2><a class="main" href="#${esc(c.slug)}">${esc(r?.name||c.name)}</a></h2>${kind?`<p>${esc(kind)}</p>`:''}</div>${hailTag(c,'join')}</div>
-  ${c.about?`<p>${esc(c.about)}</p>`:''}${top?`<p>Top rated: ${esc(top.name)}, ${num(top.rating)}</p>`:''}<a class="tl" href="#${esc(c.slug)}-schedule" aria-label="${esc(c.short||c.name)} schedule">${track(c)}</a>
+  ${c.about?`<p>${esc(c.about)}</p>`:''}${top?`<p>Top rated: ${esc(top.name)}, ${num(top.rating)}</p>`:''}<a class="tl" href="#${esc(c.slug)}-schedule" aria-label="${esc(c.short||c.name)} schedule">${track(c)}</a>${evCard(c)}
   <div class="nums"><a ${to('gangs')}><span>Gangs</span><b>${num(n)}</b></a><a ${to('battles')}><span>Battles</span><b>${num(r?.battles)}</b></a><a ${to('territories')}><span>Territories held</span><b>${r?num(held(r)):0}${r?.lands.length?`<small>/${num(r.lands.length)}</small>`:""}</b></a>
   <a class="kd" ${to('gangs')}><span>Out of actions<b>${num(t.ooa)}</b></span><span>Deaths/Retired<b>${num(fallen(c))}</b></span>${n&&t.n<n?`<small>From ${t.n} of ${n} rosters</small>`:''}</a></div></div></li>`;
 }
@@ -645,7 +666,7 @@ function chart(c,r){
 }
 function hub(c,r){
   const m=chart(c,r); // the map sits beside the vox-log; without one the log has the full width
-  $('main').innerHTML=`<div class="hub"><div>${rows(c,menu(c),r)}</div>${m?`<div class="duo"><div class="log">${news(c).replace('class="news"','class="news" tabindex="0"')}</div>${m}</div>`:news(c)}</div>`;
+  $('main').innerHTML=`<div class="hub">${evBanner(c)}<div>${rows(c,menu(c),r)}</div>${m?`<div class="duo"><div class="log">${news(c).replace('class="news"','class="news" tabindex="0"')}</div>${m}</div>`:news(c)}</div>`;
 }
 // ---- Cycle changes, from the recordings in history.json (made with record.html).
 let past={},asof={};
@@ -1202,7 +1223,7 @@ function wrote(c,r,g,f){ // the report buttons on one battle in a gang's list
 const writeTo=(c,r,g,f,k='')=>`<a class="wr${k}" href="${esc(formUrl(c,r,g,f))}" target="_blank" rel="noopener">${k?QU():''}Write report</a>`;
 const REEL='<svg viewBox="0 0 12 12" shape-rendering="crispEdges" aria-hidden="true"><path d="M4 0h4v1h2v1h1v2h1v4h-1v2h-1v1h-2v1h-4v-1h-2v-1h-1v-2h-1v-4h1v-2h1v-1h2zM5 2v2h2v-2zM2 5v2h2v-2zM8 5v2h2v-2zM5 8v2h2v-2z" fill-rule="evenodd"/></svg>';
 function tape(t,n,i,href,gone){ // one battle is one tape: each gang has a side of it
-  return `<${href?`a href="${href}"`:'div aria-hidden="true"'} class="tape"${href?` title="${esc(t.f.b.territory_name)}, ${esc(t.t.map(x=>x.g.name).join(' vs '))}"`:''} style="--a:${t.t[0].g.colour};--b:${(t.t[1]||t.t[0]).g.colour};--p:${Math.round(12+58*i/Math.max(1,n-1))}%"><span class="lb"><b style="--n:${String(t.f.b.territory_name).length}">${esc(t.f.b.territory_name)}</b><small>${when(t.f.b.created_at)}</small><span class="sp"><i></i><i></i></span></span><span class="wd">${REEL}<i></i>${REEL}</span>${href?`<span class="sd">${t.t.map((x,j)=>`<span class="${x.t?'':'no'}"><em>${'ABCD'[j]}</em><i style="--n:${(x.t?x.g.name:gone?'Record lost':'Blank').length}">${x.t?esc(x.g.name):gone?'Record lost':'Blank'}</i></span>`).join('')}</span>`:''}</${href?'a':'div'}>`}
+  return `<${href?`a href="${href}"`:'div aria-hidden="true"'} class="tape"${href?` title="${esc(t.f.b.territory_name)}, ${esc(t.t.map(x=>x.g.name).join(' vs '))}"`:''} style="--a:${t.t[0].g.colour};--b:${(t.t[1]||t.t[0]).g.colour};--p:${Math.round(12+58*i/Math.max(1,n-1))}%"><span class="lb"><b style="--n:${String(t.f.b.territory_name).length}">${esc(t.f.b.territory_name)}</b><small>${t.d?esc(t.d):when(t.f.b.created_at)}</small><span class="sp"><i></i><i></i></span></span><span class="wd">${REEL}<i></i>${REEL}</span>${href?`<span class="sd">${t.t.map((x,j)=>`<span class="${x.t?'':'no'}"><em>${'ABCD'[j]}</em><i style="--n:${(x.t?x.g.name:gone?'Record lost':'Blank').length}">${x.t?esc(x.g.name):gone?'Record lost':'Blank'}</i></span>`).join('')}</span>`:''}</${href?'a':'div'}>`}
 let only_='',last_='',side_=null;
 function reports(c,r){
   if(!r?.gangs.some(g=>g.id===only_)) only_=''; // another campaign's gang
@@ -1221,6 +1242,70 @@ function reports(c,r){
 $('main').addEventListener('change',e=>{if(e.target.id==='wsg'){only_=e.target.value;reports(shown,read(shown));$('wsg').focus()}});
 $('main').addEventListener('click',e=>{const s=e.target.closest('.deck [data-side]');if(!s) return;const h=location.hash.replace(/[0-9a-f]{8}$/,s.dataset.side);try{history.replaceState(null,'',h)}catch{}side_={at:location.hash.slice(shown.slug.length+2),n:s.dataset.side}; // some previews lock the address, the side still turns
   const y=scrollY;reports(shown,read(shown));scrollTo(0,y);document.querySelector(`.deck [data-side="${s.dataset.side}"]`).focus({preventScroll:true})});
+// ---- Narrative events. The text of an event is a section of the campaign's Narrative Events book in rules.json; data/events.json says when each one runs and how it ended.
+// An event is open from the moment its text is in rules.json until its cycle ends. Before that its file is sealed, and there is nothing of it on the site to find.
+let saga={};
+const waxy=k=>`<svg viewBox="0 0 16 16" shape-rendering="crispEdges" aria-hidden="true">${pixels(k)}</svg>`;
+const evBook=c=>bks(c).find(b=>b.slug==='narrative-events'), evList=b=>b&&saga.lists?.[b.id||b.slug], isEv=(b,x)=>!!evList(b)?.some(e=>e.section===x.slug);
+const evLeft=ms=>{const m=Math.max(1,Math.ceil(ms/6e4)),d=Math.floor(m/1440),h=Math.floor(m%1440/60);return d?`${d}d ${h}h`:h?`${h}h ${m%60}m`:`${m}m`};
+const evTime=e=>`<span data-left="${e.to}">${evLeft(e.to-Date.now())}</span>`; // kept up to date by the timer that runs the clock
+function evs(c){
+  const b=evBook(c),l=evList(b);if(!l) return null;
+  const p=phases(c)||[],t=Date.now(),hint=b.sections.find(x=>x.slug==='schedule')?.blocks.find(x=>x.table)?.table.rows||[];
+  return l.map(e=>{const f=p.find(x=>x.name===e.when),x=b.sections.find(x=>x.slug===e.section),up=x&&!x.soon,end=stamp(e.ends||''),to=isNaN(end)?f?.to??Infinity:end;
+    return {...e,x,from:f?.from,to,title:x?x.title.replace(/^Event \d+: /,''):'',lead:e.lead||plain(hint.find(w=>plain(w[0])===e.when)?.[1]||''),r:saga.results?.[c.slug]?.[e.section]||{},at:`#${c.slug}-narrative-events-${e.section}`,st:!up?'shut':t<to?'on':'was'}});
+}
+const evOn=c=>(evs(c)||[]).filter(e=>e.st==='on').sort((a,b)=>a.to-b.to); // soonest to close first
+const stampOf=e=>e.r.won===true?'<span class="stamp">Complete</span>':e.r.won===false?'<span class="stamp bad">Failed</span>':e.r.outcome?'<span class="stamp">Closed</span>':'<span class="stamp tbd">Awaiting conclusion</span>';
+const evBanner=c=>{const l=evOn(c);return l.length?`<div class="nows">${l.map(e=>`<a class="now${l.length>1?' slim':''}" href="${e.at}">${waxy('unsealed')}<div><small>Event running${isFinite(e.to)?`, closes in ${evTime(e)}`:''}</small><h2>${esc(e.title)}</h2>${l.length>1||!e.lead?'':`<p>${esc(e.lead)}</p>`}</div><span class="op">Open the file</span></a>`).join('')}</div>`:''};
+const evCard=c=>{const l=evOn(c);return l.length?`<div class="evc${l.length>1?' two':''}">${l.map(e=>`<a href="${e.at}">${waxy('unsealed')}<span><small>Event running</small><b>${esc(e.title)}</b></span>${isFinite(e.to)?`<span class="lf"><small>Closes in </small><b>${evTime(e)}</b></span>`:''}</a>`).join('')}</div>`:''};
+const evHow=b=>b.sections.filter(x=>!isEv(b,x)&&x.slug!=='schedule'&&!x.soon);
+const evTabs=(c,on)=>`<nav class="evtop" aria-label="Narrative Events">${[['','Event Files'],['-story','Story So Far'],...(evHow(evBook(c)).length?[['-how','How Events Work']]:[])].map(([k,t])=>`<a href="#${c.slug}-narrative-events${k}"${on===k?' aria-current="page"':''}>${t}</a>`).join('')}</nav>`;
+// Which page of the events to draw, or nothing when the plain rulebook page should be used
+function evPage(c,bk,sec,rest){
+  if(!c||bk?.slug!=='narrative-events'||!evList(bk)) return null;
+  const e=sec&&evs(c).find(e=>e.section===sec.slug);
+  return e?e.st==='shut'?null:r=>evFile(c,r,e,bk):rest==='narrative-events'?()=>evFiles(c,bk):rest==='narrative-events-story'?r=>evStory(c,r):rest==='narrative-events-how'&&evHow(bk).length?()=>{$('main').innerHTML=box('Narrative Events',evTabs(c,'-how')+evHow(bk).map(x=>`<div class="evs"><h3>${esc(x.title)}</h3><div class="read">${x.blocks.map(block).join('')}</div></div>`).join(''))}:null;
+}
+function evFiles(c,bk){
+  const l=evs(c),t=Date.now();
+  $('main').innerHTML=box('Narrative Events',(bk.blurb?`<p class="blurb${bk.blurbRed?' red':''}">${esc(bk.blurb)}</p>`:'')+evTabs(c,'')+finder(c.slug+'-narrative-events','Search '+bk.label,{bks:[bk],pre:c.slug+'-'},`<ol class="files${l.length<5?' few':''}">${l.map((e,i)=>{const shut=e.st==='shut';
+    const inn=`<span class="tab">${esc(e.when)}</span><span class="bd"><span>${e.title?`<span class="nm">${esc(e.title)}</span>`:`<span class="redact" style="--w:${46+(i+1)*9%40}px"></span><span class="sr">Sealed event.</span>`}<span class="ld">${esc(e.lead)}</span></span>${waxy(shut?'seal':'unsealed')}<span class="ft">${shut?e.from>t?`Seal breaks ${dated(e.from)}`:e.from===undefined?'Sealed':'Not issued yet':e.st==='on'?isFinite(e.to)?`Open now, closes ${dated(e.to)}`:'Open now':stampOf(e)}</span></span>`;
+    return `<li${e.when==='Downtime'&&l.length>4?' class="wide"':''}>${shut?`<div class="file">${inn}</div>`:`<a class="file ${e.st}" href="${e.at}">${inn}</a>`}</li>`}).join('')}</ol>`));
+}
+let evtab={}; // the open side or rules page, and which event it belongs to
+function evFile(c,r,e,bk){
+  const l=evs(c),i=l.findIndex(x=>x.section===e.section),pv=l[i-1],nx=l[i+1],on=e.st==='on',done=!on&&e.r.outcome,B=e.x.blocks.map((b,n)=>({b,n}));
+  // An event is one section. Its story is Side A, what comes after a "Quickstart" heading is the Quickstart, and the rest is Full Rules.
+  const q=B.findIndex(x=>/^quickstart/i.test(x.b.h||'')),part={brief:B.filter(x=>x.b.lore||x.b.verse),quick:q<0?[]:B.slice(q+1),full:B.filter(x=>!x.b.lore&&!x.b.verse&&(q<0||x.n<q))};
+  const tabs=[['brief','Side A','Briefing'],['out','Side B'+(done?'':', blank'),'Conclusion'],...(part.quick.length||e.quick?[['quick','Rules','Quickstart']]:[]),['full','Rules','Full Rules']];
+  if(evtab.at!==e.at) evtab={at:e.at,on:done?'out':'brief'};
+  if(goTo){const n=+/\d+/.exec(goTo)?.[0];evtab.on=Object.keys(part).find(k=>part[k].some(x=>x.n===n))||'full'} // a search result or keyword opens the page it is on
+  const t=evtab.on,nm=esc(e.title.toUpperCase()),end='<p class="vxl">+++ END OF RECORDING +++</p>',key=c.slug+'-narrative-events-'+e.section;
+  const body=t==='out'?done?`<p class="vxl">+++ PLAYBACK // SIDE B // ${nm} +++</p><div class="vxt">${[].concat(e.r.outcome).map(p=>`<p>${esc(p)}</p>`).join('')}</div>${end}${e.r.leads&&nx?`<${nx.st==='shut'?'div':`a href="${nx.at}"`} class="leads"><small>Where it leads, ${esc(nx.when)}</small>${esc(e.r.leads)}</${nx.st==='shut'?'div':'a'}>`:''}`:
+      `<p class="vxl">+++ SIDE B // ${nm} +++</p><div class="blk"><p>KRRSSSHHHHHHHHH...</p><p>Nothing on this side yet. ${on&&isFinite(e.to)?`The conclusion is recorded once the event closes on ${dated(e.to)}.`:'The conclusion has not been recorded.'}</p></div><p class="vxl">+++ END OF TAPE +++</p>`:
+    t==='brief'?`<p class="vxl">+++ PLAYBACK // SIDE A // ${nm} +++</p><div class="vxt">${part.brief.map(({b,n})=>b.verse?`<h3>${esc(b.title)}</h3><p data-u="${n}">${b.verse.map(esc).join('<br>')}</p>`:`<p data-u="${n}">${esc(plain(b.lore))}</p>`).join('')||`<p>${esc(e.lead)}</p>`}</div>${end}`:
+    t==='quick'?`<p class="vxl">+++ QUICKSTART (ABRIDGED) RULES +++</p><ul class="evq">${part.quick.length?part.quick.map(({b,n})=>(b.ol||[]).map((o,j)=>fresh(()=>`<li data-u="${n}-${j}">${rich(o.t)}${sub(o.sub)}</li>`)).join('')).join(''):e.quick.map(q=>fresh(()=>`<li>${rich(q)}</li>`)).join('')}</ul>`:'';
+  const went=e.r.gangs||[],all=site.campaigns.filter(x=>evBook(x)===bk).map(x=>({x,g:saga.results?.[x.slug]?.[e.section]?.gangs})).filter(y=>y.g?.length),mine=n=>r?.gangs.find(g=>g.name===n);
+  const deck={f:{b:{territory_name:e.title}},d:e.when,t:[{g:{name:'Briefing',colour:c.colour}}]};
+  $('main').innerHTML=`<section class="box"><h2 class="bar">Narrative Events</h2><div class="deck"><div class="dkh"><div class="bay ev">${tape(deck,2,done?1:0)}</div><div><p class="d">${esc(e.when)} event${on&&isFinite(e.to)?`, closes ${dated(e.to)}, ${evTime(e)} left`:''}</p><h2>${esc(e.title)}</h2>${e.lead?`<p>${esc(e.lead)}</p>`:''}${on?'':`<p>${stampOf(e)}</p>`}</div></div>
+    ${e.facts?`<dl class="facts">${e.facts.map(([a,b])=>`<div><dt>${esc(a)}</dt><dd>${esc(b)}</dd></div>`).join('')}</dl>`:''}
+    <div class="dkeys evk" style="--k:${tabs.length}">${tabs.map(([k,m,n])=>`<button type="button" data-ev="${k}" aria-pressed="${k===t}"><small>${m}</small>${n}</button>`).join('')}</div>
+    ${t==='full'?finder(key,'Search '+e.title,{bk,sec:e.x,pre:c.slug+'-'},`<div class="read">${part.full.map(({b,n})=>block(b,n)).join('')}</div>`):`<div class="screen" aria-live="polite">${body}</div>`}</div>
+    ${went.length?`<div class="evs"><h3>Who answered</h3><ul class="roll">${went.map(w=>`<li${w.done?'':' class="no"'}>${waxy('seal')}<b>${mine(w.gang)?named(c,mine(w.gang)):esc(w.gang)}</b><small>${esc(w.did||(w.done?'Got it done':'Came back empty'))}</small></li>`).join('')}</ul></div>`:''}
+    ${went.length&&all.length>1?`<div class="evs"><h3>How each campaign did</h3><div class="shifts">${all.map(({x,g})=>{const y=g.filter(w=>w.done).length,h=letters(x.colour);return `<div style="--p:${h}"><b style="color:${h}">${esc(x.short||x.name)}</b><div class="pips">${g.map((_,i)=>`<i${i<y?' class="y"':''}></i>`).join('')}</div><small>${y} of ${count(g.length,'gang')} got it done</small></div>`}).join('')}</div></div>`:''}
+    <div class="dkeys b" style="--k:3">${[[pv,'Earlier'],0,[nx,'Later']].map(w=>!w?`<a href="#${c.slug}-narrative-events">Close file<small>Back to the files</small></a>`:w[0]&&w[0].st!=='shut'?`<a href="${w[0].at}">${w[1]}<small>${esc(w[0].title)}</small></a>`:`<span>${w[1]}${w[0]?'<small>Still sealed</small>':''}</span>`).join('')}</div></section>`;
+}
+$('main').addEventListener('click',e=>{const b=e.target.closest('[data-ev]');if(!b) return;evtab.on=b.dataset.ev;const y=scrollY;draw();scrollTo(0,y);document.querySelector(`[data-ev="${evtab.on}"]`)?.focus({preventScroll:true})});
+// The story so far, newest first: the Arbitrator's words for a cycle, its events, and the longest reports from its battles.
+function evStory(c,r){
+  const l=evs(c),t=Date.now(),p=(phases(c)||[]).filter(x=>x.from<=t).reverse();
+  const part=x=>{const f=(r?.fought||[]).filter(f=>x.n&&+f.b.cycle===x.n),w={};f.forEach(y=>y.won.forEach(id=>w[id]=(w[id]||0)+1));const top=Math.max(0,...Object.values(w)),best=(r?.gangs||[]).filter(g=>top>1&&w[g.id]===top),say=saga.results?.[c.slug]?.story?.[x.name];
+    const told=f.flatMap(y=>sidesOf(y).map(id=>r.gangs.find(g=>g.id===id)).filter(Boolean).map(g=>({y,g,t:taleFor(c,y.b,g.name)}))).filter(q=>q.t),pick=[],len=q=>[].concat(q.t.story).join('').length;
+    for(const q of [...told].sort((a,b)=>len(b)-len(a))) if(pick.length<3&&!pick.some(z=>z.g===q.g||z.y===q.y)) pick.push(q); // three gangs, three battles
+    return `<li><h3>${esc(x.name)}<small>${x.from<0?'':dated(x.from)+' '}to ${x.to>t?'now':dated(x.to)}</small></h3>${[].concat(say||[]).map(s=>`<p class="say">${esc(s)}</p>`).join('')}${f.length?`<p class="tot">${count(f.length,'battle')}, ${count(told.length,'report')} on tape.${best.length&&best.length<3?` Most wins: ${best.map(g=>named(c,g)).join(' and ')} (${top}${best.length>1?' each':''}).`:''}</p>`:''}${l.filter(e=>e.when===x.name&&e.st!=='shut').map(e=>`<a class="ev" href="${e.at}">${waxy('unsealed')}<span><small>Event</small><b>${esc(e.title)}</b></span>${e.st==='on'?'<small>Open now</small>':stampOf(e)}</a>`).join('')}${pick.length?`<ul class="heard">${pick.map(q=>`<li><a href="#${esc(c.slug)}-reports-${bkey(q.y.b)}-${sideId(q.g)}">${esc(q.t.title)}</a> <small>${esc(q.g.name)}, ${esc(q.y.b.territory_name)}</small></li>`).join('')}</ul>`:''}</li>`};
+  $('main').innerHTML=box('Narrative Events',evTabs(c,'-story')+(p.length?`<ol class="saga">${p.map(part).join('')}</ol>`:'<div class="msg"><h2>Nothing written yet</h2><p>The story starts with Cycle 1.</p></div>'));
+}
 const views={memorial,gangs,battles,territories,schedule,reports};
 // Sidebar: only the campaign you are in is open. Sections of a rulebook or guide are in the dropdown on its own pages.
 const zoneName=c=>(c.short||c.name)+(c.zone&&c.zone!=='All'?` (${c.zone})`:''); // "Vigil (NA)", in the side menu and the status bars
@@ -1237,8 +1322,8 @@ function side(c,r,h,bk,pre){
 let shown,last;
 const state=()=>{$('state').innerHTML=site.campaigns.filter(c=>!archived(c)).map(c=>`<li${tint(c)}><a class="at" href="#${esc(c.slug)}">${esc(zoneName(c))}</a><span><b>${esc(status(c))}</b>${hailTag(c,'su')}</span></li>`).join('');bar()};
 const bar=()=>document.documentElement.style.setProperty('--state',($('state').hidden?$('coming').hidden?-8:$('coming').offsetHeight:$('state').offsetHeight)+8+'px'); // phones: this row scrolls away, the menu stays
-let tick='';const beat=()=>site.campaigns.map(c=>status(c)+signup(c)+archived(c)).join(); // redraw when a phase or the sign-up window ends
-setInterval(()=>{if(!site) return;if(shown){$('clock').textContent=clock(shown);coming(shown)}const b=beat();if(tick&&b!==tick&&document.activeElement?.id!=='q') draw();tick=b},1e4); // display only, no requests
+let tick='';const beat=()=>site.campaigns.map(c=>status(c)+signup(c)+archived(c)+evOn(c).length).join(); // redraw when a phase, an event or the sign-up window ends
+setInterval(()=>{if(!site) return;if(shown){$('clock').textContent=clock(shown);coming(shown)}for(const x of document.querySelectorAll('[data-left]')) x.textContent=evLeft(x.dataset.left-Date.now());const b=beat();if(tick&&b!==tick&&document.activeElement?.id!=='q') draw();tick=b},1e4); // display only, no requests
 function draw(){
   let h=location.hash.slice(1);
   const lost=books.find(b=>!site.shared?.some(m=>m.book===b.slug)&&(h===b.slug||h.startsWith(b.slug+'-'))); // links from before the rules moved into campaigns
@@ -1249,7 +1334,7 @@ function draw(){
   const cm=c&&/^compare(?:-([\w-]{36}))?(?:-([\w-]{36}))?$/.exec(rest); // Compare Gangs, with none, one or both picked
   const rn=c&&rest==='replay'; // Campaign Replay
   const m=c&&menu(c).find(m=>m.view&&views[m.view]&&(m.view===rest||m.view==='reports'&&rest.startsWith('reports-')));
-  const bk=(c?bks(c):books.filter(b=>site.shared?.some(m=>m.book===b.slug))).find(b=>rest===b.slug||rest.startsWith(b.slug+'-')), sec=bk?.sections.find(x=>rest===bk.slug+'-'+x.slug);
+  const bk=(c?bks(c):books.filter(b=>site.shared?.some(m=>m.book===b.slug))).find(b=>rest===b.slug||rest.startsWith(b.slug+'-')), sec=bk?.sections.find(x=>rest===bk.slug+'-'+x.slug), ev=evPage(c,bk,sec,rest);
   const r=c&&read(c), name=c&&(r?.name||c.name), wel=h==='welcome'&&site.welcome, mem=h==='memorial', rul=h==='rules'&&site.rules, hue=c?.colour||site.colour, T=site.title||'TTS Underhive Campaigns';
   document.documentElement.style.setProperty('--c',hue);
   document.querySelector('meta[name=theme-color]')?.setAttribute('content',hue);
@@ -1263,7 +1348,7 @@ function draw(){
   bar();
   const typing=document.activeElement?.id==='q'?[$('q').selectionStart,$('q').selectionEnd]:null;
   kwShut();where_={c,sec,view:m?.view,gid,duo:cm&&[cm[1]||(half?'':r?.gangs.find(g=>tracks(c,g.id))?.id)||'',cm[2]||half]};if(!cm) half='';shown=c;if(c){last=c;try{sessionStorage.setItem('last',c.slug)}catch{}}else if(!last) try{last=site.campaigns.find(x=>x.slug===sessionStorage.getItem('last'))}catch{}
-  side(c,r,gid?pre+'gangs':cm?pre+'battles':rn?pre+'territories':m?.view==='reports'?pre+'reports':h,bk,pre); rn?rerun(c,r):cm?compared(c,r,where_.duo):gid?gang(c,r,gid):bk?book(bk,sec,pre):c?(m?views[m.view](c,r):hub(c,r)):wel?welcome():mem?memorial():rul?sources():home();
+  side(c,r,gid?pre+'gangs':cm?pre+'battles':rn?pre+'territories':m?.view==='reports'?pre+'reports':h,bk,pre); rn?rerun(c,r):cm?compared(c,r,where_.duo):gid?gang(c,r,gid):ev?ev(r):bk?book(bk,sec,pre):c?(m?views[m.view](c,r):hub(c,r)):wel?welcome():mem?memorial():rul?sources():home();
   if(c||bk||wel||mem||rul) $('main').insertAdjacentHTML('beforeend','<p class="homeward"><a class="go" href="#campaigns">Return Home</a></p>'); // every page but home ends with this
   flag(); find(); if(typing&&$('q')){$('q').focus({preventScroll:true});$('q').setSelectionRange(...typing)}
 }
@@ -1349,11 +1434,12 @@ function leftAt(){try{const p=JSON.parse(sessionStorage.getItem('place'));sessio
     updateSite();
     const mp=text('data/maps.json').then(t=>JSON.parse(t)||{}).catch(()=>({}));
     const rp=text('data/reports.json').then(t=>JSON.parse(t)||{}).catch(()=>({}));
+    const ep=text('data/events.json').then(t=>JSON.parse(t)||{}).catch(()=>({}));
     const h=text('data/history.json').then(t=>JSON.parse(t)||{}).catch(()=>({}));
     site=JSON.parse(await text('data/site.json'));
     books=await text('data/rules.json').then(t=>{const j=JSON.parse(t);setWords(j.keywords);return j.books}).catch(()=>[]);
     stats=JSON.parse(await text('data/data.json'));try{localStorage.removeItem('stats')}catch{}
-    past=await h;maps=await mp;tales=await rp;
+    past=await h;maps=await mp;tales=await rp;saga=await ep;
     for(const c of site.campaigns){ // each campaign's latest recording, where its rosters are as new as those in data.json or newer
       const t=taped(c).sort((a,b)=>Date.parse(a.taken)-Date.parse(b.taken)).at(-1);
       if(t) for(const g of standings(t)) if(g.fighters&&Date.parse(t.taken)>=Date.parse(stats.gangs[g.id]?.fetched||0)) stats.gangs[g.id]={fetched:t.taken,fighters:g.fighters,games:t.battles?g.games:undefined}}

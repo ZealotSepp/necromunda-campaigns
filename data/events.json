@@ -1,0 +1,98 @@
+{
+ "lists": {
+  "narrative-events": [
+   {
+    "when": "Cycle 1",
+    "section": "event-1",
+    "facts": [
+     [
+      "Players",
+      "2"
+     ],
+     [
+      "Deploy",
+      "Face Off"
+     ],
+     [
+      "Crew",
+      "Hybrid (3+3)"
+     ],
+     [
+      "Win",
+      "Extract the Coordinates"
+     ]
+    ]
+   },
+   {
+    "when": "Cycle 2",
+    "section": "event-2"
+   },
+   {
+    "when": "Cycle 3",
+    "section": "event-3"
+   },
+   {
+    "when": "Downtime",
+    "section": "event-4"
+   },
+   {
+    "when": "Cycle 4",
+    "section": "event-5"
+   },
+   {
+    "when": "Cycle 5",
+    "section": "event-6"
+   },
+   {
+    "when": "Cycle 6",
+    "section": "event-7"
+   }
+  ],
+  "pr-narrative-events": [
+   {
+    "when": "Downtime",
+    "section": "phantaclaws",
+    "lead": "A mutant tamed by Rogal Dorn, dropping loot as it goes. Take what you can carry.",
+    "facts": [
+     [
+      "Players",
+      "2-4"
+     ],
+     [
+      "Map",
+      "3’ x 3’"
+     ],
+     [
+      "Deploy",
+      "6” corners"
+     ],
+     [
+      "Crew",
+      "Custom (4), Reinforcements (4)"
+     ],
+     [
+      "Win",
+      "Most loot gathered"
+     ],
+     [
+      "Per loot",
+      "+10 credits, +2XP"
+     ]
+    ],
+    "quick": [
+     "2-4 Players. 6” corner deploy. Custom (4), Reinforcements (4) with **1 arriving every even round**.",
+     "Phantaclaws starts in the center with **1 loot token per player**.",
+     "It does nothing **until it is attacked**. After that it activates once all Players have made the same amount of activations.",
+     "When it activates, roll 1d6 on the **Activation Table** (Full Rules).",
+     "**It drops loot** when wounded, and leaves 2 when taken OoA.",
+     "**Interact (Single)** within 1” picks up loot. One per model. If Phantaclaws is on the battlefield, it then moves to that model and makes 1 attack.",
+     "**Shakedown (Double)** while engaged steals a loot token.",
+     "End an activation on a board edge to **escape with the loot**.",
+     "Within 12” of Phantaclaws, models must target it with any attacks. Engaged models are exempt.",
+     "**Most loot wins.**"
+    ]
+   }
+  ]
+ },
+ "results": {}
+}

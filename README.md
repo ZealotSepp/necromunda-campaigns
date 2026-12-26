@@ -8,6 +8,7 @@ A free fan site. Stats come from Munda Manager's public campaign feed.
 | `data/maps.json` | Where each territory sits on a campaign's map |
 | `data/rules.json` | The text of Campaign Rules, Narrative Events and the Tools Guide, plus the keyword list |
 | `data/reports.json` | The battle reports players have written |
+| `data/events.json` | When each narrative event runs and how it ended |
 | `index.html` | The site's design and code |
 | `data/data.json` | A starter copy of the stats, shown only until live ones load |
 | `record.html`, `data/history.json` | The cycle recorder and the stats it has saved |
@@ -73,6 +74,27 @@ Rosters load on an active campaign's Gangs page, once the campaign's own numbers
 
 A side stays "Blank" until the phase after the battle's cycle ends, and Downtime counts as a phase: Cycle 2 battles close when Cycle 3 ends, Cycle 3 battles when Downtime ends. Then it says "Record lost" and the button to write goes away. The last cycle stays open for one more cycle's length. This follows the Schedule by itself, `ends` included. A report added to the file later still shows.
 
+**Narrative events.** Each event is a file on the campaign's Narrative Events page, with one tape: Side A is the briefing, Side B the conclusion. While an event is open it also shows, with the time left, on the campaign's main page and on its card on the home page. Several can be open at once; the one closing soonest comes first.
+
+`lists` in `data/events.json` holds the events of each Narrative Events book, by the book's `id` in `data/rules.json`, or its `slug` if it has none. `when` is the phase it belongs to and `section` is the `slug` of its text in that book:
+
+    { "when": "Cycle 2", "section": "event-2" }
+
+- **To issue an event,** add its section to the book in `data/rules.json`. It opens as soon as the text is there, even before its cycle starts, and closes when that phase ends. Until then the file is sealed: it shows the line for that phase from the Event Schedule and the day the phase starts, and there is no text on the site to find. The seal never opens by itself.
+- **To give it another closing date,** add `"ends": "2027-02-01"` beside `section`. It closes as that day starts, UTC-5.
+- **How the text is split.** `lore` and `verse` blocks play on Side A. Everything after a heading that starts with "Quickstart" is the Quickstart page, or `quick` in `data/events.json` can list one. The rest is Full Rules.
+- **Optional extras** beside `section`: `lead` (the line under the name) and `facts` (the boxes under it).
+- **To record how it ended,** use `results`, by campaign and then by section. Everything in it is optional. `won` can be `true` or `false`, for a Complete or Failed stamp. `done` on a gang means it got the job done. With results from two or more campaigns, the file compares them.
+
+      "results": { "vigil": { "event-1": {
+        "won": true,
+        "outcome": [ "First paragraph.", "Second paragraph." ],
+        "leads": "One line on what it leads to.",
+        "gangs": [ { "gang": "Smite Club", "did": "Got the intel", "done": true } ]
+      } } }
+
+**Story So Far.** The second tab of Narrative Events lists every phase so far with its battles, its events and three of its reports, by itself. To add your own words to a phase, put them in `results` under the campaign's `story`: `"story": { "Cycle 1": "What happened." }`.
+
 **Battles on phones.** Battles by Cycle shows one cycle at a time, picked from a list, the way Matchups shows one gang. It starts on the current cycle, or on the latest one played when no cycle is running.
 
 **Campaign Replay.** Opened from the banner on the Territories page or the button on the territory map. It plays the map from empty to now: the starting territories as they were assigned, then one battle at a time. It can follow one gang. Nothing is stored for it and it asks Munda Manager for nothing extra: it takes who holds what today and undoes the battles, newest first; what is left was assigned at the start. Before the Downtime a battle is over an unclaimed territory; after it, over one the defender owns. A campaign needs a map in `data/maps.json` and at least one territory held. A battle that doesn't fit the map is left out and named under it.
@@ -89,7 +111,7 @@ A side stays "Blank" until the phase after the battle's cycle ends, and Downtime
 
 **The guide's drawn menus.** These are the `screens` blocks in `data/rules.json`. The words, and the step numbers (`n`), can be edited there.
 
-**Announce a section early.** In `data/rules.json`, a section with `"soon": true` shows a "Coming Soon" page and is marked "Coming soon" in the contents list. This repository is public, so leave `blocks` empty until the text can be seen. To publish it, fill in `blocks` and remove `"soon"`.
+**Announce a section early.** In `data/rules.json`, a section with `"soon": true` shows a "Coming Soon" page and is marked "Coming soon" in the contents list. This repository is public, so leave `blocks` empty until the text can be seen. To publish it, fill in `blocks` and remove `"soon"`. Narrative events don't need this: an event without a section is shown sealed.
 
 **Number a list.** Lists in `data/rules.json` have no numbers. Add `"num": true` beside a list's `ol` to number it, for steps that must be done in order.
 
