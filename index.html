@@ -13,7 +13,7 @@
 <meta property="og:image:alt" content="An underhive city in pixel art, under the site's name">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="version" content="202612260150">
+<meta name="version" content="202612260158">
 <meta name="theme-color" content="#857a66">
 <link rel="manifest" href="manifest.json">
 <link rel="icon" type="image/png" href="images/icon-192.png">
@@ -1190,8 +1190,11 @@ const sealed=(c,b)=>Date.now()>=sealAt(c,b).to;
 const QU=()=>`<svg viewBox="0 0 16 16" shape-rendering="crispEdges" aria-hidden="true">${pixels('quill')}</svg>`;
 const dueOf=(c,r,g)=>r?r.fought.filter(f=>f.who.has(g.id)&&!sealed(c,f.b)&&!taleFor(c,f.b,g.name)).length:0;
 const dueLine=n=>n===1?'1 battle still needs a report':n+' battles still need a report';
+// Munda Manager sends gangs and battles in a different order each time, so a side is known by its gang's id and the attacker is always side A.
+const sideId=g=>g.id.slice(0,8);
+const sidesOf=f=>[...new Set([f.b.attacker?.id,f.b.defender?.id,...f.who])].filter(i=>f.who.has(i));
 function wrote(c,r,g,f){ // the report buttons on one battle in a gang's list
-  const them=r.gangs.find(x=>x.id!==g.id&&f.who.has(x.id)&&taleFor(c,f.b,x.name)),to=x=>`#${esc(c.slug)}-reports-${bkey(f.b)}-${r.gangs.findIndex(y=>y.id===x.id)}`;
+  const them=r.gangs.find(x=>x.id!==g.id&&f.who.has(x.id)&&taleFor(c,f.b,x.name)),to=x=>`#${esc(c.slug)}-reports-${bkey(f.b)}-${sideId(x)}`;
   return `<div class="wrs">${taleFor(c,f.b,g.name)?`<a class="wr read" href="${to(g)}">${QU()}Read report</a>`:sealed(c,f.b)?'<span class="wr lost">Record lost</span>':writeTo(c,r,g,f)}${them?`<a class="wr their" href="${to(them)}">Their side</a>`:''}</div>`}
 const writeTo=(c,r,g,f,k='')=>`<a class="wr${k}" href="${esc(formUrl(c,r,g,f))}" target="_blank" rel="noopener">${k?QU():''}Write report</a>`;
 const REEL='<svg viewBox="0 0 12 12" shape-rendering="crispEdges" aria-hidden="true"><path d="M4 0h4v1h2v1h1v2h1v4h-1v2h-1v1h-2v1h-4v-1h-2v-1h-1v-2h-1v-4h1v-2h1v-1h2zM5 2v2h2v-2zM2 5v2h2v-2zM8 5v2h2v-2zM5 8v2h2v-2z" fill-rule="evenodd"/></svg>';
@@ -1201,19 +1204,19 @@ let only_='',last_='',side_=null;
 function reports(c,r){
   if(!r?.gangs.some(g=>g.id===only_)) only_=''; // another campaign's gang
   const at=location.hash.slice(c.slug.length+2);
-  const all=(r?.fought||[]).map(f=>({f,k:bkey(f.b),t:[...f.who].map(id=>r.gangs.find(g=>g.id===id)).filter(Boolean).map(g=>({g,t:taleFor(c,f.b,g.name)}))})).filter(x=>x.t.length).sort((a,b)=>Date.parse(b.f.b.created_at)-Date.parse(a.f.b.created_at)); // by the date of the battle
-  const go=/^reports-(.+)-(\d+)$/.exec(at),n=go?all.findIndex(x=>x.k===go[1]):-1,to=(x,g)=>`#${esc(c.slug)}-reports-${x.k}-${r.gangs.indexOf(g)}`,first=x=>(x.t.find(y=>y.t&&(!only_||y.g.id===only_))||x.t.find(y=>y.t)||x.t[0]).g;
-  if(side_?.at!==at) side_=null;if(n>=0){const x=all[n],s=x.t.find(y=>y.g===r.gangs[side_?.at===at?side_.n:+go[2]])||x.t[0],side='ABCD'[x.t.indexOf(s)],w=r.gangs.find(g=>x.f.won.has(g.id)),key=(o,l)=>o?`<a href="${to(o,first(o))}">${l}<small>${esc(o.f.b.territory_name)}</small></a>`:`<span>${l}</span>`,end=sealAt(c,x.f.b),gone=sealed(c,x.f.b);last_=x.k;
+  const all=(r?.fought||[]).map(f=>({f,k:bkey(f.b),t:sidesOf(f).map(id=>r.gangs.find(g=>g.id===id)).filter(Boolean).map(g=>({g,t:taleFor(c,f.b,g.name)}))})).filter(x=>x.t.length).sort((a,b)=>Date.parse(b.f.b.created_at)-Date.parse(a.f.b.created_at)||a.k.localeCompare(b.k)); // by the date of the battle
+  const go=/^reports-(.+)-([0-9a-f]{8})$/.exec(at),n=go?all.findIndex(x=>x.k===go[1]):-1,to=(x,g)=>`#${esc(c.slug)}-reports-${x.k}-${sideId(g)}`,first=x=>(x.t.find(y=>y.t&&(!only_||y.g.id===only_))||x.t.find(y=>y.t)||x.t[0]).g;
+  if(side_?.at!==at) side_=null;if(n>=0){const x=all[n],s=x.t.find(y=>sideId(y.g)===(side_?.at===at?side_.n:go[2]))||x.t[0],side='ABCD'[x.t.indexOf(s)],w=r.gangs.find(g=>x.f.won.has(g.id)),key=(o,l)=>o?`<a href="${to(o,first(o))}">${l}<small>${esc(o.f.b.territory_name)}</small></a>`:`<span>${l}</span>`,end=sealAt(c,x.f.b),gone=sealed(c,x.f.b);last_=x.k;
     const own=only_&&x.t.some(y=>y.g.id===only_),run=own?all.filter(o=>o.t.some(y=>y.g.id===only_)):all,m=run.indexOf(x); // Older and Newer stay within the gang picked on the shelf
     $('main').innerHTML=`<section class="box ws"><h2 class="bar">Battle Reports</h2><div class="deck"><div class="dkh"><div class="bay">${tape(x,all.length,n)}</div><div><p class="d">Cycle ${esc(String(x.f.b.cycle))}, ${when(x.f.b.created_at)}</p><h2>${esc(x.f.b.territory_name)}</h2><p>${x.t.map(y=>`<span class="who"><span class="chip" style="background:${y.g.colour}"></span>${named(c,y.g)}</span>`).join(' vs ')}</p><p class="d">${w?esc(w.name)+' won.':'A draw.'}</p></div></div>
-    <div class="dkeys" style="--k:${x.t.length}">${x.t.map((y,j)=>`<button type="button" data-side="${r.gangs.indexOf(y.g)}" aria-pressed="${y===s}"><small>Side ${'ABCD'[j]}${y.t?'':gone?', record lost':', blank'}</small>${esc(y.g.name)}</button>`).join('')}</div>
+    <div class="dkeys" style="--k:${x.t.length}">${x.t.map((y,j)=>`<button type="button" data-side="${sideId(y.g)}" aria-pressed="${y===s}"><small>Side ${'ABCD'[j]}${y.t?'':gone?', record lost':', blank'}</small>${esc(y.g.name)}</button>`).join('')}</div>
     <div class="screen" aria-live="polite">${s.t?`<p class="vxl">+++ PLAYBACK // SIDE ${side} // ${esc(s.g.name.toUpperCase())} +++</p><h3>${esc(s.t.title)}</h3><div class="vxt">${[].concat(s.t.story).map(p=>`<p>${esc(p)}</p>`).join('')}</div><p class="vxl">+++ END OF RECORDING +++</p>`:`<p class="vxl">+++ SIDE ${side} // ${esc(s.g.name.toUpperCase())} +++</p><div class="blk"><p>KRRSSSHHHHHHHHH...</p>${gone?'<p>Record lost. No report came in before this tape was sealed.</p>':`<p>Nothing on this side yet. If this was your battle, put your story on the tape${isFinite(end.to)?` before ${end.name?esc(end.name)+' ends, ':''}${dated(end.to)}`:''}.</p>${writeTo(c,r,s.g,x.f,' read')}`}</div><p class="vxl">+++ END OF TAPE +++</p>`}</div>
     <div class="dkeys b" style="--k:3">${key(run[m+1],'Older')}<a href="#${esc(c.slug)}-reports">Eject<small>${own?'Back to '+esc(r.gangs.find(g=>g.id===only_).name):'Back to the shelf'}</small></a>${key(run[m-1],'Newer')}</div></div></section>`;return}
   const l=all.filter(x=>!only_||x.t.some(y=>y.g.id===only_)),cy=[...new Set(l.map(x=>x.f.b.cycle))];
   $('main').innerHTML=`<section class="box ws"><h2 class="bar">Battle Reports</h2>${all.length?`<div class="top"><p>Every battle is a vox-tape, with a side for each gang.</p><select id="wsg" aria-label="Show tapes from"><option value="">Tapes from every gang</option>${[...r.gangs].sort((a,b)=>a.name.localeCompare(b.name)).map(g=>`<option value="${esc(g.id)}"${g.id===only_?' selected':''}>${esc(g.name)}</option>`).join('')}</select></div>${cy.map(y=>{const m=l.filter(x=>x.f.b.cycle===y);return `<h3 class="shelf">Cycle ${esc(String(y))}<small>${m.length} tape${m.length===1?'':'s'}</small></h3><ol class="tapes">${m.map(x=>`<li id="t-${x.k}">${tape(x,all.length,all.indexOf(x),to(x,first(x)),sealed(c,x.f.b))}</li>`).join('')}</ol>`}).join('')}`:'<div class="msg"><h2>The shelf is empty</h2><p>Each battle adds a tape here.</p></div>'}</section>`;
   if(last_){const k=last_;last_='';setTimeout(()=>document.getElementById('t-'+k)?.scrollIntoView({block:'center'}),30)}} // back to where the tape came from
 $('main').addEventListener('change',e=>{if(e.target.id==='wsg'){only_=e.target.value;reports(shown,read(shown));$('wsg').focus()}});
-$('main').addEventListener('click',e=>{const s=e.target.closest('.deck [data-side]');if(!s) return;const h=location.hash.replace(/\d+$/,s.dataset.side);try{history.replaceState(null,'',h)}catch{}side_={at:location.hash.slice(shown.slug.length+2),n:+s.dataset.side}; // some previews lock the address, the side still turns
+$('main').addEventListener('click',e=>{const s=e.target.closest('.deck [data-side]');if(!s) return;const h=location.hash.replace(/[0-9a-f]{8}$/,s.dataset.side);try{history.replaceState(null,'',h)}catch{}side_={at:location.hash.slice(shown.slug.length+2),n:s.dataset.side}; // some previews lock the address, the side still turns
   const y=scrollY;reports(shown,read(shown));scrollTo(0,y);document.querySelector(`.deck [data-side="${s.dataset.side}"]`).focus({preventScroll:true})});
 const views={memorial,gangs,battles,territories,schedule,reports};
 // Sidebar: only the campaign you are in is open. Sections of a rulebook or guide are in the dropdown on its own pages.
