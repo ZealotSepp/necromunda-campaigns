@@ -769,8 +769,329 @@
     {
      "slug": "event-1",
      "title": "Event 1: Ambush on Aranthian Coordinates",
-     "soon": true,
-     "blocks": []
+     "blocks": [
+      {
+       "lore": "The call has been answered, the crown's clandestine mission commences. Your Contact - whether within your House, Faction, or directly from the Crown - has dispatched your Gang to Dust Falls, a trade hub deep within the Underhive."
+      },
+      {
+       "lore": "Travelling through the Guilder’s Pit has not made the hivers weary, for they are hungry. A unique opportunity presents itself for your Gang to establish territory, and claim it for your Faction. Gutters Fall is well separated from the rest of the Hive, and the Aranthian stronghold here was, and still may be, firm."
+      },
+      {
+       "lore": "Although you will strive for territory, you must not forget your task - find the remnants of the Aranthian rebellion, and crush it without mercy. Although you may be compelled to conquer territory, another Aranthian uprising would be devastating to the Crown. The future of Hive Primus lies in your hands."
+      },
+      {
+       "lore": "Lord Helmawr has been tracking an Arms Dealer VIP for a known but yet to be identified Aranthian sympathizer group. The VIP receives Coordinates from the Sympathizer at a dead drop location before every meetup."
+      },
+      {
+       "lore": "Lord Helmawr’s spies have performed deep reconnaissance and found the dead-drops rotate around the same few locations. The next scheduled pick-up has been revealed to your Gang."
+      },
+      {
+       "lore": "You are to intercept the Aranthian Coordinates from the VIP and deliver them to Helmawr’s agents at their cell in Dust Falls."
+      },
+      {
+       "lore": "Ambush them and take the intel, failure is unacceptable. Lord Helmawr expects and values results. If you are the one to deliver the Aranthian Coordinates to Helmawr’s men, you are sure to receive much praise from the Crown itself. Pressure mounts to perform, the Crown will have much work."
+      },
+      {
+       "lore": "Down in Dust Falls, the Hive is dark and the work never ends."
+      },
+      {
+       "h": "Scenario Setup"
+      },
+      {
+       "ol": [
+        {
+         "t": "**Players:** 2"
+        },
+        {
+         "t": "**Deploy:** Face Off. The winner of a roll off selects a side."
+        },
+        {
+         "t": "**Crew:** Hybrid (3+3). The winner of a roll off decides to Deploy 1st or 2nd."
+        },
+        {
+         "t": "**Tactics:** Each Player selects one available gang tactic. Apply the standard N26 underdog bonus: one extra available tactic per full 200 credits of Gang Rating Difference."
+        },
+        {
+         "t": "**Objective:** Interrogate the VIP for the Coordinates and extract them."
+        },
+        {
+         "t": "**Side Jobs:** Rolled per standard N26 methods."
+        },
+        {
+         "t": "Normal Round Priority Rules."
+        },
+        {
+         "t": "No Gang ability or Skill restrictions."
+        },
+        {
+         "t": "All Players models are considered “Friendly” at Scenario start."
+        }
+       ]
+      },
+      {
+       "h": "Aranthian VIP and Guard"
+      },
+      {
+       "p": "Lord Helmawr’s mission to end the Aranthian upstarts is pivotal. Once the coordinates are secure, all bets are off. Be the one to deliver them and receive all the laurels. All Players models are considered “Friendly” until the VIP has left the Battlefield."
+      },
+      {
+       "ol": [
+        {
+         "t": "The Aranthian Gang all activate once at the end of each round in random order, with the following exception:",
+         "sub": [
+          {
+           "t": "If the VIP used Overwatch this turn, they do not activate again."
+          }
+         ]
+        },
+        {
+         "t": "When they activate they perform the following depending on their status:",
+         "sub": [
+          {
+           "t": "**Active:** Aimed Shot the closest model in Line of Sight."
+          },
+          {
+           "t": "**Suppressed:** Shoot the closest model in Line of Sight."
+          },
+          {
+           "t": "**Engaged:** Fight."
+          },
+          {
+           "t": "**Seriously Injured:** If within 1” of an enemy model, crawl outside if possible. If not, Tend Wounds."
+          }
+         ]
+        },
+        {
+         "t": "If none of the above are possible, they end their activation."
+        }
+       ]
+      },
+      {
+       "h": "VIP Special Rules"
+      },
+      {
+       "ol": [
+        {
+         "t": "Unless the weapon it's using is out of ammo or it is suppressed, The VIP will utilize Overwatch the first available opportunity every round. If they do not, they activate at the end of the round."
+        },
+        {
+         "t": "The VIP will be considered using the Aranthian-Pattern Plasma Pistol until it jams, at which point it is considered using its Autogun."
+        },
+        {
+         "t": "If the VIP is out of ammo on Activation, it Reloads and Shoots the closest model in LoS if Active. It Reloads if Suppressed."
+        }
+       ]
+      },
+      {
+       "h": "Aranthian Coordinates"
+      },
+      {
+       "ol": [
+        {
+         "t": "The Coordinates are held by the VIP. When the VIP goes Out of Action, The model who performed it automatically receives the Coordinate Token."
+        },
+        {
+         "t": "Once the VIP is Out of Action, Other Player models are no longer considered “Friendly”. Extract the Coordinates, take the credit!"
+        },
+        {
+         "t": "If a model carrying the coordinates becomes Seriously Injured or Out of Action while holding the Coordinates token:",
+         "sub": [
+          {
+           "t": "If happening in Close Combat, the performing model receives the token."
+          },
+          {
+           "t": "If not or is not the result of an action from another model, then the token goes to the nearest model that is not Seriously Injured."
+          }
+         ]
+        },
+        {
+         "t": "Models with the token may only consolidate half their Initiative characteristic (rounded up)."
+        },
+        {
+         "t": "If at the end of the round, before Bottle checks, a model in possession of the coordinates is within 1” of a battlefield edge, remove them from the battlefield; end the scenario."
+        },
+        {
+         "t": "If a model with the Coordinates Bottles while it is not within 1” of a battlefield edge, it drops the Coordinates."
+        }
+       ]
+      },
+      {
+       "h": "Scenario Action"
+      },
+      {
+       "ol": [
+        {
+         "t": "**Shakedown (Double), while engaged with the model holding the Coordinates:** Take the Coordinates token from the engaged enemy model that has it.",
+         "sub": [
+          {
+           "t": "Can be used as a **Free** action in addition to, but before, the **Fight (Free)** action when used after a **Charge (Double)** or **Engage (Single)** action. If both are used, this model gets -1A for the Fight."
+          },
+          {
+           "t": "Shakedown (Double) is not usable on the VIP."
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "h": "Scenario End and Winning"
+      },
+      {
+       "ol": [
+        {
+         "t": "The Scenario ends when a model with the Coordinates is within 1” of a Battlefield edge at the end of the round, checked before Bottle checks, or if only one Player's models remains on the Battlefield."
+        },
+        {
+         "t": "The Gang whose model extracts the coordinates is declared the winner."
+        },
+        {
+         "t": "If the battle ends due to only one Player having remaining models on the battlefield:",
+         "sub": [
+          {
+           "t": "If the VIP is on the Battlefield, the remaining gang bottles from the onslaught by the Aranthian party. The scenario ends in defeat for both Players."
+          },
+          {
+           "t": "If the VIP is no longer on the Battlefield, the Gang remaining on the Battlefield automatically extracts the Coordinates and is declared the winner."
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "h": "Scenario Rewards"
+      },
+      {
+       "ol": [
+        {
+         "t": "Normal N26 XP Rewards (can be gained for S.I. and OoA NPCs)."
+        },
+        {
+         "t": "Normal Battle Participation Rewards."
+        },
+        {
+         "t": "The VIP counts as a Leader/Champion/Brute for the purposes of XP."
+        },
+        {
+         "t": "The model who extracts the Coordinates gains +3XP."
+        },
+        {
+         "t": "All Gangs performing the Scenario gain +1 Reputation."
+        },
+        {
+         "t": "All Gangs receive 30 credits on at least one gang’s successful completion."
+        },
+        {
+         "t": "Any Gang who extracts the Coordinates gains +1 Reputation. This cannot be awarded on any attempt past the Players first."
+        }
+       ]
+      },
+      {
+       "h": "Workshop Mod and Tools"
+      },
+      {
+       "links": [
+        {
+         "u": "https://steamcommunity.com/sharedfiles/filedetails/?id=3854642294",
+         "t": "Workshop Mod",
+         "n": "The event's mod on Steam"
+        },
+        {
+         "u": "https://www.mundamanager.com/gang/7413bd2f-2eb0-4226-983a-2c405c0c6326",
+         "t": "Aranthian NPC Gang",
+         "n": "Their stats on Munda Manager"
+        }
+       ]
+      },
+      {
+       "ol": [
+        {
+         "t": "If using Ant’s Mundane Controller:",
+         "sub": [
+          {
+           "t": "Type !update in the chat for the controller."
+          },
+          {
+           "t": "Scribe both Gangs as normal. The sides don't matter."
+          },
+          {
+           "t": "Do not rotate the Deployment Zone."
+          },
+          {
+           "t": "Before the VIP has left the battlefield, Players will need to manually change the engage status while other Players models are “Friendly”."
+          }
+         ]
+        },
+        {
+         "t": "If not:",
+         "sub": [
+          {
+           "t": "Simply note the Deployment presented before removing the controller."
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "h": "Quickstart (Abridged) Rules"
+      },
+      {
+       "ol": [
+        {
+         "t": "2-Player. Face Off Deploy. Hybrid (3+3) Crew. Tactics & Side Jobs. Roll Off for Side selection and Deploy. Normal Priority."
+        },
+        {
+         "t": "Aranthians **activate at the end of the round** (random order):",
+         "sub": [
+          {
+           "t": "**Active:** Aimed Shot the closest model in Line of Sight."
+          },
+          {
+           "t": "**Suppressed:** Shoot the closest model in Line of Sight."
+          },
+          {
+           "t": "**Engaged:** Fight."
+          },
+          {
+           "t": "**Seriously Injured:** If within 1” of an enemy model, crawl outside if possible. If not, Tend Wounds."
+          }
+         ]
+        },
+        {
+         "t": "VIP **uses Plasma weapon until jammed**. If he **needs to Reload**, he **Reloads then shoots** or just **Reloads (Suppressed)**."
+        },
+        {
+         "t": "VIP uses **Overwatch the first available opportunity**, if so **does not activate again that round.**"
+        },
+        {
+         "t": "**All Players models are considered “Friendly” until the VIP is OoA.**"
+        },
+        {
+         "t": "The model that OoA the VIP picks up the Coordinates token."
+        },
+        {
+         "t": "S.I./OoA gives the token to the performing model if engaged. If not or there’s no performing model it is taken by the nearest non-S.I. model."
+        },
+        {
+         "t": "Models with the token consolidate half their Initiative (rounded up)."
+        },
+        {
+         "t": "**Shakedown** to steal the token."
+        },
+        {
+         "t": "If a model with the token is within 1” of Battlefield edge at the end of the round (checked before Bottle checks), or if only one Player has models in play, end the game."
+        },
+        {
+         "t": "If a model with the token Bottles while it is not within 1” of a Battlefield edge, it drops the token."
+        },
+        {
+         "t": "If VIP lives & only one Player has models on the Battlefield. The remaining Player bottles out. The scenario ends in defeat."
+        },
+        {
+         "t": "If the VIP has left the battlefield, the Player with the only models remaining, or whose model extracting the Coordinates wins."
+        }
+       ]
+      }
+     ]
     }
    ],
    "note": "The story, how events work, and what is coming",
