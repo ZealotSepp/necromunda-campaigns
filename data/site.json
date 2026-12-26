@@ -170,6 +170,7 @@
       "note": "The dead and the retired of this campaign.",
       "view": "memorial"
     },
+    { "label": "Battle Reports", "note": "Vox-tapes from the gangs who were there.", "view": "reports", "icon": "tape" },
     {
       "label": "Schedule",
       "note": "Every deadline, cycle and downtime, with dates.",

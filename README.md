@@ -7,6 +7,7 @@ A free fan site. Stats come from Munda Manager's public campaign feed.
 | `data/site.json` | Campaigns, dates, announcements, player time zones, menus. **You'll edit this one most.** |
 | `data/maps.json` | Where each territory sits on a campaign's map |
 | `data/rules.json` | The text of Campaign Rules, Narrative Events and the Tools Guide, plus the keyword list |
+| `data/reports.json` | The battle reports players have written |
 | `index.html` | The site's design and code |
 | `data/data.json` | A starter copy of the stats, shown only until live ones load |
 | `record.html`, `data/history.json` | The cycle recorder and the stats it has saved |
@@ -57,11 +58,20 @@ Rosters load on an active campaign's Gangs page, once the campaign's own numbers
 
 **Banner buttons.** While a campaign takes sign-ups, every page of it has two buttons at the top right of the banner. "Sign up" uses the same link as the Sign Up tile. "Gang Creation Rules" goes to the heading with that name in the campaign's own rules, so if the heading is renamed, change the name in `index.html` too, or the button is left out. Both go away when gang lists are due.
 
-**Memorial.** Lists everyone killed or retired, from the recordings in `data/history.json` and any newer rosters. It fills itself in. Its tile is on every campaign's main page, fourth, between Territories and Schedule, with the number of dead and retired, even when that is 0. The tile comes from `menu` in `data/site.json`. A ganger deleted before a recording was made can't be listed, only counted with `gone`. "By Cycle 3" means no earlier recording exists to say exactly when. Gangers are matched between recordings by id; where a recording has no ids, by name, type and numbers.
+**Memorial.** Lists everyone killed or retired, from the recordings in `data/history.json` and any newer rosters. It fills itself in. Its tile is on every campaign's main page, after Territories, with the number of dead and retired, even when that is 0. The tile comes from `menu` in `data/site.json`. A ganger deleted before a recording was made can't be listed, only counted with `gone`. "By Cycle 3" means no earlier recording exists to say exactly when. Gangers are matched between recordings by id; where a recording has no ids, by name, type and numbers.
 
 **Ganger links.** Pressing anywhere in a ganger's box on the Memorial opens their Munda Manager page. A gang's box on the Gangs page opens the gang's own page on this site. If the ganger's id isn't known, as in the Post-Rebellion Cycle 3 recording, it opens their gang's page instead. Munda Manager may ask visitors to sign in.
 
 **Gang pages.** Every gang has its own page, opened from its name on the Gangs, Battles, Territories and Memorial pages or from Tracked Gangs. It shows the gang's numbers, its gangers by type, the fallen, its battles and its territories, and it has its own address to share. The pages make themselves for every campaign with gangs on Munda Manager; there is nothing to set up. Ganger types come from Munda Manager. Pressing a ganger opens their Munda Manager page. The Fallen list is the same one the Memorial uses. "All Gangs" goes back to the Gangs page. The Fallen, Battles and Territories headings open the campaign's Memorial, Battles and Territories pages. At the foot is a vox-log of that gang's latest engagements and challenges, and any captives, 10 entries at most, on the gang's Munda Manager colour. Its text is black or white, whichever reads better.
+
+**Battle Reports.** Every battle is a vox-tape with a side for each gang, on a shelf by cycle, ordered by the date of the battle. The stories are in `data/reports.json`, under the campaign's `slug`. "Write report", on a gang's page or a blank side, opens the Google Form with the campaign, gang and battle filled in. Nothing goes on the site by itself: read the answer in the Form, then add it to `data/reports.json`:
+
+    { "date": "2026-12-17", "place": "Scrap Mine", "gang": "Smite Club", "title": "Bones",
+      "story": [ "First paragraph.", "Second paragraph." ] }
+
+`date` and `place` come from the form's Battle answer, exactly as written there. `gang` is the gang's name on Munda Manager; if a gang is renamed, change it here too. Leave out Discord names.
+
+A side stays "Blank" until the phase after the battle's cycle ends, and Downtime counts as a phase: Cycle 2 battles close when Cycle 3 ends, Cycle 3 battles when Downtime ends. Then it says "Record lost" and the button to write goes away. The last cycle stays open for one more cycle's length. This follows the Schedule by itself, `ends` included. A report added to the file later still shows.
 
 **Battles on phones.** Battles by Cycle shows one cycle at a time, picked from a list, the way Matchups shows one gang. It starts on the current cycle, or on the latest one played when no cycle is running.
 
