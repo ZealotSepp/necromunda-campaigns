@@ -27,6 +27,9 @@
          "t": "Standard 1000 rating start."
         },
         {
+         "t": "You may partake in multiple Campaigns, but must commit to at least one battle per cycle for each Campaign you are in."
+        },
+        {
          "t": "Gangs are encouraged to create a lore and background for their Gang and Individual Models. Incentives for doing so at Gang creation are as follows:",
          "sub": [
           {
@@ -34,6 +37,9 @@
           },
           {
            "t": "Model Backstories: +1XP to each model for their own backstories."
+          },
+          {
+           "t": "To earn this XP, backstories must be entered into Munda Manager. The Gang’s goes in the backstory section of its Notes tab, and each Ganger’s goes in the backstory section at the bottom of that Ganger’s page."
           }
          ]
         },

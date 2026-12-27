@@ -4,6 +4,7 @@
    {
     "when": "Cycle 1",
     "section": "event-1",
+    "icon": "coordinates",
     "facts": [
      [
       "Players",
@@ -52,6 +53,7 @@
    {
     "when": "Downtime",
     "section": "phantaclaws",
+    "icon": "sack",
     "lead": "A mutant tamed by Rogal Dorn, dropping loot as it goes. Take what you can carry.",
     "facts": [
      [

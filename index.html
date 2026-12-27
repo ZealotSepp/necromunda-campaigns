@@ -13,7 +13,7 @@
 <meta property="og:image:alt" content="An underhive city in pixel art, under the site's name">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="version" content="202612262214">
+<meta name="version" content="202612270110">
 <meta name="theme-color" content="#857a66">
 <link rel="manifest" href="manifest.json">
 <link rel="icon" type="image/png" href="images/icon-192.png">
@@ -93,9 +93,11 @@ a.file:hover .bd,a.file:hover .tab{background:var(--lift)}.file.on .tab{backgrou
 .redact{display:block;height:20px;margin:3px 0 9px;max-width:92%;background:repeating-linear-gradient(90deg,var(--line) 0 var(--w),transparent var(--w) calc(var(--w) + 9px))}
 .stamp{display:inline-block;padding:3px 9px;border:2px solid currentColor;font:700 14px/1.2 var(--mono);text-transform:uppercase;transform:rotate(-3deg);color:#7fc98a}.stamp.bad{color:#f08a7d}.stamp.tbd{color:var(--dim);border-style:dashed}
 .nows{display:grid;gap:8px}.now{display:grid;grid-template-columns:56px minmax(0,1fr) auto;align-items:center;gap:6px 16px;padding:13px 16px;border:1px solid var(--tile);box-shadow:inset 0 0 0 1px var(--tile);background:var(--panel);color:var(--ink);text-decoration:none}.now:hover{background:var(--lift)}.now svg{width:56px;height:56px;display:block}.now small{display:block;color:var(--dim);font-size:14px}.now h2{margin:2px 0;color:var(--link);font-size:22px}.now p{margin:0;color:var(--dim);font-size:15px}.now .op{padding:10px 14px;background:var(--field);font-weight:600;text-align:center;white-space:nowrap}
-.now.slim{padding:8px 14px;grid-template-columns:36px minmax(0,1fr) auto}.now.slim svg{width:36px;height:36px}.now.slim h2{font-size:18px}@container(max-width:560px){.now{grid-template-columns:44px minmax(0,1fr)}.now svg{width:44px;height:44px}.now .op{grid-column:1/-1}.now.slim{grid-template-columns:36px minmax(0,1fr)}.now.slim .op{display:none}}
-.evc{position:relative;z-index:1;display:grid;gap:6px}.evc a{display:grid;grid-template-columns:36px minmax(0,1fr) auto;align-items:center;gap:2px 12px;padding:9px 12px;border:1px solid var(--tile);background:var(--lift);color:var(--ink);text-decoration:none;transition:background .15s}.evc a:hover{background:var(--field)}.evc svg{display:block;width:36px;height:36px}.evc small{display:block;color:var(--dim);font-size:14px;line-height:1.35}.evc b{display:block;font:700 17px/1.3 var(--mono);letter-spacing:-.03em;color:var(--link);overflow-wrap:anywhere}.evc a:hover :is(small,b){color:var(--ink)}.evc .lf{text-align:right;white-space:nowrap}.evc .lf b{color:var(--ink)}
+.now.slim{padding:8px 14px;grid-template-columns:48px minmax(0,1fr) auto}.now.slim svg{width:36px;height:36px}.now.slim h2{font-size:18px}@container(max-width:560px){.now{grid-template-columns:48px minmax(0,1fr)}.now svg{width:44px;height:44px}.now .op{grid-column:1/-1}.now.slim{grid-template-columns:48px minmax(0,1fr)}.now.slim .op{display:none}}
+.evc{position:relative;z-index:1;display:grid;gap:6px}.evc a{display:grid;grid-template-columns:48px minmax(0,1fr) auto;align-items:center;gap:2px 12px;padding:9px 12px;border:1px solid var(--tile);background:var(--lift);color:var(--ink);text-decoration:none;transition:background .15s}.evc a:hover{background:var(--field)}.evc svg{display:block;width:36px;height:36px}.evc small{display:block;color:var(--dim);font-size:14px;line-height:1.35}.evc b{display:block;font:700 17px/1.3 var(--mono);letter-spacing:-.03em;color:var(--link);overflow-wrap:anywhere}.evc a:hover :is(small,b){color:var(--ink)}.evc .lf{text-align:right;white-space:nowrap}.evc .lf b{color:var(--ink)}
 .evc.two a{grid-template-columns:24px minmax(0,1fr) auto;padding:7px 12px}.evc.two svg{width:24px;height:24px}.evc.two small{display:none}.evc.two b{font-size:16px}.evc.two .lf :is(small,b){display:inline}@container(max-width:400px){.evc.two .lf small{display:none}}
+/* an event's own icon: whole pixels at every size */
+:is(.now,.now.slim,.file,.evc) svg.ei{width:48px;height:48px;justify-self:center;background:var(--tile)}.evc.two svg.ei{width:24px;height:24px}
 .facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:1px;margin:16px 0 0;background:var(--line);border:1px solid var(--line)}.facts>div{padding:9px 12px;background:var(--panel)}.facts dt{color:var(--dim);font-size:13px}.facts dd{margin:2px 0 0;font-weight:600;font-size:15px;line-height:1.4}
 .evq{list-style:none;margin:14px 0 0;padding:0;text-shadow:none}.evq li{position:relative;padding:9px 0 9px 24px;border-top:1px dashed var(--line);font:16px/1.55 var(--mono);letter-spacing:-.02em;color:var(--ink)}.evq li:first-child{border:0}.evq li::before{content:"-";position:absolute;left:6px;color:var(--dim)}.evq ol{list-style:none;margin:6px 0 0;padding:0}.evq ol li{padding:4px 0 4px 20px;border:0}.evq .here,.vxt .here{background:var(--lift)}
 .evs{margin-top:26px}.evs>h3{margin:0 0 10px;color:var(--link);font-size:22px}.roll{list-style:none;margin:0;padding:0;border:1px solid var(--line);background:var(--panel)}.roll li{display:grid;grid-template-columns:26px minmax(0,1fr) auto;gap:4px 12px;align-items:center;padding:10px 14px;border-top:1px solid var(--line)}.roll li:first-child{border:0}.roll svg{width:26px;height:26px;display:block}.roll small{color:var(--dim);font-size:14px;text-align:right}.roll .no svg{opacity:.28;filter:grayscale(1)}@container(max-width:460px){.roll small{grid-column:2/-1;text-align:left}}
@@ -289,7 +291,7 @@ h1,h2,h3,b,.jump{letter-spacing:-.045em;word-spacing:-.12em}h1{font-size:clamp(2
 @container(max-width:350px){.last span{font-size:13px;letter-spacing:-.05em;margin-right:5px}.last .m{width:22px;height:22px;font-size:12px}}
 @container(max-width:320px){.gp .low table{font-size:12.5px;letter-spacing:-.07em}.gp .low th{font-size:12px}.gp .low :is(th,td){padding-inline:4px}.gp .st{min-width:38px;padding-inline:4px;font-size:12px}.gs div{padding-inline:6px}.gs dt{font-size:12px}.gs dd{font-size:15px}.gk .n span{min-width:35px}}
 /* its own vox-log: the same screen, in the gang's colour */
-.gp .screen{margin:22px 0 0}
+.gp .screen{margin:22px 0 0}.tale p:not(.vh,.vf){max-width:82ch;margin:13px 0;color:var(--ink);font:16px/1.65 var(--mono);letter-spacing:-.02em;text-shadow:none;overflow-wrap:anywhere}
 /* All Gangs, the gang before, a list of every gang, the gang after */
 .gbar{display:grid;grid-template-columns:auto 48px minmax(0,1fr) 48px;gap:8px}.gbar .go{display:grid;place-items:center;white-space:nowrap}.gbar .jump{min-height:48px;font-size:17px}.gbar .step svg{width:24px;height:24px}
 @container(max-width:480px){.gbar{grid-template-columns:48px minmax(0,1fr) 48px}.gbar .go{grid-column:1/-1}}
@@ -397,13 +399,20 @@ async function refresh(c,now){ // now: the Update Rosters button was pressed
   if(!now&&k&&age(k)<keep()) return true;
   try{stats.campaigns[id]={fetched:new Date().toISOString(),data:await ask(`/api/campaigns/${encodeURIComponent(id)}/data`)};store('mm-'+id,stats.campaigns[id]);return true}catch{}
 }
+// A gang's backstory, from the Notes tab on Munda Manager. Players write it in a rich text box and it arrives as HTML, so only its words are kept, one entry per paragraph.
+const untag=h=>{const t=new DOMParser().parseFromString(h.replace(/<br\s*\/?>|<\/(p|div|li|h[1-6]|blockquote)>/gi,'$&\n'),'text/html').body;t.querySelectorAll('script,style').forEach(x=>x.remove());return t.textContent};
+function tale(d){
+  let o=[d,...Object.values(d)].find(x=>typeof x?.backstory==='string')?.backstory||'';
+  if(/&lt;\/?\w/.test(o)&&!/<\w/.test(o)) o=untag(o); // its tags came escaped
+  return untag(o).slice(0,2e4).split('\n').map(x=>x.trim()).filter(Boolean);
+}
 // One gang's roster, unless the one at hand is less than rosterHours (site.json) old. False when Munda Manager refuses or can't be reached.
 const STATE=['killed','retired','enslaved','captured','recovery','starved'];
 async function roster(id,now){
   const k=kept('mmg-'+id); if(k&&age(k)<=age(stats.gangs[id])) stats.gangs[id]=k;
   if(stats.gangs[id]?.fighters.every(f=>'cost' in f)&&age(stats.gangs[id])<(now?6e4:(Number(site.rosterHours)||.5)*36e5)) return true; // the button takes any but one from the last minute
   let d;try{d=await ask(`/api/gangs/${encodeURIComponent(id)}/data`)}catch(e){return e.message==='404'}
-  if(Array.isArray(d?.fighters)){stats.gangs[id]={fetched:new Date().toISOString(),fighters:d.fighters.map(f=>({id:f.id,name:f.name,type:f.type,subtypes:f.subtypes||[],cost:f.cost||0,xp:f.xp||0,kills:f.kills||0,vehicle:!!f.is_vehicle,is:STATE.filter(x=>f[x])}))};
+  if(Array.isArray(d?.fighters)){stats.gangs[id]={fetched:new Date().toISOString(),tale:tale(d),fighters:d.fighters.map(f=>({id:f.id,name:f.name,type:f.type,subtypes:f.subtypes||[],cost:f.cost||0,xp:f.xp||0,kills:f.kills||0,vehicle:!!f.is_vehicle,is:STATE.filter(x=>f[x])}))};
     store('mmg-'+id,stats.gangs[id])}
   return true;
 }
@@ -460,15 +469,16 @@ const link=(c,m)=>m.page?`href="#${esc(m.page)}"`:m.book?`href="#${c?c.slug+'-':
 const signup=c=>c.signup&&Date.now()<listsEnd(c); // the sign-up link goes when the list deadline passes
 const joinUrl=c=>typeof c.signup==='string'?c.signup:site.signup; // a campaign's own sign-up tab, or the shared sheet
 // The campaign's button: Sign up while lists are open, then Vox Channel. That one is greyed out until its Discord link is in "vox" in site.json.
-const hail=c=>over(c)?null:signup(c)?{label:'Sign Up',btn:'Sign up',note:'Claim a spot before gang lists are due.',url:joinUrl(c),icon:'signup',k:''}:
-  c.vox||c.signup?{label:'Vox Channel',btn:'Vox Channel',note:'This campaign’s channel on Discord.',url:c.vox,icon:'vox',k:c.vox?' vx':' vx off'}:null;
+const hail=c=>over(c)?null:signup(c)?{btn:'Sign up',url:joinUrl(c),k:''}:c.vox||c.signup?{btn:'Vox Channel',url:c.vox,k:c.vox?' vx':' vx off'}:null;
 const hailTag=(c,k)=>{const h=hail(c);return !h?'':h.url?`<a class="${k+h.k}" href="${esc(web(h.url))}" ${ext} aria-label="${h.btn}, ${esc(c.short||c.name)}">${h.btn}</a>`:`<span class="${k+h.k}" title="Channel not open yet">${h.btn}</span>`};
 const menu=c=>[...site.menu,...bks(c).map(b=>({label:b.label,note:b.note,book:b.slug,icon:b.icon})),
-  ...(hail(c)?.url?[hail(c)]:over(c)&&c.vox?[{label:'Vox Channel',note:'This campaign’s channel on Discord.',url:c.vox,icon:'vox'}]:[]),...(c.menu||[])];
+  ...(c.vox?[{label:'Vox Channel',note:'This campaign’s channel on Discord.',url:c.vox,icon:'vox'}]:[]),...(c.menu||[])]; // signing up has the banner above the tiles
 // 16x16 pixel icons, one row per slash: # dark, o light, x the page's colour, the rest are in "ink" below. A half-width row is mirrored. 24 rows make a full-tile icon at the same pixel size.
 const pic={
   seal:'......####....../....###RRR#...../...#RRRRRRRR##../..##RRRRRRRRR#../.#RRRRRRRRRRRR../.#RRRR####RRRR#./##RRRR####RRRRR#/#RRRRR####RRRRR#/#RRRRRR##RRRRRR#/#RRRRRR##RRRRR##/.#RRRR####RRRR#./..RRRRRRRRRRRR#./..#RRRRRRRRR##../..##RRRRRRRR#.../.....#RRR###..../......####......',
   unsealed:'......###......./....###R..#...../...#RRRR..RR##../..##RRR..RRRR#../.#RRRRR..RRRRR../.#RRRR##..RRRR#./##RRRR###..RRRR#/#RRRRR##..RRRRR#/#RRRRRR..RRRRRR#/#RRRRR..#RRRRR##/.#RRRR#..#RRRR#./..RRRRRR..RRRR#./..#RRRRR..RR##../..##RRR..RRR#.../.....#R..###..../......##........',
+  sack:'........###..###......../.......#WWW##WWW#......./.......#WWWwwWWW#......./.......#WWWwwWWW#......./........#RRRRRR#......../........#RRRRRR#......../.......##WWWWWW##......./.....##WWWWWWWWWW##...../....#WWWWWWWWWWWWWW#..../...#WWWWW##WW##WW##W#.../..#WWWWWWn#WWn#WWn#WW#../..#WWWWW#n#W#n#W#n#WW#../.#WWWWWWn#WWn#WWn#WWWW#./.#WWWWW#n#W#n#W#n#WWWW#./.#WWWWWn#WWn#WWn#WWWWW#./.#WWWW#n#W#n#W#n#WWWWW#./.#WWWWn#WWn#WWn#WWWWWW#./.#WWW#n#W#n#W#n#WWWWWW#./..#WW##WW##WW##WWWWWW#../..#ww##ww##ww##wwwwww#../...#wwwwwwwwwwwwwwww#.../....################..../......................../........................',
+  coordinates:'......................../...##################.../..#oooooooooooooooooo#../..#oooooooooooooooooo#../..#oooooooooooooooooo#../..#oooooooooRRoooRRoo#../..#ooooooooooRRoRRooo#../..#oooooooooooRRRoooo#../..#oooooooooooRRRoooo#../..#ooooooooooRRoRRooo#../..#oooooooooRRoooRRoo#../..#oooooooooooooooooo#../..#ooooooooxxoooooooo#../..#ooooooooxxoooooooo#../..#oooooooooooooooooo#../..#oooooxxooooooooooo#../..#oooooxxooooooooooo#../..#oooooooooooooooooo#../..#ooxxoooooooooooooo#../..#ooxxoooooooooooooo#../..#oooooooooooooooooo#../..#oooooooooooooooooo#../...##################.../........................',
   tape:'................/................/.##############./#oooooooooooooo#/#oxxxxxxxxxxxxo#/#oxxxxxxxxxxxxo#/#oooooooooooooo#/#oo##########oo#/#oo#x##oo##x#oo#/#oo#x##oo##x#oo#/#oo##########oo#/#oooooooooooooo#/#ooo#oooooo#ooo#/.##############./................/................',
   quill:'.............##./...........##oo#/..........#oooo#/.........#oxoo#./........#oxoo#../.......#oxooo#../......#oxooo#.../......#xooo#..../.....#xooo#...../.....#xo##....../....#x##......../....##........../...#............/..##..######..../.#............../................',
   memorial:'....########..../...#oooooooo#.../..#oooooooooo#../..#oooooooooo#../..#oo######oo#../..#oooooooooo#../..#ooo####ooo#../..#oooooooooo#../..#oo######oo#../..#oooooooooo#../..#oooooooooo#../..#oooooooooo#../..#oooooooooo#../.V#oooooooooo#V./VvV##########VvV/VVVVVVVVVVVVVVVV',
@@ -774,7 +784,8 @@ function sheetOf(c,g){
   ${part(to('memorial','Fallen'),gone.map(f=>one(f,(f.dead?'Dead':'Retired')+', '+f.type,[['XP',num(f.xp)],['OoA',num(f.kills)]])),' gone')}
   <div class="low"><div><h3>${to('battles','Battles')}<small>${log.length}</small></h3>${dueOf(c,r,g)?`<p class="due">${dueLine(dueOf(c,r,g))}</p>`:''}${log.length?`<table><thead><tr><th scope="col">Opponent</th><th scope="col">Fought over</th><th scope="col">Cycle</th><th scope="col">Result</th></tr></thead><tbody>${log.map(f=>{const w={W:'Won',L:'Lost',D:'Draw'}[result(f,g.id)];return `<tr><td>${foe(f)}${wrote(c,r,g,f)}</td><td>${esc(f.b.territory_name||'–')}</td><td>${f.b.cycle||'–'}</td><td><span class="st ${w}">${w}</span></td></tr>`}).join('')}</tbody></table>`:'<p class="nil">No battles yet</p>'}</div>
   <div><h3>${to('territories','Territories')}<small>${turf.length}</small></h3>${turf.length?`<ul class="held2">${turf.map(t=>`<li>${esc(t)}</li>`).join('')}</ul>`:'<p class="nil">No territories yet</p>'}</div></div>
-  ${news(c,g)}`;
+  ${news(c,g)}
+  ${k?.tale?.length?`<section class="screen tale" aria-label="${esc(g.name)} backstory" style="--c:${voxed(g.colour)}"><p class="vh">+++ BACKSTORY // ${esc(g.name.toUpperCase())} +++</p>${k.tale.map(p=>`<p>${esc(p)}</p>`).join('')}<p class="vf">+++ END OF FILE +++</p></section>`:''}`;
 }
 // The row at the top of a gang's page. Gangs go from A to Z, and the last one leads back to the first.
 function gangBar(c,r,g){
@@ -1246,6 +1257,8 @@ $('main').addEventListener('click',e=>{const s=e.target.closest('.deck [data-sid
 // An event can be read from the moment its text is in rules.json, and is open until its cycle ends. Its countdown and the "Event running" boxes wait for the campaign to start. Before that its file is sealed, and there is nothing of it on the site to find.
 let saga={};
 const waxy=k=>`<svg viewBox="0 0 16 16" shape-rendering="crispEdges" aria-hidden="true">${pixels(k)}</svg>`;
+// A released event's own icon, named by "icon" in events.json. Without one it gets the broken seal.
+const evIcon=e=>pic[e.icon]?`<svg class="ei" viewBox="0 0 24 24" shape-rendering="crispEdges" aria-hidden="true">${pixels(e.icon)}</svg>`:waxy('unsealed');
 const evBook=c=>bks(c).find(b=>b.slug==='narrative-events'), evList=b=>b&&saga.lists?.[b.id||b.slug], isEv=(b,x)=>!!evList(b)?.some(e=>e.section===x.slug);
 const evLeft=ms=>{const m=Math.max(1,Math.ceil(ms/6e4)),d=Math.floor(m/1440),h=Math.floor(m%1440/60);return d?`${d}d ${h}h`:h?`${h}h ${m%60}m`:`${m}m`};
 const evTime=e=>`<span data-left="${e.to}">${evLeft(e.to-Date.now())}</span>`; // kept up to date by the timer that runs the clock
@@ -1257,8 +1270,15 @@ function evs(c){
 }
 const evOn=c=>(evs(c)||[]).filter(e=>e.st==='on'&&!e.early).sort((a,b)=>a.to-b.to); // soonest to close first
 const stampOf=e=>e.r.won===true?'<span class="stamp">Complete</span>':e.r.won===false?'<span class="stamp bad">Failed</span>':e.r.outcome?'<span class="stamp">Closed</span>':'<span class="stamp tbd">Awaiting conclusion</span>';
-const evBanner=c=>{const l=evOn(c);return l.length?`<div class="nows">${l.map(e=>`<a class="now${l.length>1?' slim':''}" href="${e.at}">${waxy('unsealed')}<div><small>Event running${isFinite(e.to)?`, closes in ${evTime(e)}`:''}</small><h2>${esc(e.title)}</h2>${l.length>1||!e.lead?'':`<p>${esc(e.lead)}</p>`}</div><span class="op">Open the file</span></a>`).join('')}</div>`:''};
-const evCard=c=>{const l=evOn(c);return l.length?`<div class="evc${l.length>1?' two':''}">${l.map(e=>`<a href="${e.at}">${waxy('unsealed')}<span><small>Event running</small><b>${esc(e.title)}</b></span>${isFinite(e.to)?`<span class="lf"><small>Closes in </small><b>${evTime(e)}</b></span>`:''}</a>`).join('')}</div>`:''};
+const evBanner=c=>{const l=evOn(c);return l.length?`<div class="nows">${l.map(e=>`<a class="now${l.length>1?' slim':''}" href="${e.at}">${evIcon(e)}<div><small>Event running${isFinite(e.to)?`, closes in ${evTime(e)}`:''}</small><h2>${esc(e.title)}</h2>${l.length>1||!e.lead?'':`<p>${esc(e.lead)}</p>`}</div><span class="op">Open the file</span></a>`).join('')}</div>`:upBanner(c)};
+// Until Cycle 1 starts, the event banner's place holds the sign-up banner, then a countdown to Cycle 1 once lists are due. Same box, so the first event takes over without the page changing shape.
+function upBanner(c){
+  const from=phases(c)?.[0].from;if(!c.signup||!(Date.now()<from)) return '';
+  const now=(to,k,small,h,p,op)=>`<div class="nows"><a class="now" ${to}>${waxy(k)}<div><small>${small}</small><h2>${h}</h2><p>${p}</p></div><span class="op">${op}</span></a></div>`;
+  return signup(c)?now(`href="${esc(web(joinUrl(c)))}" ${ext}`,'signup',`Sign-ups open, closing in ${evTime({to:listsEnd(c)})}`,`Sign up for ${esc(c.short||c.name)}`,'Claim a spot before gang lists are due.','Sign up'):
+    now(`href="#${esc(c.slug)}-schedule"`,'schedule','Sign-ups closed',`Cycle 1 starts in ${evTime({to:from})}`,'Gang lists are in. See the dates for every cycle.','Open the schedule');
+}
+const evCard=c=>{const l=evOn(c);return l.length?`<div class="evc${l.length>1?' two':''}">${l.map(e=>`<a href="${e.at}">${evIcon(e)}<span><small>Event running</small><b>${esc(e.title)}</b></span>${isFinite(e.to)?`<span class="lf"><small>Closes in </small><b>${evTime(e)}</b></span>`:''}</a>`).join('')}</div>`:''};
 const evHow=b=>b.sections.filter(x=>!isEv(b,x)&&x.slug!=='schedule'&&!x.soon);
 const evTabs=(c,on)=>`<nav class="evtop" aria-label="Narrative Events">${[['','Event Files'],['-story','Story So Far'],...(evHow(evBook(c)).length?[['-how','How Events Work']]:[])].map(([k,t])=>`<a href="#${c.slug}-narrative-events${k}"${on===k?' aria-current="page"':''}>${t}</a>`).join('')}</nav>`;
 // Which page of the events to draw, or nothing when the plain rulebook page should be used
@@ -1270,7 +1290,7 @@ function evPage(c,bk,sec,rest){
 function evFiles(c,bk){
   const l=evs(c),t=Date.now();
   $('main').innerHTML=box('Narrative Events',(bk.blurb?`<p class="blurb${bk.blurbRed?' red':''}">${esc(bk.blurb)}</p>`:'')+evTabs(c,'')+finder(c.slug+'-narrative-events','Search '+bk.label,{bks:[bk],pre:c.slug+'-'},`<ol class="files${l.length<5?' few':''}">${l.map((e,i)=>{const shut=e.st==='shut';
-    const inn=`<span class="tab">${esc(e.when)}</span><span class="bd"><span>${e.title?`<span class="nm">${esc(e.title)}</span>`:`<span class="redact" style="--w:${46+(i+1)*9%40}px"></span><span class="sr">Sealed event.</span>`}<span class="ld">${esc(e.lead)}</span></span>${waxy(shut?'seal':'unsealed')}<span class="ft">${shut?e.from>t?`Seal breaks ${dated(e.from)}`:e.from===undefined?'Sealed':'Not issued yet':e.early?`Runs ${dated(e.from)} to ${dated(e.to)}`:e.st==='on'?isFinite(e.to)?`Open now, closes ${dated(e.to)}`:'Open now':stampOf(e)}</span></span>`;
+    const inn=`<span class="tab">${esc(e.when)}</span><span class="bd"><span>${e.title?`<span class="nm">${esc(e.title)}</span>`:`<span class="redact" style="--w:${46+(i+1)*9%40}px"></span><span class="sr">Sealed event.</span>`}<span class="ld">${esc(e.lead)}</span></span>${shut?waxy('seal'):evIcon(e)}<span class="ft">${shut?e.from>t?`Seal breaks ${dated(e.from)}`:e.from===undefined?'Sealed':'Not issued yet':e.early?`Runs ${dated(e.from)} to ${dated(e.to)}`:e.st==='on'?isFinite(e.to)?`Open now, closes ${dated(e.to)}`:'Open now':stampOf(e)}</span></span>`;
     return `<li${e.when==='Downtime'&&l.length>4?' class="wide"':''}>${shut?`<div class="file">${inn}</div>`:`<a class="file${e.st==='on'&&!e.early?' on':''}" href="${e.at}">${inn}</a>`}</li>`}).join('')}</ol>`));
 }
 let evtab={}; // the open side or rules page, and which event it belongs to
