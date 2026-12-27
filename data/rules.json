@@ -1025,16 +1025,13 @@
          "t": "The VIP counts as a Leader/Champion/Brute for the purposes of XP."
         },
         {
-         "t": "The model who extracts the Coordinates gains +3XP."
+         "t": "The model who extracts the Coordinates gains +2XP."
         },
         {
-         "t": "All Gangs performing the Scenario gain +1 Reputation."
+         "t": "All Gangs receive 10 credits and an Infra-Sight on at least one gang’s successful completion. If no gang extracts the Coordinates, neither is awarded."
         },
         {
-         "t": "All Gangs receive 30 credits on at least one gang’s successful completion. If no gang extracts the Coordinates, the 30 credits are not paid."
-        },
-        {
-         "t": "Any Gang who extracts the Coordinates gains +1 Reputation. This cannot be awarded on any attempt past the Player’s first."
+         "t": "Any Gang who extracts the Coordinates gains +15 credits. This cannot be awarded on any attempt past the Player’s first."
         }
        ]
       },
