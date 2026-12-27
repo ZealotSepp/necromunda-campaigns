@@ -13,7 +13,7 @@
 <meta property="og:image:alt" content="An underhive city in pixel art, under the site's name">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="version" content="202612270250">
+<meta name="version" content="202612270305">
 <meta name="theme-color" content="#857a66">
 <link rel="manifest" href="manifest.json">
 <link rel="icon" type="image/png" href="images/icon-192.png">
@@ -501,6 +501,7 @@ const pic={
   quill:'.............##./...........##oo#/..........#oooo#/.........#oxoo#./........#oxoo#../.......#oxooo#../......#oxooo#.../......#xooo#..../.....#xooo#...../.....#xo##....../....#x##......../....##........../...#............/..##..######..../.#............../................',
   memorial:'....########..../...#oooooooo#.../..#oooooooooo#../..#oooooooooo#../..#oo######oo#../..#oooooooooo#../..#ooo####ooo#../..#oooooooooo#../..#oo######oo#../..#oooooooooo#../..#oooooooooo#../..#oooooooooo#../..#oooooooooo#../.V#oooooooooo#V./VvV##########VvV/VVVVVVVVVVVVVVVV',
   retired:'..............#W/.............#W#/.......##...###./......#RR..#RR#./.......#######../........#RRR#.../.......#RRRRR#../......#RoRRRRR#./.....#RRRRRRoRR#/.....#RRRRRRRRr#/....##RoRRoRRRr#/...#W#RRRRRRRor#/..#W#.#RRoRRrr#./.#W#...#######../#W#............./W#..............',
+  dome:'e###eeeeeeeeeeeeee##eeee/e###eeeeeeeeeeeeee##eeee/e#n#eeeeeCCCCCCeee######/e###eeeCCCCCCCCCCe######/e###############CCCeee##/e###########dd####CCeen#/eeeCC#######dn##########/eeeC#####dd#dd##########/eeCC#####nd#dd#dd###CCee/eCC###dd#dd#dd#nd####CCe/eCC###nd#dd#dd#dd####CCe/eC####ddbbd#dbbdd#dd##Ce/###dd#ddnbbbdnbdbbnd####/###dbnbdbbbndbbdnbdd####/CC#dbbbdbbbbdbbdbbdd##CC/CCCCCCCCC#ococ#CCCCCCCCC/eeeeeeeee#ococ#eeeeeeeee/eeeeeeeee#ococ#eeeeeeeee/ee####n####c#c######eeee/ee########ococ######eeee/ee##eeeee#o#o##eee##eeee/ee##eeeee#ococ#eee###n##/ee##eeeee#ococ#eee######/eeVVeeeeevvvvvveeeeeeeee',
   hive:'........a..#............/........a.c#bb........../.......ccc###b........../....bbbcdc###bb........./....bbbcd#####bLb......./..c.bbdde#######bb....../..C.bbdde#####cbbB....../..c.ddddh###g#ehbb....../bbccddddh###g#ehbbaa..../bbccdddd########dcbba.../bcccdddh########dcbbccaa/bcccddd#########hecbccaa/eeccddd#######g#eeedccaa/eeehhoo###########eeecdd/eeehh###########i#hheeed/he####i#########i#qneeeh/heo###i##qnq####i######h/he######qnnnq###i######h/########################/WkWWWWWWWWkWWWWWWWWWWkWW/WkkkkkWWWWkWWkkkkWWkkkWw/wwkkkkkkkkkkkkkkkWkkkkkW/kkkkkokkkwkkkkgkkkkkkkww/kwwVvvVwwwwkwwwwVvvVwwww',
   gangs:'......................../..########....########../.##########..#qqqqqqqq#./.#oooooooo#.#qqqqqqoooq#/##oooooooo###qqqoooooqq#/#o##oooo##o##q##oooo##q#/#o##oooo##o##q##oooo##q#/##oooooooo###qooooooooq#/.#o######o#.#q#oooooo#q#/.####xx.....#qq#xxx#qqq#/..##xx..##########xx#qq#/..#x##.##########.##x#q#/...##..#oooooooo#..#####/#####.##oooooooo##.#####/......#o##oooo##o#....../......#o##oooo##o#....../......##oooooooo##....../.......#o######o#......./.......####xx####......./........##xxxx##......../........#x####x#......../.........######........./......############....../........................',
   battles:'##............##/#R#..........#R#/.#R#........#r#./..#r#......#o#../...#o#....#o#.../....#o#..#o#..../.....#o##o#...../......#oo#....../......#oo#....../.....#o##o#...../x...#o#..#o#...x/xx.#o#....#o#.xx/.xxo#......#oxx./..xx........xx../.##xx......xx##./##..x......x..##',
@@ -597,7 +598,7 @@ function joined(c){
 }
 function card(c){
   const r=read(c), t=toll(r), kind=[r?.type,c.zone&&c.zone+' Timezones'].filter(Boolean).join(', '), n=r?.gangs.length||0, top=n&&r.gangs.reduce((a,b)=>b.rating>a.rating?b:a), to=v=>`href="#${esc(c.slug)}-${v}"`;
-  return `<li${tint(c)}><div class="card"><div class="top">${icon('hive')}<div><h2><a class="main" href="#${esc(c.slug)}">${esc(r?.name||c.name)}</a></h2>${kind?`<p>${esc(kind)}</p>`:''}</div>${hailTag(c,'join')}</div>
+  return `<li${tint(c)}><div class="card"><div class="top">${icon(pic[c.scene]?c.scene:'hive')}<div><h2><a class="main" href="#${esc(c.slug)}">${esc(r?.name||c.name)}</a></h2>${kind?`<p>${esc(kind)}</p>`:''}</div>${hailTag(c,'join')}</div>
   ${c.about?`<p>${esc(c.about)}</p>`:''}${top?`<p>Top rated: ${esc(top.name)}, ${num(top.rating)}</p>`:''}<a class="tl" href="#${esc(c.slug)}-schedule" aria-label="${esc(c.short||c.name)} schedule">${cap(c)?joined(c):track(c)}</a>${evCard(c)}
   <div class="nums"><a ${to('gangs')}><span>Gangs</span><b>${num(n)}</b></a><a ${to('battles')}><span>Battles</span><b>${num(r?.battles)}</b></a><a ${to('territories')}><span>Territories held</span><b>${r?num(held(r)):0}${r?.lands.length?`<small>/${num(r.lands.length)}</small>`:""}</b></a>
   <a class="kd" ${to('gangs')}><span>Out of actions<b>${num(t.ooa)}</b></span><span>Deaths/Retired<b>${num(fallen(c))}</b></span>${n&&t.n<n?`<small>From ${t.n} of ${n} rosters</small>`:''}</a></div></div></li>`;
