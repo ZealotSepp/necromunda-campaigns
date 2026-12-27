@@ -13,7 +13,7 @@
 <meta property="og:image:alt" content="An underhive city in pixel art, under the site's name">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="version" content="202612270110">
+<meta name="version" content="202612270230">
 <meta name="theme-color" content="#857a66">
 <link rel="manifest" href="manifest.json">
 <link rel="icon" type="image/png" href="images/icon-192.png">
@@ -92,7 +92,7 @@ a.tape:hover{border-color:var(--tile);transform:translateY(-5px)}a.tape{transiti
 a.file:hover .bd,a.file:hover .tab{background:var(--lift)}.file.on .tab{background:var(--field);color:var(--ink);border-color:var(--tile)}.file.on .bd{border-color:var(--tile);box-shadow:inset 0 0 0 1px var(--tile)}.file.on .ft{color:var(--ink)}
 .redact{display:block;height:20px;margin:3px 0 9px;max-width:92%;background:repeating-linear-gradient(90deg,var(--line) 0 var(--w),transparent var(--w) calc(var(--w) + 9px))}
 .stamp{display:inline-block;padding:3px 9px;border:2px solid currentColor;font:700 14px/1.2 var(--mono);text-transform:uppercase;transform:rotate(-3deg);color:#7fc98a}.stamp.bad{color:#f08a7d}.stamp.tbd{color:var(--dim);border-style:dashed}
-.nows{display:grid;gap:8px}.now{display:grid;grid-template-columns:56px minmax(0,1fr) auto;align-items:center;gap:6px 16px;padding:13px 16px;border:1px solid var(--tile);box-shadow:inset 0 0 0 1px var(--tile);background:var(--panel);color:var(--ink);text-decoration:none}.now:hover{background:var(--lift)}.now svg{width:56px;height:56px;display:block}.now small{display:block;color:var(--dim);font-size:14px}.now h2{margin:2px 0;color:var(--link);font-size:22px}.now p{margin:0;color:var(--dim);font-size:15px}.now .op{padding:10px 14px;background:var(--field);font-weight:600;text-align:center;white-space:nowrap}
+.pips{display:inline-flex;gap:3px}.pips i{width:12px;height:12px;box-sizing:border-box;border:1px solid var(--tile)}.pips i.t{background:var(--tile)}.pl{display:flex;flex-wrap:wrap;align-items:center;gap:4px 12px;margin-top:4px;color:var(--ink);font-weight:600;font-size:15px}.zones .go.no{background:var(--field);color:var(--dim)}.nows{display:grid;gap:8px}.now{display:grid;grid-template-columns:56px minmax(0,1fr) auto;align-items:center;gap:6px 16px;padding:13px 16px;border:1px solid var(--tile);box-shadow:inset 0 0 0 1px var(--tile);background:var(--panel);color:var(--ink);text-decoration:none}.now:hover{background:var(--lift)}.now svg{width:56px;height:56px;display:block}.now small{display:block;color:var(--dim);font-size:14px}.now h2{margin:2px 0;color:var(--link);font-size:22px}.now p{margin:0;color:var(--dim);font-size:15px}.now .op{padding:10px 14px;background:var(--field);font-weight:600;text-align:center;white-space:nowrap}
 .now.slim{padding:8px 14px;grid-template-columns:48px minmax(0,1fr) auto}.now.slim svg{width:36px;height:36px}.now.slim h2{font-size:18px}@container(max-width:560px){.now{grid-template-columns:48px minmax(0,1fr)}.now svg{width:44px;height:44px}.now .op{grid-column:1/-1}.now.slim{grid-template-columns:48px minmax(0,1fr)}.now.slim .op{display:none}}
 .evc{position:relative;z-index:1;display:grid;gap:6px}.evc a{display:grid;grid-template-columns:48px minmax(0,1fr) auto;align-items:center;gap:2px 12px;padding:9px 12px;border:1px solid var(--tile);background:var(--lift);color:var(--ink);text-decoration:none;transition:background .15s}.evc a:hover{background:var(--field)}.evc svg{display:block;width:36px;height:36px}.evc small{display:block;color:var(--dim);font-size:14px;line-height:1.35}.evc b{display:block;font:700 17px/1.3 var(--mono);letter-spacing:-.03em;color:var(--link);overflow-wrap:anywhere}.evc a:hover :is(small,b){color:var(--ink)}.evc .lf{text-align:right;white-space:nowrap}.evc .lf b{color:var(--ink)}
 .evc.two a{grid-template-columns:24px minmax(0,1fr) auto;padding:7px 12px}.evc.two svg{width:24px;height:24px}.evc.two small{display:none}.evc.two b{font-size:16px}.evc.two .lf :is(small,b){display:inline}@container(max-width:400px){.evc.two .lf small{display:none}}
@@ -291,7 +291,7 @@ h1,h2,h3,b,.jump{letter-spacing:-.045em;word-spacing:-.12em}h1{font-size:clamp(2
 @container(max-width:350px){.last span{font-size:13px;letter-spacing:-.05em;margin-right:5px}.last .m{width:22px;height:22px;font-size:12px}}
 @container(max-width:320px){.gp .low table{font-size:12.5px;letter-spacing:-.07em}.gp .low th{font-size:12px}.gp .low :is(th,td){padding-inline:4px}.gp .st{min-width:38px;padding-inline:4px;font-size:12px}.gs div{padding-inline:6px}.gs dt{font-size:12px}.gs dd{font-size:15px}.gk .n span{min-width:35px}}
 /* its own vox-log: the same screen, in the gang's colour */
-.gp .screen{margin:22px 0 0}.tale p:not(.vh,.vf){max-width:82ch;margin:13px 0;color:var(--ink);font:16px/1.65 var(--mono);letter-spacing:-.02em;text-shadow:none;overflow-wrap:anywhere}
+.gp .screen{margin:22px 0 0}.tale p:not(.vh,.vf){margin:0 0 7px;color:var(--ink);font:15px/1.42 var(--mono);letter-spacing:-.045em;text-shadow:none;overflow-wrap:anywhere}.tale .tx{margin:10px 0 8px}.tale .tx:not(.open){max-height:128px;overflow:hidden}.tale .tx.cut:not(.open){-webkit-mask:linear-gradient(#000 70%,transparent);mask:linear-gradient(#000 70%,transparent)}.tale .tx:not(.cut)+button{display:none}.tale button{position:relative;z-index:1;min-height:44px;margin-bottom:10px;padding:4px 16px;border:1px solid var(--glow);background:#0006;color:var(--ink);font:600 14px var(--mono);letter-spacing:-.045em;cursor:pointer}.tale button:hover{background:#000}
 /* All Gangs, the gang before, a list of every gang, the gang after */
 .gbar{display:grid;grid-template-columns:auto 48px minmax(0,1fr) 48px;gap:8px}.gbar .go{display:grid;place-items:center;white-space:nowrap}.gbar .jump{min-height:48px;font-size:17px}.gbar .step svg{width:24px;height:24px}
 @container(max-width:480px){.gbar{grid-template-columns:48px minmax(0,1fr) 48px}.gbar .go{grid-column:1/-1}}
@@ -466,9 +466,27 @@ const sheet=(id,gang)=>`href="${MM}/${id?'fighter/'+encodeURIComponent(id):'gang
 const page=(c,id)=>`#${esc(c.slug)}-gang-${esc(id)}`;
 const named=(c,g)=>read(c)?.gangs.some(x=>x.id===g.id)?`<a class="gl" href="${page(c,g.id)}">${esc(g.name)}</a>`:esc(g.name);
 const link=(c,m)=>m.page?`href="#${esc(m.page)}"`:m.book?`href="#${c?c.slug+'-':''}${esc(m.book)}"`:m.view?`href="#${c.slug}-${m.view}"`:`href="${esc(web(m.url))}" ${ext}`;
-const signup=c=>c.signup&&Date.now()<listsEnd(c); // the sign-up link goes when the list deadline passes
+const early=c=>c.signup&&Date.now()<listsEnd(c); // until the list deadline passes
+// "cap" on a campaign in site.json limits its players. Everyone with a name in column A of its sign-up tab counts. The visitor's browser asks Google Sheets for that number only, never the names,
+// and keeps it for 5 minutes. If the sheet can't be read, a number from the last day still counts; without one, sign-ups stay open and no count shows.
+let counts=null;const SEATS=3e5;
+const cap=c=>{counts??=kept('signups')||{};const k=counts[c.slug];return early(c)&&c.cap&&k&&Date.now()-k.at<864e5?{n:Math.min(k.n,c.cap),of:c.cap,left:Math.max(0,c.cap-k.n)}:null};
+const full=c=>cap(c)?.left===0,signup=c=>early(c)&&!full(c); // the sign-up link goes when the list deadline passes, or while every place is taken
+const askedSheet={};
+async function seats(){ // true when a number changed
+  if(!navigator.onLine||document.hidden) return false;
+  const was=JSON.stringify(site.campaigns.map(cap));
+  await Promise.all(site.campaigns.map(async c=>{
+    const m=early(c)&&c.cap&&/\/spreadsheets\/d\/([\w-]+)\/.*[?&#]gid=(\d+)/.exec(joinUrl(c));if(!m||Date.now()-Math.max(askedSheet[c.slug]||0,counts?.[c.slug]?.at||0)<SEATS) return;
+    askedSheet[c.slug]=Date.now();
+    try{const q=await fetch(`https://docs.google.com/spreadsheets/d/${m[1]}/gviz/tq?tqx=out:csv&headers=0&gid=${m[2]}&range=A2:A&tq=${encodeURIComponent('select count(A)')}`,{credentials:'omit',signal:AbortSignal.timeout?.(15e3)});
+      const n=q.ok&&/^"count[^"]*"\s*(?:"?(\d+)"?)?\s*$/.exec(await q.text());if(n){counts[c.slug]={n:+(n[1]||0),at:Date.now()};store('signups',counts)}}catch{} // no names yet: only the heading comes back
+  }));
+  return was!==JSON.stringify(site.campaigns.map(cap));
+}
+const pips=k=>`<span class="pl"><span class="pips" aria-hidden="true">${Array.from({length:k.of},(_,i)=>`<i${i<k.n?' class="t"':''}></i>`).join('')}</span>${k.n} of ${k.of} signed up${k.left?`, ${k.left} left`:''}</span>`;
 const joinUrl=c=>typeof c.signup==='string'?c.signup:site.signup; // a campaign's own sign-up tab, or the shared sheet
-// The campaign's button: Sign up while lists are open, then Vox Channel. That one is greyed out until its Discord link is in "vox" in site.json.
+// The campaign's button: Sign up while lists are open and there is room, then Vox Channel. That one is greyed out until its Discord link is in "vox" in site.json.
 const hail=c=>over(c)?null:signup(c)?{btn:'Sign up',url:joinUrl(c),k:''}:c.vox||c.signup?{btn:'Vox Channel',url:c.vox,k:c.vox?' vx':' vx off'}:null;
 const hailTag=(c,k)=>{const h=hail(c);return !h?'':h.url?`<a class="${k+h.k}" href="${esc(web(h.url))}" ${ext} aria-label="${h.btn}, ${esc(c.short||c.name)}">${h.btn}</a>`:`<span class="${k+h.k}" title="Channel not open yet">${h.btn}</span>`};
 const menu=c=>[...site.menu,...bks(c).map(b=>({label:b.label,note:b.note,book:b.slug,icon:b.icon})),
@@ -572,10 +590,15 @@ function track(c){
   return `<div class="track"><div class="th"><b>${esc(status(c))}</b>${p?`<span>${D}/${p.length} cycles complete</span>`:''}</div>${p?`<ol style="--n:${p.length}" aria-hidden="true">${p.map(x=>{const on=t>=x.from&&t<x.to,f=t>=x.to?100:on?Math.max(6,Math.round((t-x.from)/(x.to-x.from)*100)):0;
     return `<li${on?' class="on"':''}><i style="--p:${f}%"></i><span class="s">${x.n?'C'+x.n:'DT'}</span><span class="l">${esc(x.name)}</span></li>`}).join('')}</ol>`:''}<p class="nx">${esc(next(c))}</p></div>`;
 }
+// While lists are open, the home card shows the places taken where the timeline goes.
+function joined(c){
+  const k=cap(c);
+  return `<div class="track"><div class="th"><b>${k.left?'Sign-ups open':'Sign-ups full'}</b><span>${k.n} of ${k.of} signed up</span></div><ol style="--n:${k.of}" aria-hidden="true">${Array.from({length:k.of},(_,i)=>`<li><i style="--p:${i<k.n?100:0}%"></i>${i+1}</li>`).join('')}</ol><p class="nx">${esc(next(c))}</p></div>`;
+}
 function card(c){
   const r=read(c), t=toll(r), kind=[r?.type,c.zone&&c.zone+' Timezones'].filter(Boolean).join(', '), n=r?.gangs.length||0, top=n&&r.gangs.reduce((a,b)=>b.rating>a.rating?b:a), to=v=>`href="#${esc(c.slug)}-${v}"`;
   return `<li${tint(c)}><div class="card"><div class="top">${icon('hive')}<div><h2><a class="main" href="#${esc(c.slug)}">${esc(r?.name||c.name)}</a></h2>${kind?`<p>${esc(kind)}</p>`:''}</div>${hailTag(c,'join')}</div>
-  ${c.about?`<p>${esc(c.about)}</p>`:''}${top?`<p>Top rated: ${esc(top.name)}, ${num(top.rating)}</p>`:''}<a class="tl" href="#${esc(c.slug)}-schedule" aria-label="${esc(c.short||c.name)} schedule">${track(c)}</a>${evCard(c)}
+  ${c.about?`<p>${esc(c.about)}</p>`:''}${top?`<p>Top rated: ${esc(top.name)}, ${num(top.rating)}</p>`:''}<a class="tl" href="#${esc(c.slug)}-schedule" aria-label="${esc(c.short||c.name)} schedule">${cap(c)?joined(c):track(c)}</a>${evCard(c)}
   <div class="nums"><a ${to('gangs')}><span>Gangs</span><b>${num(n)}</b></a><a ${to('battles')}><span>Battles</span><b>${num(r?.battles)}</b></a><a ${to('territories')}><span>Territories held</span><b>${r?num(held(r)):0}${r?.lands.length?`<small>/${num(r.lands.length)}</small>`:""}</b></a>
   <a class="kd" ${to('gangs')}><span>Out of actions<b>${num(t.ooa)}</b></span><span>Deaths/Retired<b>${num(fallen(c))}</b></span>${n&&t.n<n?`<small>From ${t.n} of ${n} rosters</small>`:''}</a></div></div></li>`;
 }
@@ -587,11 +610,11 @@ function home(){
 // [Words](https://…) in the Welcome text open another site, [Words](#page) another page of this one.
 const outlink=t=>String(t).split(/(\[[^\]]+\]\((?:#[\w-]+|https:\/\/[^)\s]+)\))/).map((x,i)=>{const m=i%2&&/^\[(.+)\]\((.+)\)$/.exec(x);return m?`<a href="${esc(m[2])}" ${m[2][0]==='#'?'':ext}>${esc(m[1])}</a>`:esc(x)}).join('');
 function welcome(){
-  const w=site.welcome, open=site.campaigns.filter(signup), zoned=open.filter(c=>c.zone&&c.zone!=='All'), names=open.map(c=>c.short||c.name);
+  const w=site.welcome, open=site.campaigns.filter(signup), soon=site.campaigns.filter(early), zoned=soon.filter(c=>c.zone&&c.zone!=='All'), names=open.map(c=>c.short||c.name);
   const app=matchMedia('(display-mode:standalone)').matches||navigator.standalone===true, get=!app&&w.install; // the installed app doesn't need telling how to install it
   const crew=names.length>2?names.slice(0,-1).join(', ')+', and '+names.at(-1):names.join(' and ');
   $('main').innerHTML='<div class="wel">'+box('New Here?',`<p class="lead">${esc(w.about)}</p>${w.how?.length?`<ul class="how">${w.how.map(t=>`<li>${outlink(t)}</li>`).join('')}</ul>`:''}<a class="go" href="${esc(web(w.discord))}" ${ext}>Join our Discord</a>`)+
-    (open.length?box('Open for sign-ups',`<p class="lead">${esc((w.hiring||'{campaigns}').replace('{campaigns}',crew))}<br>Gang lists due ${dated(listsEnd(open[0])-6e4)}.</p>${zoned.length?`<div class="zones">${zoned.map(c=>`<a class="go" style="--s:${esc(c.colour||site.colour)}" href="${esc(web(joinUrl(c)))}" ${ext}>Sign up (${esc(c.zone)})</a>`).join('')}</div>`:`<a class="go" href="${esc(web(site.signup))}" ${ext}>Sign up</a>`}`):'')+
+    (soon.length?box(open.length?'Open for sign-ups':'Sign-ups full',`<p class="lead">${open.length?esc((w.hiring||'{campaigns}').replace('{campaigns}',crew)):'Every place is taken.'}<br>Gang lists due ${dated(listsEnd(soon[0])-6e4)}.</p>${zoned.length?`<div class="zones">${zoned.map(c=>full(c)?`<span class="go no">Full (${esc(c.zone)}): ${cap(c).n}/${cap(c).of}</span>`:`<a class="go" style="--s:${esc(c.colour||site.colour)}" href="${esc(web(joinUrl(c)))}" ${ext}>Sign up (${esc(c.zone)})${cap(c)?`: ${cap(c).n}/${cap(c).of}`:''}</a>`).join('')}</div>`:`<a class="go" href="${esc(web(site.signup))}" ${ext}>Sign up</a>`}`):'')+
     box('Gameplay Trailer',`<div class="film"><iframe src="https://www.youtube-nocookie.com/embed/${encodeURIComponent(w.youtube)}" title="Gameplay trailer" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allow="encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe></div><p class="note"><a href="https://youtu.be/${encodeURIComponent(w.youtube)}" ${ext}>Watch on YouTube</a></p>`)+
     (get?box('Add It to Your Home Screen',`<p class="lead">${esc(get.line)}</p>${get.steps?.length?`<ul class="how">${get.steps.map(t=>`<li>${rich(t)}</li>`).join('')}</ul>`:''}`):'')+'</div>';
 }
@@ -747,7 +770,7 @@ let stood='';
 function restand(){ // a roster has arrived
   if(where_.duo){const b=$('cr'),h=b&&versus(where_.c,...where_.duo);if(b&&h!==stood){const at=b.contains(document.activeElement)&&document.activeElement.getAttribute('href');b.innerHTML=stood=h;if(at) b.querySelector(`a[href="${at}"]`)?.focus({preventScroll:true})}flag();return}
   if(where_.gid){const c=where_.c,g=read(c)?.gangs.find(g=>g.id===where_.gid),h=g&&sheetOf(c,g),b=$('gp');
-    if(b&&h&&h!==stood){const x=b.contains(document.activeElement)&&document.activeElement,to=x&&(x.id?'#'+x.id:`a[href="${x.getAttribute('href')}"]`);b.innerHTML=stood=h;if(to) b.querySelector(to)?.focus({preventScroll:true})}
+    if(b&&h&&h!==stood){const x=b.contains(document.activeElement)&&document.activeElement,to=x&&(x.id?'#'+x.id:`a[href="${x.getAttribute('href')}"]`);b.innerHTML=stood=h;tuck();if(to) b.querySelector(to)?.focus({preventScroll:true})}
     flag();return}
   const c=filled(),b=c&&document.querySelector('.stand tbody'),h=b&&stand(c,read(c));
   if(b&&h!==stood){const at=b.contains(document.activeElement)&&document.activeElement.getAttribute('href');b.innerHTML=stood=h;if(at) b.querySelector(`a[href="${at}"]`)?.focus({preventScroll:true})}
@@ -767,6 +790,10 @@ function gangs(c,r){
 // ---- A gang's own page: its numbers, gangers by type, battles and territories. The first type that fits a ganger is the one used.
 const TYPES=[['Leader and champions',f=>f.subtypes?.some(s=>s==='Leader'||s==='Champion')],['Vehicles',f=>f.vehicle],['Hangers-on',f=>f.subtypes?.includes('Hanger-on')],['Brutes and beasts',f=>f.subtypes?.some(s=>s==='Brute'||s==='Beast'||s==='Pet')],['Specialists',f=>f.subtypes?.includes('Specialist')],['Gangers and prospects',()=>true]];
 const ORDER=[0,4,5,3,2,1].map(i=>TYPES[i][0]);
+// A long backstory shows its first lines until "Read more" is pressed; one that fits has no button.
+let told='';
+function tuck(){const x=$('tx');if(x){x.classList.remove('open','cut');x.classList.toggle('cut',x.scrollHeight>x.clientHeight+2);x.classList.toggle('open',told===where_.gid)}}
+addEventListener('resize',tuck);document.fonts?.ready.then(tuck);
 function sheetOf(c,g){
   const k=stats.gangs[g.id],fs=k?.fighters,ooa=downs(fs),q=rates(g,ooa,k?.games),r=read(c),gone=lost(c).filter(f=>f.gid===g.id).sort((a,b)=>b.dead-a.dead||b.kills-a.kills||b.xp-a.xp);
   const log=r.fought.filter(f=>f.who.has(g.id)).sort((a,b)=>new Date(b.b.created_at)-new Date(a.b.created_at)),turf=r.lands.filter(t=>t.owning_gangs?.some(o=>o.id===g.id)).map(t=>t.name).sort((a,b)=>String(a).localeCompare(String(b)));
@@ -785,7 +812,7 @@ function sheetOf(c,g){
   <div class="low"><div><h3>${to('battles','Battles')}<small>${log.length}</small></h3>${dueOf(c,r,g)?`<p class="due">${dueLine(dueOf(c,r,g))}</p>`:''}${log.length?`<table><thead><tr><th scope="col">Opponent</th><th scope="col">Fought over</th><th scope="col">Cycle</th><th scope="col">Result</th></tr></thead><tbody>${log.map(f=>{const w={W:'Won',L:'Lost',D:'Draw'}[result(f,g.id)];return `<tr><td>${foe(f)}${wrote(c,r,g,f)}</td><td>${esc(f.b.territory_name||'–')}</td><td>${f.b.cycle||'–'}</td><td><span class="st ${w}">${w}</span></td></tr>`}).join('')}</tbody></table>`:'<p class="nil">No battles yet</p>'}</div>
   <div><h3>${to('territories','Territories')}<small>${turf.length}</small></h3>${turf.length?`<ul class="held2">${turf.map(t=>`<li>${esc(t)}</li>`).join('')}</ul>`:'<p class="nil">No territories yet</p>'}</div></div>
   ${news(c,g)}
-  ${k?.tale?.length?`<section class="screen tale" aria-label="${esc(g.name)} backstory" style="--c:${voxed(g.colour)}"><p class="vh">+++ BACKSTORY // ${esc(g.name.toUpperCase())} +++</p>${k.tale.map(p=>`<p>${esc(p)}</p>`).join('')}<p class="vf">+++ END OF FILE +++</p></section>`:''}`;
+  ${k?.tale?.length?`<section class="screen tale" aria-label="${esc(g.name)} backstory" style="--c:${voxed(g.colour)}"><p class="vh">+++ BACKSTORY // ${esc(g.name.toUpperCase())} +++</p><div class="tx${told===g.id?' open':''}" id="tx">${k.tale.map(p=>`<p>${esc(p)}</p>`).join('')}</div><button type="button" id="tm" aria-controls="tx" aria-expanded="${told===g.id}">${told===g.id?'Show less':'Read more'}</button><p class="vf">+++ END OF FILE +++</p></section>`:''}`;
 }
 // The row at the top of a gang's page. Gangs go from A to Z, and the last one leads back to the first.
 function gangBar(c,r,g){
@@ -795,7 +822,7 @@ function gangBar(c,r,g){
 }
 function gang(c,r,id){
   const g=r?.gangs.find(g=>g.id===id);
-  $('main').innerHTML=`<section class="box gp">${gangBar(c,r,g)}<div id="gp">${stood=g?sheetOf(c,g):'<div class="msg" style="margin-top:16px"><h2>Gang not found</h2><p>It may have left this campaign.</p></div>'}</div></section>`;
+  $('main').innerHTML=`<section class="box gp">${gangBar(c,r,g)}<div id="gp">${stood=g?sheetOf(c,g):'<div class="msg" style="margin-top:16px"><h2>Gang not found</h2><p>It may have left this campaign.</p></div>'}</div></section>`;tuck();
   fill();
 }
 $('main').addEventListener('click',e=>{if(!e.target.closest('#tr')) return;
@@ -1275,7 +1302,9 @@ const evBanner=c=>{const l=evOn(c);return l.length?`<div class="nows">${l.map(e=
 function upBanner(c){
   const from=phases(c)?.[0].from;if(!c.signup||!(Date.now()<from)) return '';
   const now=(to,k,small,h,p,op)=>`<div class="nows"><a class="now" ${to}>${waxy(k)}<div><small>${small}</small><h2>${h}</h2><p>${p}</p></div><span class="op">${op}</span></a></div>`;
-  return signup(c)?now(`href="${esc(web(joinUrl(c)))}" ${ext}`,'signup',`Sign-ups open, closing in ${evTime({to:listsEnd(c)})}`,`Sign up for ${esc(c.short||c.name)}`,'Claim a spot before gang lists are due.','Sign up'):
+  const k=cap(c),more=site.campaigns.filter(x=>x!==c&&signup(x)).map(x=>x.short||x.name);
+  if(full(c)) return now(more.length?'href="#welcome"':`href="#${esc(c.slug)}-schedule"`,'signup','Sign-ups full',`${esc(c.short||c.name)} is full`,`${more.length?`Places are still open in ${esc(list(more))}.`:'No places are open right now.'}${pips(k)}`,more.length?'See open shifts':'Open the schedule');
+  return signup(c)?now(`href="${esc(web(joinUrl(c)))}" ${ext}`,'signup',`Closes in ${evTime({to:listsEnd(c)})}`,`Sign up for ${esc(c.short||c.name)}`,k?pips(k):'Claim a spot before gang lists are due.','Sign up'):
     now(`href="#${esc(c.slug)}-schedule"`,'schedule','Sign-ups closed',`Cycle 1 starts in ${evTime({to:from})}`,'Gang lists are in. See the dates for every cycle.','Open the schedule');
 }
 const evCard=c=>{const l=evOn(c);return l.length?`<div class="evc${l.length>1?' two':''}">${l.map(e=>`<a href="${e.at}">${evIcon(e)}<span><small>Event running</small><b>${esc(e.title)}</b></span>${isFinite(e.to)?`<span class="lf"><small>Closes in </small><b>${evTime(e)}</b></span>`:''}</a>`).join('')}</div>`:''};
@@ -1342,8 +1371,8 @@ function side(c,r,h,bk,pre){
 let shown,last;
 const state=()=>{$('state').innerHTML=site.campaigns.filter(c=>!archived(c)).map(c=>`<li${tint(c)}><a class="at" href="#${esc(c.slug)}">${esc(zoneName(c))}</a><span><b>${esc(status(c))}</b>${hailTag(c,'su')}</span></li>`).join('');bar()};
 const bar=()=>document.documentElement.style.setProperty('--state',($('state').hidden?$('coming').hidden?-8:$('coming').offsetHeight:$('state').offsetHeight)+8+'px'); // phones: this row scrolls away, the menu stays
-let tick='';const beat=()=>site.campaigns.map(c=>status(c)+signup(c)+archived(c)+evOn(c).length).join(); // redraw when a phase, an event or the sign-up window ends
-setInterval(()=>{if(!site) return;if(shown){$('clock').textContent=clock(shown);coming(shown)}for(const x of document.querySelectorAll('[data-left]')) x.textContent=evLeft(x.dataset.left-Date.now());const b=beat();if(tick&&b!==tick&&document.activeElement?.id!=='q') draw();tick=b},1e4); // display only, no requests
+let tick='';const beat=()=>site.campaigns.map(c=>status(c)+signup(c)+cap(c)?.n+archived(c)+evOn(c).length).join(); // redraw when a phase, an event or the sign-up window ends
+setInterval(()=>{if(!site) return;if(shown){$('clock').textContent=clock(shown);coming(shown)}for(const x of document.querySelectorAll('[data-left]')) x.textContent=evLeft(x.dataset.left-Date.now());seats();const b=beat();if(tick&&b!==tick&&document.activeElement?.id!=='q') draw();tick=b},1e4); // display only; seats() asks the sign-up sheet at most every 5 minutes
 function draw(){
   let h=location.hash.slice(1);
   const lost=books.find(b=>!site.shared?.some(m=>m.book===b.slug)&&(h===b.slug||h.startsWith(b.slug+'-'))); // links from before the rules moved into campaigns
@@ -1359,8 +1388,8 @@ function draw(){
   document.documentElement.style.setProperty('--c',hue);
   document.querySelector('meta[name=theme-color]')?.setAttribute('content',hue);
   $('title').textContent=name||bk?.label||(wel?'Welcome':mem?'Memorial':rul?'N26 Rules':T);
-  const up=!!c&&!over(c)&&!!signup(c),jn=$('join'),mk=$('make'),how=up&&heading(c,'Gang Creation Rules');$('ups').hidden=!up;document.documentElement.classList.toggle('signing',up); // both go when sign-ups close
-  if(up){jn.href=web(joinUrl(c));jn.setAttribute('aria-label','Sign up, '+(c.short||c.name));mk.hidden=!how;if(how){mk.href=how.to;mk.dataset.go=how.u}}
+  const up=!!c&&!over(c)&&!!early(c),jn=$('join'),mk=$('make'),how=up&&heading(c,'Gang Creation Rules');$('ups').hidden=!up;document.documentElement.classList.toggle('signing',up); // both go when lists are due; Sign up also goes while every place is taken
+  if(up){jn.hidden=full(c);jn.href=web(joinUrl(c));jn.setAttribute('aria-label','Sign up, '+(c.short||c.name));mk.hidden=!how;if(how){mk.href=how.to;mk.dataset.go=how.u}}
   document.title=[sec?.title||(gid&&r?.gangs.find(g=>g.id===gid)?.name)||(cm&&([cm[1],cm[2]].map(i=>r?.gangs.find(g=>g.id===i)?.name).filter(Boolean).join(' vs ')||'Compare Gangs'))||(rn&&'Campaign Replay')||m?.label||(c&&bk?.label),name||bk?.label||(wel?'Welcome':mem?'Memorial':rul?'N26 Rules':''),T].filter(Boolean).join(' | ');
   const f=(c?[r]:site.campaigns.map(read)).filter(Boolean).map(x=>x.fetched).sort()[0];
   $('when').textContent=f&&!bk&&!wel&&!rul?' | Stats updated '+new Date(f).toLocaleString([], {dateStyle:'medium',timeStyle:'short'}):'';
@@ -1395,7 +1424,8 @@ document.addEventListener('click',e=>{
   setTimeout(()=>{removeEventListener('blur',left);document.removeEventListener('visibilitychange',seen);f.remove();if(!gone) window.open(l.href,'_blank','noopener')},1500);
 });
 for(const box of [$('main'),$('kwp'),$('ups')]) box.addEventListener('click',e=>{
-  const hit=e.target.closest('[data-go]'),wide=e.target.closest('[data-wide]');
+  const hit=e.target.closest('[data-go]'),wide=e.target.closest('[data-wide]'),tm=e.target.closest('#tm');
+  if(tm){told=told===where_.gid?'':where_.gid;tm.textContent=told?'Show less':'Read more';tm.setAttribute('aria-expanded',!!told);tuck();if(!told&&tm.getBoundingClientRect().top<0) tm.scrollIntoView({block:'center'});return}
   if(wide) asked[wide.dataset.wide]=asked[scope.key];
   if(!hit) return;
   goTo=hit.dataset.go;asked[hit.hash.slice(1)]='';
@@ -1463,7 +1493,7 @@ function leftAt(){try{const p=JSON.parse(sessionStorage.getItem('place'));sessio
     for(const c of site.campaigns){ // each campaign's latest recording, where its rosters are as new as those in data.json or newer
       const t=taped(c).sort((a,b)=>Date.parse(a.taken)-Date.parse(b.taken)).at(-1);
       if(t) for(const g of standings(t)) if(g.fighters&&Date.parse(t.taken)>=Date.parse(stats.gangs[g.id]?.fetched||0)) stats.gangs[g.id]={fetched:t.taken,fighters:g.fighters,games:t.battles?g.games:undefined}}
-    draw();land();
+    draw();land();seats().then(x=>{if(x&&document.activeElement?.id!=='q'){const y=scrollY;draw();scrollTo(0,y)}});
     const back=leftAt();if(back) scrollTo(0,back);const at=scrollY,on=location.hash;
     await Promise.all(site.campaigns.map(async c=>{if(await refresh(c)) ready.add(c.slug)}));
     for(const c of site.campaigns) for(const g of read(c)?.gangs||[]){const k=kept('mmg-'+g.id);if(k&&age(k)<=age(stats.gangs[g.id])) stats.gangs[g.id]=k} // rosters already on this device
