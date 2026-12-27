@@ -288,12 +288,12 @@
        }
       },
       {
-       "h": "Side objectives"
+       "h": "Side Jobs"
       },
       {
        "table": {
         "head": [
-         "Side objective",
+         "Side Job",
          "Reroll it when"
         ],
         "rows": [
@@ -317,7 +317,7 @@
        }
       },
       {
-       "note": "The above Scenario and Side Objective re-rolls are subject to change based on BOTH battle results and feedback."
+       "note": "The above Scenario and Side Job re-rolls are subject to change based on BOTH battle results and feedback."
       }
      ]
     },
@@ -361,6 +361,9 @@
         },
         {
          "t": "Chain Attack Action does not give another Fight action."
+        },
+        {
+         "t": "Gangers promoted to Champion provide a new Gang Tactic. Champions replacing a Leader do not."
         }
        ]
       }
@@ -527,7 +530,7 @@
          "t": "Berserk has no effect until Enabled. When activating a model with Berserk, the Player controlling the model may choose to Enable it. If they do, they gain the Frenzy condition until the end of the battle."
         },
         {
-         "t": "Wyrd powers manifested are automatically maintained that turn."
+         "t": "Wyrd powers manifested are automatically maintained that round."
         },
         {
          "t": "Wyrds that roll 12 on the advancement table may take Wyrd powers normally unavailable to them."
@@ -941,7 +944,7 @@
          "t": "The VIP only loses the Coordinates when it goes **Out of Action**. It keeps them while Seriously Injured."
         },
         {
-         "t": "Once the VIP is Out of Action, Other Player models are no longer considered “Friendly”. Extract the Coordinates, take the credit!"
+         "t": "Once the VIP is Out of Action, other Players’ models are no longer considered “Friendly”. Extract the Coordinates, take the credit!"
         },
         {
          "t": "If a Player’s model becomes Seriously Injured or Out of Action while holding the Coordinates token:",
@@ -1311,12 +1314,12 @@
        }
       },
       {
-       "h": "Side objectives"
+       "h": "Side Jobs"
       },
       {
        "table": {
         "head": [
-         "Side objective",
+         "Side Job",
          "Reroll it when"
         ],
         "rows": [
@@ -1340,7 +1343,7 @@
        }
       },
       {
-       "note": "The above Scenario and Side Objective re-rolls are subject to change based on BOTH battle results and feedback."
+       "note": "The above Scenario and Side Job re-rolls are subject to change based on BOTH battle results and feedback."
       }
      ]
     },
@@ -2087,7 +2090,7 @@
          "t": "Open your Gang’s [[Battles]] tab and click add tactics."
         },
         {
-         "t": "Roll two tactics for your Leader, and one for each champion added at gang creation."
+         "t": "Roll two tactics for your Leader, and one for each champion added at gang creation. Champions added later also give one each."
         }
        ]
       },
@@ -3109,6 +3112,7 @@
    "kind": "Weapon trait",
    "match": [
     "Light Weapon",
+    "Light weapon",
     "light weapon"
    ]
   },
@@ -3216,28 +3220,28 @@
   },
   {
    "term": "Spread Unrest",
-   "kind": "Side objective",
+   "kind": "Side Job",
    "match": [
     "Spread Unrest"
    ]
   },
   {
    "term": "Maiden, Mother, Matriarch",
-   "kind": "Side objective",
+   "kind": "Side Job",
    "match": [
     "Maiden, Mother, Matriarch"
    ]
   },
   {
    "term": "Hunt Together",
-   "kind": "Side objective",
+   "kind": "Side Job",
    "match": [
     "Hunt Together"
    ]
   },
   {
    "term": "Wreck the Place",
-   "kind": "Side objective",
+   "kind": "Side Job",
    "match": [
     "Wreck the Place"
    ]
@@ -3356,11 +3360,12 @@
    ]
   },
   {
-   "term": "Side Objectives",
+   "term": "Side Jobs",
    "kind": "Rule",
    "match": [
-    "Side Objectives",
-    "Side Objective"
+    "Side Jobs",
+    "Side Job",
+    "side job"
    ]
   },
   {
