@@ -30,6 +30,12 @@
          "t": "Standard 1000 rating start."
         },
         {
+         "t": "Any TTS models are legal, it is not WYSIWYG (What You See Is What You Get)."
+        },
+        {
+         "t": "Players are not restricted to unique factions."
+        },
+        {
          "t": "You may partake in multiple Campaigns, but must commit to at least one battle per cycle for each Campaign you are in."
         },
         {
@@ -827,6 +833,15 @@
        "h": "Scenario Setup"
       },
       {
+       "links": [
+        {
+         "u": "https://steamcommunity.com/sharedfiles/filedetails/?id=3854642294",
+         "t": "Workshop Mod (Table Setup)",
+         "n": "The event's mod on Steam"
+        }
+       ]
+      },
+      {
        "ol": [
         {
          "t": "**Players:** 2"
@@ -1018,15 +1033,10 @@
        ]
       },
       {
-       "h": "Workshop Mod and Tools"
+       "h": "Tools"
       },
       {
        "links": [
-        {
-         "u": "https://steamcommunity.com/sharedfiles/filedetails/?id=3854642294",
-         "t": "Workshop Mod",
-         "n": "The event's mod on Steam"
-        },
         {
          "u": "https://www.mundamanager.com/gang/7413bd2f-2eb0-4226-983a-2c405c0c6326",
          "t": "Aranthian NPC Gang",
