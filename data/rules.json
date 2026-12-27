@@ -224,6 +224,9 @@
          "t": "If Players back out of an accepted challenge, the territory at stake is immediately gained by the opposing Player (no rep gain). This penalty extends past the first challenge (due to Accepting)."
         },
         {
+         "t": "A first-round challenge counts as accepted when it is issued."
+        },
+        {
          "t": "Past the first challenge, this penalty doesn’t apply if a player backs out <24 hours after accepting it."
         }
        ]
@@ -328,7 +331,7 @@
          "t": "Placing Objectives: Unless specified by the objective (Burn Them Out), **Players may not place objectives inside of their own deployment zones**."
         },
         {
-         "t": "Controlling Objectives: **Objective XP can be earned even on contested objectives** (still +1XP for one friendly model per objective per round and +1XP per model per battle)."
+         "t": "Controlling Objectives: **Objective XP can be earned even on contested objectives**. Each objective gives +1XP to one friendly model per round. A model can earn this only once per battle."
         }
        ]
       }
@@ -1025,7 +1028,7 @@
          "t": "All Gangs performing the Scenario gain +1 Reputation."
         },
         {
-         "t": "All Gangs receive 30 credits on at least one gang’s successful completion."
+         "t": "All Gangs receive 30 credits on at least one gang’s successful completion. If no gang extracts the Coordinates, the 30 credits are not paid."
         },
         {
          "t": "Any Gang who extracts the Coordinates gains +1 Reputation. This cannot be awarded on any attempt past the Player’s first."
