@@ -2067,7 +2067,7 @@
          "t": "Make an account on Munda Manager (MM) and create a gang."
         },
         {
-         "t": "Send the Arbitrator your username and the gang you want to bring."
+         "t": "Add your Munda Manager username and your gang name to the sign up sheet. The Arbitrator will add you to the Campaign."
         },
         {
          "t": "When the notification appears at the top right of your account, accept it to join."
@@ -2102,6 +2102,9 @@
      "blocks": [
       {
        "p": "At the start of every cycle, the Arbitrator opens a challenge round with one open challenge per gang. You fill in yours. Who picks first, and what you can fight over, is in your campaign’s [Challenge Rules](#campaign-rules-challenges)."
+      },
+      {
+       "p": "For the first round of each cycle, wait until every gang above yours in the Munda Manager list has issued its challenge before you issue yours. After the first round, Challenges are freeform and can be issued at any time."
       },
       {
        "ol": [
