@@ -120,7 +120,7 @@ A side stays "Blank" until the phase after the battle's cycle ends, and Downtime
 
 **Number a list.** Lists in `data/rules.json` have no numbers. Add `"num": true` beside a list's `ol` to number it, for steps that must be done in order.
 
-**Add a keyword.** In `data/rules.json`, add a line to `keywords`: `{ "term": "Frenzy", "kind": "Condition", "match": ["Frenzy"] }`. `match` lists the exact spellings to mark.
+**Add a keyword.** In `data/rules.json`, add a line to `keywords`: `{ "term": "Frenzy", "kind": "Condition", "match": ["Frenzy"] }`. `match` lists the exact spellings to mark. `kind` is the label in the pop-up and can be left out. Story text (`lore`) never links keywords.
 
 **Extend a cycle.** Add an `ends` line under that campaign. Later cycles move with it.
 

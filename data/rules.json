@@ -803,7 +803,7 @@
        "lore": "The call has been answered, the crown's clandestine mission commences. Your Contact - whether within your House, Faction, or directly from the Crown - has dispatched your Gang to Dust Falls, a trade hub deep within the Underhive."
       },
       {
-       "lore": "Travelling through the Guilder’s Pit has not made the hivers weary, for they are hungry. A unique opportunity presents itself for your Gang to establish territory, and claim it for your Faction. Gutters Fall is well separated from the rest of the Hive, and the Aranthian stronghold here was, and still may be, firm."
+       "lore": "Travelling through the Guilder’s Pit has not made the hivers weary, for they are hungry. A unique opportunity presents itself for your Gang to establish territory, and claim it for your Faction. Dust Falls is well separated from the rest of the Hive, and the Aranthian stronghold here was, and still may be, firm."
       },
       {
        "lore": "Although you will strive for territory, you must not forget your task - find the remnants of the Aranthian rebellion, and crush it without mercy. Although you may be compelled to conquer territory, another Aranthian uprising would be devastating to the Crown. The future of Hive Primus lies in your hands."
@@ -853,7 +853,7 @@
          "t": "No Gang ability or Skill restrictions."
         },
         {
-         "t": "All Players models are considered “Friendly” at Scenario start."
+         "t": "All Players’ models are considered “Friendly” at Scenario start."
         }
        ]
       },
@@ -861,7 +861,7 @@
        "h": "Aranthian VIP and Guard"
       },
       {
-       "p": "Lord Helmawr’s mission to end the Aranthian upstarts is pivotal. Once the coordinates are secure, all bets are off. Be the one to deliver them and receive all the laurels. All Players models are considered “Friendly” until the VIP has left the Battlefield."
+       "p": "Lord Helmawr’s mission to end the Aranthian upstarts is pivotal. Once the coordinates are secure, all bets are off. Be the one to deliver them and receive all the laurels. All Players’ models are considered “Friendly” until the VIP has left the Battlefield."
       },
       {
        "ol": [
@@ -971,7 +971,7 @@
       {
        "ol": [
         {
-         "t": "The Scenario ends when a model with the Coordinates is within 1” of a Battlefield edge at the end of the round, checked before Bottle checks, or if only one Player's models remains on the Battlefield."
+         "t": "The Scenario ends when a model with the Coordinates is within 1” of a Battlefield edge at the end of the round, checked before Bottle checks, or if only one Player’s models remain on the Battlefield."
         },
         {
          "t": "The Gang whose model extracts the coordinates is declared the winner."
@@ -1013,7 +1013,7 @@
          "t": "All Gangs receive 30 credits on at least one gang’s successful completion."
         },
         {
-         "t": "Any Gang who extracts the Coordinates gains +1 Reputation. This cannot be awarded on any attempt past the Players first."
+         "t": "Any Gang who extracts the Coordinates gains +1 Reputation. This cannot be awarded on any attempt past the Player’s first."
         }
        ]
       },
@@ -1095,7 +1095,7 @@
          "t": "VIP uses **Overwatch the first available opportunity**, if so **does not activate again that round.**"
         },
         {
-         "t": "**All Players models are considered “Friendly” until the VIP is OoA.**"
+         "t": "**All Players’ models are considered “Friendly” until the VIP is OoA.**"
         },
         {
          "t": "The VIP only loses the Coordinates token when **OoA**, not when S.I. The model that OoA the VIP picks it up."
@@ -2964,7 +2964,6 @@
   },
   {
    "term": "Concussive",
-   "kind": "Condition",
    "match": [
     "Concussive"
    ]
@@ -3063,7 +3062,6 @@
   },
   {
    "term": "Chain Attack",
-   "kind": "Action",
    "match": [
     "Chain Attack"
    ]
@@ -3085,7 +3083,6 @@
   },
   {
    "term": "Hand Weapon",
-   "kind": "Weapon trait",
    "match": [
     "Hand Weapon",
     "Hand weapon"
@@ -3101,7 +3098,6 @@
   },
   {
    "term": "Meltas",
-   "kind": "Weapon trait",
    "match": [
     "Meltas",
     "Melta"
@@ -3382,7 +3378,6 @@
   },
   {
    "term": "Precision Shot",
-   "kind": "Rule",
    "match": [
     "Precision Shot"
    ]

@@ -13,7 +13,7 @@
 <meta property="og:image:alt" content="An underhive city in pixel art, under the site's name">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="version" content="202612270340">
+<meta name="version" content="202612270425">
 <meta name="theme-color" content="#857a66">
 <link rel="manifest" href="manifest.json">
 <link rel="icon" type="image/png" href="images/icon-192.png">
@@ -1000,13 +1000,14 @@ const inside=(t,to)=>{const k=to.slice(1),mine=b=>k===b.slug||k.startsWith(b.slu
   const c=whose(c=>bks(c).some(b=>k===b.slug||b.sections.some(x=>k===b.slug+'-'+x.slug)));return c?`<a href="#${c.slug}-${k}">${esc(t)}${shown===c?'':` (${esc(c.short||c.name)})`}</a>`:esc(t)};
 const rich=t=>String(t).split(/(\[\[.+?\]\]|\[[^\]]+\]\((?:#[\w-]+|https:\/\/[^)\s]+)\))/).map((x,i)=>{if(!(i%2)) return prose(x);const l=/^\[([^\[\]]+)\]\((#[\w-]+|https:\/\/[^)\s]+)\)$/.exec(x);return l?l[2][0]==='#'?inside(l[1],l[2]):`<a href="${esc(l[2])}" ${ext}>${esc(l[1])}</a>`:press(x.slice(2,-2))}).join('').replace(/\*\*(.+?)\*\*/g,'<b>$1</b>')
   .replace(/([(“‘]*)(<button type="button" class="kw"[^>]*>[^<]*<\/button>|<span class="ui">(?:<svg.*?<\/svg>)?[^<]*<\/span>)([.,;:!?)\]”’"'%…]*)/g,(m,a,k,z)=>a||z?`<span class="nb">${m}</span>`:m); // punctuation stays on the line of its keyword or button
+const story=t=>{const k=kwRe;kwRe=null;const h=rich(t);kwRe=k;return h}; // story text (lore) never links keywords
 const sub=a=>a?'<ol>'+a.map(i=>`<li>${rich(i.t)}${sub(i.sub)}</li>`).join('')+'</ol>':'';
 const fresh=f=>{seen=new Set();return f()};
 const block=(b,i)=>b.discord?`<p><a class="go" href="${esc(web(site.welcome.discord))}" ${ext}>${esc(b.discord)}</a></p>`:b.verse?`<details class="verse" data-u="${i}"><summary>${esc(b.title)}</summary><p class="lore">${b.verse.map(esc).join('<br>')}</p></details>`:b.screens?`<div class="scrs" data-u="${i}">${b.screens.map(screen).join('')}</div>`:b.h?`<h3 data-u="h${i}">${esc(b.h)}</h3>`:b.links?`<div class="links">${b.links.map(l=>`<a href="${esc(web(l.u))}" ${ext}>${esc(l.t)}<small>${esc(l.n)}</small></a>`).join('')}</div>`:
   b.dos?`<div class="dos">${[['do','Do',b.dos],['dont','Don’t',b.donts]].map(([k,t,l])=>`<div class="${k}"><h4>${t}</h4><ul>${l.map((x,j)=>fresh(()=>`<li data-u="${i}-${k}${j}"><span>${rich(x)}</span></li>`)).join('')}</ul></div>`).join('')}</div>`:
   b.ol?`<ol class="rules${b.num?' num':''}"${b.start?` style="counter-reset:t ${b.start-1}"`:''}>`+b.ol.map((o,j)=>fresh(()=>`<li data-u="${i}-${j}"><div>${rich(o.t)}${sub(o.sub)}</div></li>`)).join('')+'</ol>':
   b.table?`<table${b.table.tight?' class="tight"':''}><thead><tr>${b.table.head.map(h=>`<th scope="col">${esc(h)}</th>`).join('')}</tr></thead><tbody>${b.table.rows.map((w,j)=>fresh(()=>`<tr data-u="${i}-${j}">${w.map((x,k)=>`<td data-l="${esc(b.table.head[k])}">${rich(x)}</td>`).join('')}</tr>`)).join('')}</tbody></table>`:
-  fresh(()=>b.lore?`<p class="lore" data-u="${i}">${rich(b.lore)}</p>`:b.warn?`<p class="aside warn" data-u="${i}"><b>${esc(b.label||'Careful')}</b>${rich(b.warn)}</p>`:`<p${b.note?' class="aside"':''} data-u="${i}">${rich(b.note||b.p||'')}</p>`);
+  fresh(()=>b.lore?`<p class="lore" data-u="${i}">${story(b.lore)}</p>`:b.warn?`<p class="aside warn" data-u="${i}"><b>${esc(b.label||'Careful')}</b>${rich(b.warn)}</p>`:`<p${b.note?' class="aside"':''} data-u="${i}">${rich(b.note||b.p||'')}</p>`);
 // ---- Rules search. One result per rule, paragraph or table row; every word typed must match.
 const RAW='https://www.necroraw.com.ru/search/?q=';
 const plain=t=>String(t).replace(/\*\*/g,'').replace(/\[([^\[\]]+)\]\((?:#[\w-]+|https:\/\/[^)\s]+)\)/g,'$1').replace(/\[\[(?:(?:edit|swords|book|dots):)?(.+?)\]\]/g,'$1'), fold=t=>t.toLowerCase().replace(/[‘’]/g,"'").replace(/[“”]/g,'"');
@@ -1022,7 +1023,7 @@ function units(sec){
     else if(b.links) b.links.forEach(l=>out.push({u:'',head,lines:[l.t]}));
     else if(b.discord) return;
     else if(b.verse) out.push({u:''+i,head:b.title,lines:b.verse});
-    else out.push({u:''+i,head,lines:[plain(b.p||b.note||b.warn||b.lore||'')]});
+    else out.push({u:''+i,head,lore:!!b.lore,lines:[plain(b.p||b.note||b.warn||b.lore||'')]});
   });
   return out;
 }
@@ -1092,6 +1093,7 @@ function mentions(i){
   const k=words_[i], re=new RegExp('\\b('+k.match.map(w=>w.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')).join('|')+')\\b'), out=[];
   const home=where_.c&&bks(where_.c).length?where_.c:whose(c=>bks(c).length), shared=books.filter(b=>site.shared?.some(m=>m.book===b.slug));
   for(const [b,pre] of [...(home?bks(home).map(b=>[b,home.slug+'-']):[]),...shared.map(b=>[b,''])]) for(const x of b.sections) for(const u of units(x)){
+    if(u.lore) continue;
     if(x===where_.sec&&u.u===kwAt?.closest('[data-u]')?.dataset.u) continue;
     const l=u.lines.find(l=>re.test(l)); if(l) out.push({to:`#${pre}${b.slug}-${x.slug}`,u:u.u,at:`${b.label}: ${x.title}${u.no?`, step ${u.no}`:''}`,l,re});
   }
@@ -1101,7 +1103,7 @@ const clip=(l,re)=>{const m=re.exec(l),a=Math.max(0,m.index-50),b=Math.min(l.len
 function kwOpen(e){
   if(kwAt===e&&!$('kwp').hidden) return;
   kwShut();kwAt=e;const k=words_[e.dataset.kw],m=mentions(+e.dataset.kw),p=$('kwp');
-  p.innerHTML=`<h3>${esc(k.term)}</h3><p>${esc(k.kind)}. ${m.length?`Also comes up in ${count(m.length,'place')}:`:'Not mentioned anywhere else on this site.'}</p>${m.map(x=>`<a class="hit" href="${x.to}" data-go="${x.u}"><em>${esc(x.at)}</em>${clip(x.l,x.re)}</a>`).join('')}<a class="rawk" href="${RAW+encodeURIComponent(k.term)}" ${ext}>Look up in RAW</a>`;
+  p.innerHTML=`<h3>${esc(k.term)}</h3><p>${k.kind?esc(k.kind)+'. ':''}${m.length?`Also comes up in ${count(m.length,'place')}:`:'Not mentioned anywhere else on this site.'}</p>${m.map(x=>`<a class="hit" href="${x.to}" data-go="${x.u}"><em>${esc(x.at)}</em>${clip(x.l,x.re)}</a>`).join('')}<a class="rawk" href="${RAW+encodeURIComponent(k.term)}" ${ext}>Look up in RAW</a>`;
   p.hidden=false;p.scrollTop=0;e.setAttribute('aria-expanded','true');
   const b=e.getClientRects()[0],w=p.offsetWidth,h=p.offsetHeight,up=b.bottom+h+12>innerHeight&&b.top-h-8>60;
   p.style.left=Math.max(12,Math.min(b.left,document.documentElement.clientWidth-w-12))+scrollX+'px';p.style.top=(up?b.top-h-6:b.bottom+6)+scrollY+'px';
