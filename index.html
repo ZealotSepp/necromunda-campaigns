@@ -13,7 +13,7 @@
 <meta property="og:image:alt" content="An underhive city in pixel art, under the site's name">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="version" content="202612281215">
+<meta name="version" content="202612281451">
 <meta name="theme-color" content="#857a66">
 <link rel="manifest" href="manifest.json">
 <link rel="icon" type="image/png" href="images/icon-192.png">
@@ -1405,6 +1405,7 @@ function draw(){
   kwShut();where_={c,sec,view:m?.view,gid,duo:cm&&[cm[1]||(half?'':r?.gangs.find(g=>tracks(c,g.id))?.id)||'',cm[2]||half]};if(!cm) half='';shown=c;if(c){last=c;try{sessionStorage.setItem('last',c.slug)}catch{}}else if(!last) try{last=site.campaigns.find(x=>x.slug===sessionStorage.getItem('last'))}catch{}
   side(c,r,gid?pre+'gangs':cm?pre+'battles':rn?pre+'territories':m?.view==='reports'?pre+'reports':h,bk,pre); rn?rerun(c,r):cm?compared(c,r,where_.duo):gid?gang(c,r,gid):ev?ev(r):bk?book(bk,sec,pre):c?(m?views[m.view](c,r):hub(c,r)):wel?welcome():mem?memorial():rul?sources():home();
   if(c||bk||wel||mem||rul) $('main').insertAdjacentHTML('beforeend','<p class="homeward"><a class="go" href="#campaigns">Return Home</a></p>'); // every page but home ends with this
+  at_=c?pre+(gid||rn?rest:cm?'compare':m?m.view:ev?rest:bk?bk.slug+(sec?'-'+sec.slug:''):''):bk?bk.slug+(sec?'-'+sec.slug:''):wel||mem||rul?h:'';at_=at_.replace(/-$/,''); // the page's name for the visitor counter
   flag(); find(); if(typing&&$('q')){$('q').focus({preventScroll:true});$('q').setSelectionRange(...typing)}
 }
 $('main').addEventListener('click',e=>{const s=e.target.closest('a.step');if(s){const k=s.classList.contains('fwd')?'fwd':'back';setTimeout(()=>($('main').querySelector('a.step.'+k)||$('jump'))?.focus({preventScroll:true}),60)}});
@@ -1451,7 +1452,7 @@ $('open').addEventListener('click',()=>menuOpen(!document.documentElement.classL
 $('side').addEventListener('click',e=>{if(e.target.closest('a')) menuOpen(false)});
 addEventListener('keydown',e=>{if(e.key==='Escape') menuOpen(false)});
 matchMedia('(max-width:640px)').addEventListener('change',()=>{menuOpen(false);if(site) bar()});
-addEventListener('hashchange',()=>{if(site){draw();land()}});
+addEventListener('hashchange',()=>{if(site){draw();land();visit()}});
 const text=f=>fetch(f,{cache:'no-cache'}).then(r=>{if(!r.ok) throw new Error(f);return r.text()});
 // ---- New versions of the site itself. Each release carries a higher number in <meta name="version"> and in sw.js.
 // When GitHub has a higher one, the phone's saved copy is replaced and the page reloads once to show it, at the same spot.
@@ -1499,7 +1500,7 @@ function leftAt(){try{const p=JSON.parse(sessionStorage.getItem('place'));sessio
     for(const c of site.campaigns){ // each campaign's latest recording, where its rosters are as new as those in data.json or newer
       const t=taped(c).sort((a,b)=>Date.parse(a.taken)-Date.parse(b.taken)).at(-1);
       if(t) for(const g of standings(t)) if(g.fighters&&Date.parse(t.taken)>=Date.parse(stats.gangs[g.id]?.fetched||0)) stats.gangs[g.id]={fetched:t.taken,fighters:g.fighters,games:t.battles?g.games:undefined}}
-    draw();land();seats().then(x=>{if(x&&document.activeElement?.id!=='q'){const y=scrollY;draw();scrollTo(0,y)}});
+    draw();land();counter();seats().then(x=>{if(x&&document.activeElement?.id!=='q'){const y=scrollY;draw();scrollTo(0,y)}});
     const back=leftAt();if(back) scrollTo(0,back);const at=scrollY,on=location.hash;
     await Promise.all(site.campaigns.map(async c=>{if(await refresh(c)) ready.add(c.slug)}));
     for(const c of site.campaigns) for(const g of read(c)?.gangs||[]){const k=kept('mmg-'+g.id);if(k&&age(k)<=age(stats.gangs[g.id])) stats.gangs[g.id]=k} // rosters already on this device
@@ -1507,6 +1508,20 @@ function leftAt(){try{const p=JSON.parse(sessionStorage.getItem('place'));sessio
     draw();if(scrollY!==to) scrollTo(0,to); // drawing again can move the page
   }catch(e){console.error(e);$('main').innerHTML=box('Campaigns','<div class="msg"><h2>The campaigns did not load</h2><p>Reload the page to try again.</p></div>')}
 })();
+// ---- Visitor counter: GoatCounter, no cookies. "counter" in data/site.json is the site's GoatCounter address; without it nothing is counted.
+// Only the live site counts, never a copy on a computer. If the script is blocked or offline, the site carries on without it.
+let at_='',counted;
+function visit(){ // one page view for each page opened, not for each redraw
+  if(!window.goatcounter?.count||at_===counted) return;
+  counted=at_;try{goatcounter.count({path:'/'+at_,title:document.title})}catch{}
+}
+function counter(){
+  if(!site.counter||location.hostname!=='zealotsepp.github.io') return;
+  window.goatcounter={no_onload:true,no_events:true};
+  const s=document.createElement('script');s.src='https://gc.zgo.at/count.v5.js';s.crossOrigin='anonymous';
+  s.integrity='sha384-atnOLvQb9t+jTSipvd75X2yginT4PjVbqDdlJAmxMm+wYElFmeR6EmLP5bYeoRVQ'; // refuses the file if it is ever changed
+  s.dataset.goatcounter=site.counter+'/count';s.onload=visit;document.head.append(s);
+}
 // Installable app with offline pages. Hosts that don't allow this just carry on as a normal website.
 try{navigator.serviceWorker?.register('sw.js').catch(()=>{})}catch{}
 }

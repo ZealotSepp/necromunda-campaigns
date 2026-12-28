@@ -132,6 +132,8 @@ A side stays "Blank" until the phase after the battle's cycle ends, and Downtime
 
 **Link or add a campaign.** `mundamanagerId` is the last part of the campaign's Munda Manager address, in quotes. To add another campaign, copy a whole `{ ... }` block, put a comma between the blocks, and give it its own `slug` (lowercase, no spaces) and `colour`.
 
+**Visitor counter.** `counter` in `data/site.json` is the site's GoatCounter address, where the visits show up. It uses no cookies and counts each page separately, so `/vigil` is Vigil's main page and `/vigil-gangs` its Gangs page. All of a campaign's gang comparisons count as one page, and so do its battle reports. Only the live site counts. To leave your own visits out, open the site once with `#toggle-goatcounter` at the end of its address on each device and reload; doing it again turns counting back on. Delete the `counter` line to stop counting.
+
 **Post an announcement.** Leave out `campaign` to show it everywhere.
 
     "news": [

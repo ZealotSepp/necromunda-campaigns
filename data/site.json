@@ -1,5 +1,6 @@
 {
   "title": "TTS Underhive Campaigns",
+  "counter": "https://zealotsepp.goatcounter.com",
   "refreshMinutes": 30,
   "rosterHours": 0.5,
   "colour": "#857a66",
