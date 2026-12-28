@@ -13,7 +13,7 @@
 <meta property="og:image:alt" content="An underhive city in pixel art, under the site's name">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="version" content="202612270625">
+<meta name="version" content="202612281145">
 <meta name="theme-color" content="#857a66">
 <link rel="manifest" href="manifest.json">
 <link rel="icon" type="image/png" href="images/icon-192.png">
@@ -291,7 +291,8 @@ h1,h2,h3,b,.jump{letter-spacing:-.045em;word-spacing:-.12em}h1{font-size:clamp(2
 @container(max-width:350px){.last span{font-size:13px;letter-spacing:-.05em;margin-right:5px}.last .m{width:22px;height:22px;font-size:12px}}
 @container(max-width:320px){.gp .low table{font-size:12.5px;letter-spacing:-.07em}.gp .low th{font-size:12px}.gp .low :is(th,td){padding-inline:4px}.gp .st{min-width:38px;padding-inline:4px;font-size:12px}.gs div{padding-inline:6px}.gs dt{font-size:12px}.gs dd{font-size:15px}.gk .n span{min-width:35px}}
 /* its own vox-log: the same screen, in the gang's colour */
-.gp .screen{margin:22px 0 0}.tale p:not(.vh,.vf){margin:0 0 7px;color:var(--ink);font:15px/1.42 var(--mono);letter-spacing:-.045em;text-shadow:none;overflow-wrap:anywhere}.tale .tx{margin:10px 0 8px}.tale .tx:not(.open){max-height:128px;overflow:hidden}.tale .tx.cut:not(.open){-webkit-mask:linear-gradient(#000 70%,transparent);mask:linear-gradient(#000 70%,transparent)}.tale .tx:not(.cut)+button{display:none}.tale button{position:relative;z-index:1;min-height:44px;margin-bottom:10px;padding:4px 16px;border:1px solid var(--glow);background:#0006;color:var(--ink);font:600 14px var(--mono);letter-spacing:-.045em;cursor:pointer}.tale button:hover{background:#000}
+.gp .screen{margin:22px 0 0}.tale p:not(.vh,.vf){margin:0 0 7px;color:var(--ink);font:15px/1.42 var(--mono);letter-spacing:-.045em;text-shadow:none;overflow-wrap:anywhere}.tale .tx{margin:10px 0 8px}.tx:not(.open){max-height:128px;overflow:hidden}.tx.cut:not(.open){-webkit-mask:linear-gradient(#000 70%,transparent);mask:linear-gradient(#000 70%,transparent)}.tx:not(.cut)+button{display:none}.tale button,.fold button{position:relative;z-index:1;min-height:44px;margin-bottom:10px;padding:4px 16px;border:1px solid var(--glow);background:#0006;color:var(--ink);font:600 14px var(--mono);letter-spacing:-.045em;cursor:pointer}.tale button:hover,.fold button:hover{background:#000}
+.fold .tx{max-width:none;margin-bottom:12px}.fold .tx:not(.open){max-height:200px}.fold .tx>*{max-width:72ch}.fold .tx>:first-child{margin-top:0}.fold button{margin:0}
 /* All Gangs, the gang before, a list of every gang, the gang after */
 .gbar{display:grid;grid-template-columns:auto 48px minmax(0,1fr) 48px;gap:8px}.gbar .go{display:grid;place-items:center;white-space:nowrap}.gbar .jump{min-height:48px;font-size:17px}.gbar .step svg{width:24px;height:24px}
 @container(max-width:480px){.gbar{grid-template-columns:48px minmax(0,1fr) 48px}.gbar .go{grid-column:1/-1}}
@@ -791,9 +792,9 @@ function gangs(c,r){
 // ---- A gang's own page: its numbers, gangers by type, battles and territories. The first type that fits a ganger is the one used.
 const TYPES=[['Leader and champions',f=>f.subtypes?.some(s=>s==='Leader'||s==='Champion')],['Vehicles',f=>f.vehicle],['Hangers-on',f=>f.subtypes?.includes('Hanger-on')],['Brutes and beasts',f=>f.subtypes?.some(s=>s==='Brute'||s==='Beast'||s==='Pet')],['Specialists',f=>f.subtypes?.includes('Specialist')],['Gangers and prospects',()=>true]];
 const ORDER=[0,4,5,3,2,1].map(i=>TYPES[i][0]);
-// A long backstory shows its first lines until "Read more" is pressed; one that fits has no button.
-let told='';
-function tuck(){const x=$('tx');if(x){x.classList.remove('open','cut');x.classList.toggle('cut',x.scrollHeight>x.clientHeight+2);x.classList.toggle('open',told===where_.gid)}}
+// A long backstory shows its first lines until "Read more" is pressed; one that fits has no button. A section with "fold": true in rules.json does the same on How Events Work.
+let told='';const teller=()=>where_.gid||'fold';
+function tuck(){const x=$('tx');if(x){x.classList.remove('open','cut');x.classList.toggle('cut',x.scrollHeight>x.clientHeight+2);x.classList.toggle('open',told===teller())}}
 addEventListener('resize',tuck);document.fonts?.ready.then(tuck);
 function sheetOf(c,g){
   const k=stats.gangs[g.id],fs=k?.fighters,ooa=downs(fs),q=rates(g,ooa,k?.games),r=read(c),gone=lost(c).filter(f=>f.gid===g.id).sort((a,b)=>b.dead-a.dead||b.kills-a.kills||b.xp-a.xp);
@@ -1319,7 +1320,7 @@ const evTabs=(c,on)=>`<nav class="evtop" aria-label="Narrative Events">${[['','E
 function evPage(c,bk,sec,rest){
   if(!c||bk?.slug!=='narrative-events'||!evList(bk)) return null;
   const e=sec&&evs(c).find(e=>e.section===sec.slug);
-  return e?e.st==='shut'?null:r=>evFile(c,r,e,bk):rest==='narrative-events'?()=>evFiles(c,bk):rest==='narrative-events-story'?r=>evStory(c,r):rest==='narrative-events-how'&&evHow(bk).length?()=>{$('main').innerHTML=box('Narrative Events',evTabs(c,'-how')+evHow(bk).map(x=>`<div class="evs"><h3>${esc(x.title)}</h3><div class="read">${x.blocks.map(block).join('')}</div></div>`).join(''))}:null;
+  return e?e.st==='shut'?null:r=>evFile(c,r,e,bk):rest==='narrative-events'?()=>evFiles(c,bk):rest==='narrative-events-story'?r=>evStory(c,r):rest==='narrative-events-how'&&evHow(bk).length?()=>{$('main').innerHTML=box('Narrative Events',evTabs(c,'-how')+evHow(bk).map(x=>`<div class="evs"><h3>${esc(x.title)}</h3>${x.fold?`<div class="read fold"><div class="tx${told==='fold'?' open':''}" id="tx">${x.blocks.map(block).join('')}</div><button type="button" id="tm" aria-controls="tx" aria-expanded="${told==='fold'}">${told==='fold'?'Show less':'Read more'}</button></div>`:`<div class="read">${x.blocks.map(block).join('')}</div>`}</div>`).join(''));tuck()}:null;
 }
 function evFiles(c,bk){
   const l=evs(c),t=Date.now();
@@ -1430,7 +1431,7 @@ document.addEventListener('click',e=>{
 });
 for(const box of [$('main'),$('kwp'),$('ups')]) box.addEventListener('click',e=>{
   const hit=e.target.closest('[data-go]'),wide=e.target.closest('[data-wide]'),tm=e.target.closest('#tm');
-  if(tm){told=told===where_.gid?'':where_.gid;tm.textContent=told?'Show less':'Read more';tm.setAttribute('aria-expanded',!!told);tuck();if(!told&&tm.getBoundingClientRect().top<0) tm.scrollIntoView({block:'center'});return}
+  if(tm){told=told===teller()?'':teller();tm.textContent=told?'Show less':'Read more';tm.setAttribute('aria-expanded',!!told);tuck();if(!told&&tm.getBoundingClientRect().top<0) tm.scrollIntoView({block:'center'});return}
   if(wide) asked[wide.dataset.wide]=asked[scope.key];
   if(!hit) return;
   goTo=hit.dataset.go;asked[hit.hash.slice(1)]='';

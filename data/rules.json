@@ -641,39 +641,6 @@
    "label": "Narrative Events",
    "sections": [
     {
-     "slug": "hook",
-     "title": "Campaign Hook",
-     "blocks": [
-      {
-       "h": "As the Dust Falls"
-      },
-      {
-       "lore": "With the dust finally settled after the chaotic ousting of the Aranthian Rebellion, Pax Helmawr reigns once again. The Houses have all firmly re-established their industrial grasp. And although they continue to vie for territory, Helmawr’s reign and its implied degrees of cooperation firmly re-introduce productivity."
-      },
-      {
-       "lore": "But the Noble Houses still worry. Whispers of the rebellion re-igniting grow amongst the spires. The rumors slip down slowly to the Underhive, where they thrive and rapidly spread. Unrest is growing. The Scum don’t know whether these words hold weight, for them it is simply a distraction from the next Cycle. To Lord Helmawr, it is a serious matter."
-      },
-      {
-       "lore": "He has not stopped his clandestine operations; rooting out the remnants of his opposition. He knows that the rumors are not just that. The truth is, the threat now resides deep inside of Hive Primus, into the far reaches of the Underhive outside his grasp."
-      },
-      {
-       "lore": "In secret, he sends a charge - to the six Clan House leaders, and to extraordinarily brave and skilled Bounty Hunters. In this matter, He cannot discriminate when it comes to the ability of the various militant groups of the Hive. Faithful or Heretic, Citizen or Waster - he holds no quarrel, so long as there are results. The snuffing of this rebellion’s re-ignition is his only drive."
-      },
-      {
-       "lore": "The Houses and Hivers respond with eager and willing Gangs of their own. Keen to please their Lord Helmawr, they rush to be the first to impress, and earn his favor. The Crown sends word, and gangs of all flags rush to its call. They are dispatched from Hive Primus."
-      },
-      {
-       "lore": "Their destination: Dust Falls. Through the Guilder’s Pit they travel to Necromunda’s most prominent Underhive trading town, deep under the Palatine Hive. What will they face? How will they serve the Emperor, and who will gain Lord Helmawr’s favor?"
-      },
-      {
-       "lore": "Of course, these thoughts aren’t on the minds of determined fighters as they pass tunnel-patrolling Orlocks. Their question is always the same:"
-      },
-      {
-       "lore": "What’s in it for them?"
-      }
-     ]
-    },
-    {
      "slug": "taking-part",
      "title": "Taking Part",
      "blocks": [
@@ -1135,6 +1102,40 @@
          "t": "If the VIP has left the battlefield, the Player with the only models remaining, or whose model extracting the Coordinates wins."
         }
        ]
+      }
+     ]
+    },
+    {
+     "slug": "hook",
+     "title": "Campaign Hook",
+     "fold": true,
+     "blocks": [
+      {
+       "h": "As the Dust Falls"
+      },
+      {
+       "lore": "With the dust finally settled after the chaotic ousting of the Aranthian Rebellion, Pax Helmawr reigns once again. The Houses have all firmly re-established their industrial grasp. And although they continue to vie for territory, Helmawr’s reign and its implied degrees of cooperation firmly re-introduce productivity."
+      },
+      {
+       "lore": "But the Noble Houses still worry. Whispers of the rebellion re-igniting grow amongst the spires. The rumors slip down slowly to the Underhive, where they thrive and rapidly spread. Unrest is growing. The Scum don’t know whether these words hold weight, for them it is simply a distraction from the next Cycle. To Lord Helmawr, it is a serious matter."
+      },
+      {
+       "lore": "He has not stopped his clandestine operations; rooting out the remnants of his opposition. He knows that the rumors are not just that. The truth is, the threat now resides deep inside of Hive Primus, into the far reaches of the Underhive outside his grasp."
+      },
+      {
+       "lore": "In secret, he sends a charge - to the six Clan House leaders, and to extraordinarily brave and skilled Bounty Hunters. In this matter, He cannot discriminate when it comes to the ability of the various militant groups of the Hive. Faithful or Heretic, Citizen or Waster - he holds no quarrel, so long as there are results. The snuffing of this rebellion’s re-ignition is his only drive."
+      },
+      {
+       "lore": "The Houses and Hivers respond with eager and willing Gangs of their own. Keen to please their Lord Helmawr, they rush to be the first to impress, and earn his favor. The Crown sends word, and gangs of all flags rush to its call. They are dispatched from Hive Primus."
+      },
+      {
+       "lore": "Their destination: Dust Falls. Through the Guilder’s Pit they travel to Necromunda’s most prominent Underhive trading town, deep under the Palatine Hive. What will they face? How will they serve the Emperor, and who will gain Lord Helmawr’s favor?"
+      },
+      {
+       "lore": "Of course, these thoughts aren’t on the minds of determined fighters as they pass tunnel-patrolling Orlocks. Their question is always the same:"
+      },
+      {
+       "lore": "What’s in it for them?"
       }
      ]
     }

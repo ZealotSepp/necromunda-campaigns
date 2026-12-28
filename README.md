@@ -118,6 +118,8 @@ A side stays "Blank" until the phase after the battle's cycle ends, and Downtime
 
 **Announce a section early.** In `data/rules.json`, a section with `"soon": true` shows a "Coming Soon" page and is marked "Coming soon" in the contents list. This repository is public, so leave `blocks` empty until the text can be seen. To publish it, fill in `blocks` and remove `"soon"`. Narrative events don't need this: an event without a section is shown sealed.
 
+**Collapse a long section.** In `data/rules.json`, add `"fold": true` to a Narrative Events section to show only its first lines and a "Read more" button on How Events Work. Use it on one section per book. The Campaign Hook has it.
+
 **Number a list.** Lists in `data/rules.json` have no numbers. Add `"num": true` beside a list's `ol` to number it, for steps that must be done in order.
 
 **Add a keyword.** In `data/rules.json`, add a line to `keywords`: `{ "term": "Frenzy", "kind": "Condition", "match": ["Frenzy"] }`. `match` lists the exact spellings to mark. `kind` is the label in the pop-up and can be left out. Story text (`lore`) never links keywords.
