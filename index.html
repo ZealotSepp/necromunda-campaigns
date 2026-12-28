@@ -13,7 +13,7 @@
 <meta property="og:image:alt" content="An underhive city in pixel art, under the site's name">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="version" content="202612281641">
+<meta name="version" content="202612281700">
 <meta name="theme-color" content="#857a66">
 <link rel="manifest" href="manifest.json">
 <link rel="icon" type="image/png" href="images/icon-192.png">
@@ -796,7 +796,7 @@ function restand(){ // a roster has arrived
   const m=b&&$('mw'),w=m&&top3(c,read(c));if(m&&m.dataset.w!==w&&!m.contains(document.activeElement)){m.innerHTML=w;m.dataset.w=w}
   flag();if(where_.c&&where_.view==='gangs') tell(where_.c);
 }
-// ---- Most Wanted: the ten living gangers with the most Out of Actions, the higher cost first when they tie. Three show above the Gangs table, all ten on their own page.
+// ---- Most Wanted: the ten living gangers with the most Out of Actions, the higher Rating first when they tie. Three show above the Gangs table, all ten on their own page.
 // It asks Munda Manager for nothing: each gang's newest roster is used, from the last recording or from this device.
 const FACES=[['leader','Leader'],['champion','Champion'],['vehicle'],['beast','Beast','Pet'],['brute','Brute'],['hanger','Hanger-on'],['specialist','Specialist'],['prospect','Prospect']]; // the first that fits; the rest are gangers
 const faceOf=f=>FACES.find(([k,...t])=>k==='vehicle'?f.vehicle:f.subtypes?.some(s=>t.includes(s)))?.[0]||'ganger';
@@ -811,11 +811,12 @@ function wanted(c,r){
   return {at,l:on.sort((a,b)=>b.f.kills-a.f.kills||(b.f.cost||0)-(a.f.cost||0)||String(a.f.name).localeCompare(String(b.f.name))).slice(0,10)};
 }
 const face=f=>{const k=faceOf(f),n=big(k)?24:16;return `<svg viewBox="0 0 ${n} ${n}" shape-rendering="crispEdges" aria-hidden="true">${pixels(k)}</svg>`};
-const worth=f=>f.cost?`Worth ${num(f.cost)} cr`:'';
-function top3(c,r){const {l}=wanted(c,r);return l.length?`<section class="box"><h2 class="bar"><a class="gl" href="#${esc(c.slug)}-wanted">Most Wanted →</a></h2><ul class="mw3">${l.slice(0,3).map(({f,g})=>`<li style="--c:${voxed(g.colour)}">${face(f)}<div><h3>${esc(f.name||'Unnamed')}</h3><p>${named(c,g)}</p><p>${worth(f)}</p></div><p class="k"><span>OoA</span><b>${num(f.kills)}</b></p></li>`).join('')}</ul></section>`:''}
+const rated=f=>f.cost?`Rating ${num(f.cost)}`:'';
+function top3(c,r){const {l}=wanted(c,r);return l.length?`<section class="box"><h2 class="bar"><a class="gl" href="#${esc(c.slug)}-wanted">Most Wanted →</a></h2><ul class="mw3">${l.slice(0,3).map(({f,g})=>`<li style="--c:${voxed(g.colour)}">${face(f)}<div><h3>${esc(f.name||'Unnamed')}</h3><p>${named(c,g)}</p><p>${rated(f)}</p></div><p class="k"><span>OoA</span><b>${num(f.kills)}</b></p></li>`).join('')}</ul></section>`:''}
 function bounty(c,r){
-  const {l,at}=wanted(c,r);
-  $('main').innerHTML=`<section class="box"><a class="go" href="#${esc(c.slug)}-gangs">← Gangs</a><h2 class="bar mwh">Most Wanted</h2>${l.length?`<p class="mwn">The deadliest gangers still standing${isFinite(at)?', as of '+when(at):''}. Ties go to the higher cost.</p><ul class="mw">${l.map(({f,g})=>`<li style="--c:${voxed(g.colour)}"><p class="hd">WANTED</p>${face(f)}<h3>${esc(f.name||'Unnamed')}</h3><p>${esc(f.type)}</p><p>${named(c,g)}</p><p class="ft"><b>${num(f.kills)} OoA</b>${worth(f)}</p></li>`).join('')}</ul>`:'<div class="msg"><h2>Nobody yet</h2><p>Gangers show up here once they have taken somebody Out of Action.</p></div>'}</section>`;
+  const {l,at}=wanted(c,r);let rule=''; // the bounty line shows only where the campaign's rules mention the board
+  for(const b of bks(c)) for(const s of b.sections) if(JSON.stringify(s.blocks||[]).includes('Most Wanted board')) rule=`#${c.slug}-${b.slug}-${s.slug}`;
+  $('main').innerHTML=`<section class="box"><a class="go" href="#${esc(c.slug)}-gangs">← Gangs</a><h2 class="bar mwh">Most Wanted</h2>${rule?`<p class="mwn">The top 3 carry a bounty of +5 credits. <a href="${esc(rule)}">See the rule</a></p>`:''}${l.length?`<p class="mwn">The deadliest gangers still standing${isFinite(at)?', as of '+when(at):''}. Ties go to the higher Rating.</p><ul class="mw">${l.map(({f,g})=>`<li style="--c:${voxed(g.colour)}"><p class="hd">WANTED</p>${face(f)}<h3>${esc(f.name||'Unnamed')}</h3><p>${esc(f.type)}</p><p>${named(c,g)}</p><p class="ft"><b>${num(f.kills)} OoA</b>${rated(f)}</p></li>`).join('')}</ul>`:'<div class="msg"><h2>Nobody yet</h2><p>Gangers show up here once they have taken somebody Out of Action.</p></div>'}</section>`;
 }
 function gangs(c,r){
   if(!r?.gangs.length){$('main').innerHTML=box('Gangs',(archived(c)?'':`<div class="mybar">${renew(c)}${renewBtn(c)}</div>`)+'<div class="msg"><h2>No gangs yet</h2><p>Gangs show up here once they have joined this campaign on Munda Manager.</p></div>');tell(c);return}
@@ -888,7 +889,7 @@ function versus(c,a,b){
   return `<div class="ch">${who(A)}<div class="gap"><b>${num(gap)}</b><span>rating gap${gap?`<br>Lower: ${hued(low,esc(low.name))}`:''}</span></div>${who(B)}</div>
   <ul class="cs">${[['rating','Rating'],['wealth','Wealth'],['credits','Creds'],['rep','Rep'],['terr','Turf'],['size','Gangers'],['pct','Win%'],['ooa','OoA'],['per','OoA/GP']].map(bar).join('')}</ul>
   ${kill[0]||kill[1]?`<h3>Most Out of Actions</h3><ul class="cb">${top(A,kill[0],num(kill[0]?.kills)+'&nbsp;OoA')}${top(B,kill[1],num(kill[1]?.kills)+'&nbsp;OoA')}</ul>`:''}
-  ${cost[0]||cost[1]?`<h3>Highest cost</h3><ul class="cb">${top(A,cost[0],num(cost[0]?.cost)+'&nbsp;cr')}${top(B,cost[1],num(cost[1]?.cost)+'&nbsp;cr')}</ul>`:''}
+  ${cost[0]||cost[1]?`<h3>Highest Rating</h3><ul class="cb">${top(A,cost[0],'Rating&nbsp;'+num(cost[0]?.cost))}${top(B,cost[1],'Rating&nbsp;'+num(cost[1]?.cost))}</ul>`:''}
   <h3>Past battles<small>${met.length}</small></h3>${met.length?`<table class="met"><tbody>${met.map(f=>{const w=[A,B].filter(g=>f.won.has(g.id));return `<tr><td>${f.b.cycle?'Cycle&nbsp;'+esc(f.b.cycle):'–'}</td><td>${esc(f.b.territory_name||'–')}</td><td>${w.length===1?hued(w[0],esc(w[0].name))+' won':'Draw'}</td></tr>`}).join('')}</tbody></table>`:'<p class="nil">They haven\u2019t fought yet</p>'}`;
 }
 function compared(c,r,[a,b]){
