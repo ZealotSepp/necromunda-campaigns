@@ -102,6 +102,8 @@ A side stays "Blank" until the phase after the battle's cycle ends, and Downtime
         "gangs": [ { "gang": "Smite Club", "did": "Got the intel", "done": true } ]
       } } }
 
+**Event results form.** Events have no Live Battle in Munda Manager, so players report them on a Google Form and the Arbitrator adds the rewards. `forms` in `data/events.json` holds its link, by the same name as the book in `lists`, with the form's own numbers for the `campaign`, `event` and `gang` questions, which the site fills in. "Report results" shows on the event's page, and "Report event results" above the battles on each gang's page, from the event's start until the next phase ends. The form's choices must read exactly like the site: `Vigil`, and `Event 1 (Cycle 1)`. Take the book out of `forms` to hide the buttons.
+
 **Story So Far.** The second tab of Narrative Events lists every phase so far with its battles, its events and three of its reports, by itself. To add your own words to a phase, put them in `results` under the campaign's `story`: `"story": { "Cycle 1": "What happened." }`.
 
 **Battles on phones.** Battles by Cycle shows one cycle at a time, picked from a list, the way Matchups shows one gang. It starts on the current cycle, or on the latest one played when no cycle is running.
@@ -135,6 +137,8 @@ A side stays "Blank" until the phase after the battle's cycle ends, and Downtime
 **Change how long Downtime is.** Edit `downtimeDays` under `schedule`.
 
 **Link or add a campaign.** `mundamanagerId` is the last part of the campaign's Munda Manager address, in quotes. To add another campaign, copy a whole `{ ... }` block, put a comma between the blocks, and give it its own `slug` (lowercase, no spaces) and `colour`.
+
+**Site feedback.** `feedback` in `data/site.json` is the Google Form behind the "Site feedback" button at the bottom of every page: its `url`, and the form's own number for its `page` question, which the site fills in. Take it out to hide the button.
 
 **Visitor counter.** `counter` in `data/site.json` is the site's GoatCounter address, where the visits show up. It uses no cookies and counts each page separately, so `/vigil` is Vigil's main page and `/vigil-gangs` its Gangs page. All of a campaign's gang comparisons count as one page, and so do its battle reports. Only the live site counts. To leave your own visits out, open the site once with `#toggle-goatcounter` at the end of its address on each device and reload; doing it again turns counting back on. Delete the `counter` line to stop counting.
 

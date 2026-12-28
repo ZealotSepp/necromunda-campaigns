@@ -13,7 +13,7 @@
 <meta property="og:image:alt" content="An underhive city in pixel art, under the site's name">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="version" content="202612281930">
+<meta name="version" content="202612282333">
 <meta name="theme-color" content="#857a66">
 <link rel="manifest" href="manifest.json">
 <link rel="icon" type="image/png" href="images/icon-192.png">
@@ -64,7 +64,7 @@ h1{font-size:clamp(32px,5vw,52px);text-shadow:0 1px 3px #120b09,0 0 14px #120b09
 @container(min-width:870px){.hub:not(.src) .rows>li:first-child:nth-last-child(4n+1){grid-column:1/-1}.hub:not(.src) .rows>li:first-child:nth-last-child(4n+1) .row{grid-template-columns:48px minmax(0,1fr) auto;align-items:center;align-content:center}.hub:not(.src) .rows>li:first-child:nth-last-child(4n+1) .row>b{grid-column:auto;align-self:center}}
 /* battle reports: a vox-tape for every battle */
 .wr{display:inline-flex;align-items:center;gap:7px;min-height:38px;margin-top:6px;padding:3px 11px;border:1px solid var(--line);background:none;color:var(--dim);font:600 13px/1.2 var(--mono);letter-spacing:-.04em;text-decoration:none;cursor:pointer;white-space:nowrap}.wr svg{flex:none;width:16px;height:16px}.wr:hover{color:var(--ink);background:var(--lift)}.wr.read{padding:3px 11px;background:var(--field);border-color:var(--tile);color:var(--ink);font-size:13px;line-height:1.2}.wr.read:hover{background:color-mix(in srgb,var(--field) 84%,#fff)}.wr.lost{padding-inline:0;border-color:transparent;font-weight:400;font-style:italic;cursor:default}.wr.lost:hover{background:none;color:var(--dim)}.wr.their{padding-inline:4px;border-color:transparent;text-decoration:underline;text-underline-offset:3px}.wrs{display:flex;flex-wrap:wrap;gap:0 6px}
-.due{margin:0 0 10px;padding:9px 12px;border:1px solid var(--tile);background:var(--field);color:var(--ink);font-weight:600;font-size:14px}.gp .low td{vertical-align:top}
+.due{margin:0 0 10px;padding:9px 12px;border:1px solid var(--tile);background:var(--field);color:var(--ink);font-weight:600;font-size:14px}.gp .low td{vertical-align:top}.evb{display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px;margin:0 0 10px;padding:10px 12px;border:1px solid var(--tile);background:var(--panel)}.evb>a:first-child{flex:1 1 230px;display:flex;align-items:center;gap:12px;color:var(--ink);text-decoration:none}.evb>a:first-child:hover b{text-decoration:underline}.evb svg.ei,.evb>a:first-child svg{flex:none;width:36px;height:36px}.evb small{display:block;color:var(--dim);font-size:13px}.evb .wr{margin:0;min-height:44px}
 .ws .top{display:flex;flex-wrap:wrap;align-items:center;gap:10px 16px;margin-bottom:18px;padding:12px 14px;border:1px solid var(--line);background:var(--panel)}.ws .top p{flex:1 1 260px;margin:0}.ws .top select{flex:1 1 220px;min-width:0;max-width:100%;height:44px;padding:0 10px;border:1px solid var(--tile);background:var(--field);color:var(--ink);font:600 15px var(--mono);letter-spacing:-.04em}
 .tapes{list-style:none;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,228px),1fr));gap:0 16px;margin:0 0 26px;padding:0;overflow:hidden}.tapes li{position:relative;display:flex;padding:14px 0 22px}.tapes li::after{content:"";position:absolute;left:0;bottom:4px;width:200vw;height:12px;background:linear-gradient(var(--tile) 0 2px,var(--field) 2px 9px,#0009 9px)}
 .shelf{display:flex;justify-content:space-between;align-items:baseline;gap:12px;margin:0;color:var(--link);font-size:22px}.shelf small{color:var(--dim);font-size:14px;font-weight:400}
@@ -238,7 +238,7 @@ mark{background:#f5cf3a;color:#1c1608;padding:0 1px}
 .box>.scroll:has(.stand){background:none}.stand thead{display:none}.stand,.stand tbody{display:grid;gap:12px}.stand tr{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;padding:16px;background:var(--panel)}.stand td{border:0;padding:0;text-align:left;font-weight:600;font-size:17px}.stand td::before{content:attr(data-l);display:block;font-size:14px;font-weight:400;color:var(--dim)}.stand td:first-child{grid-column:1/-1;font-weight:400}.stand td:first-child::before{display:none}
 .grid{display:none}.vs{display:block}.vs ul{background:var(--panel)}.vs li:first-child{border:0}.held th,.held td{padding:11px 7px}.plan,.plan tbody{display:block}.plan thead{display:none}.plan tr{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:2px 14px;padding:13px 14px;border-top:1px solid var(--line)}.plan tr:first-child{border:0}.plan tr.on{background:var(--lift)}.held.plan td{border:0;padding:0;background:none}.held.plan td:first-child{grid-column:1/3;padding:0}.plan td:last-child{grid-area:1/3}.plan td:empty{display:none}.plan td:nth-child(2)::before{content:'Starts '}.plan td:nth-child(3)::before{content:'Ends '}.held.plan .pc{grid-column:1/-1}.plan .pc::before{content:'Post-Cycle: ';color:var(--dim)}.held th:first-child,.held td:first-child{padding-left:14px}
 .read table,.read tbody,.read tr,.read td{display:block}.read thead{display:none}.read td{border:0;padding:3px 0}.read tr{padding:12px 0;border-top:1px solid var(--line)}.read td:empty{display:none}.read td:not(:first-child)::before{content:attr(data-l) ": ";color:var(--dim)}.read .tight tr{display:flex;justify-content:space-between;gap:14px;padding:7px 0}.read .tight td:not(:first-child)::before{content:none}}
-footer{border-top:1px solid var(--line);background:color-mix(in srgb,var(--c) 8%,#0d0d0d);color:var(--dim);padding:20px 16px;text-align:center;font-size:14px}footer a{color:inherit}footer a:hover{color:var(--ink)}
+footer{border-top:1px solid var(--line);background:color-mix(in srgb,var(--c) 8%,#0d0d0d);color:var(--dim);padding:20px 16px;text-align:center;font-size:14px}footer a{color:inherit}footer a:hover{color:var(--ink)}footer .wr{margin:0 0 10px;min-height:44px;color:var(--ink)}
 /* terminal dressing. Lines are small tiles, not repeating gradients: those smear in Safari and Firefox */
 select,input,button{border-radius:0}
 body{font-size:15px;letter-spacing:-.015em}
@@ -348,7 +348,7 @@ b small,.row>b small{letter-spacing:-.03em;word-spacing:normal}.row>b small{marg
 .screen{border:3px double var(--tile)}.screen::after{background:linear-gradient(160deg,#ffffff12,transparent 34%)}
 </style>
 <div id="kwp" role="dialog" aria-label="Keyword" hidden></div>
-<footer><p>Arbitrated by Zealot | <a href="mailto:zealotdiscord330@gmail.com">zealotdiscord330@gmail.com</a></p><p>Stats provided by <a href="https://www.mundamanager.com" target="_blank" rel="noopener">Munda Manager</a><span id="when"></span></p><p>Unofficial fan site, not affiliated with Games Workshop | <a href="LICENSE.txt">MIT License</a></p></footer>
+<footer><p id="fb" hidden><a class="wr" target="_blank" rel="noopener">Site feedback</a></p><p>Arbitrated by Zealot | <a href="mailto:zealotdiscord330@gmail.com">zealotdiscord330@gmail.com</a></p><p>Stats provided by <a href="https://www.mundamanager.com" target="_blank" rel="noopener">Munda Manager</a><span id="when"></span></p><p>Unofficial fan site, not affiliated with Games Workshop | <a href="LICENSE.txt">MIT License</a></p></footer>
 <div id="flag" hidden></div>
 <p id="rsay" class="sr" role="status"></p>
 <script>
@@ -851,7 +851,7 @@ function sheetOf(c,g){
   ${log.length?`<p class="last"><span>Last battles</span>${marks(log.slice(0,8).map(f=>result(f,g.id)))}</p>`:''}
   ${fs?ORDER.map(t=>part(t,on.filter(f=>kind(f)===t).sort((a,b)=>lead(b)-lead(a)||(b.cost||0)-(a.cost||0)||b.xp-a.xp).map(f=>one(f,f.type,[['cr','cost' in f?num(f.cost):'–'],['XP',num(f.xp)],['OoA',num(f.kills)]])),t===ORDER[0]?' top':'')).join(''):'<h3>Gangers</h3><p class="nil">Gangers show up here once their roster has loaded from Munda Manager.</p>'}
   ${part(to('memorial','Fallen'),gone.map(f=>one(f,(f.dead?'Dead':'Retired')+', '+f.type,[['XP',num(f.xp)],['OoA',num(f.kills)]])),' gone')}
-  <div class="low"><div><h3>${to('battles','Battles')}<small>${log.length}</small></h3>${dueOf(c,r,g)?`<p class="due">${dueLine(dueOf(c,r,g))}</p>`:''}${log.length?`<table><thead><tr><th scope="col">Opponent</th><th scope="col">Fought over</th><th scope="col">Cycle</th><th scope="col">Result</th></tr></thead><tbody>${log.map(f=>{const w={W:'Won',L:'Lost',D:'Draw'}[result(f,g.id)];return `<tr><td>${foe(f)}${wrote(c,r,g,f)}</td><td>${esc(f.b.territory_name||'–')}</td><td>${f.b.cycle||'–'}</td><td><span class="st ${w}">${w}</span></td></tr>`}).join('')}</tbody></table>`:'<p class="nil">No battles yet</p>'}</div>
+  <div class="low"><div><h3>${to('battles','Battles')}<small>${log.length}</small></h3>${dueOf(c,r,g)?`<p class="due">${dueLine(dueOf(c,r,g))}</p>`:''}${evFights(c,g)}${log.length?`<table><thead><tr><th scope="col">Opponent</th><th scope="col">Fought over</th><th scope="col">Cycle</th><th scope="col">Result</th></tr></thead><tbody>${log.map(f=>{const w={W:'Won',L:'Lost',D:'Draw'}[result(f,g.id)];return `<tr><td>${foe(f)}${wrote(c,r,g,f)}</td><td>${esc(f.b.territory_name||'–')}</td><td>${f.b.cycle||'–'}</td><td><span class="st ${w}">${w}</span></td></tr>`}).join('')}</tbody></table>`:'<p class="nil">No battles yet</p>'}</div>
   <div><h3>${to('territories','Territories')}<small>${turf.length}</small></h3>${turf.length?`<ul class="held2">${turf.map(t=>`<li>${esc(t)}</li>`).join('')}</ul>`:'<p class="nil">No territories yet</p>'}</div></div>
   ${news(c,g)}
   ${k?.tale?.length?`<section class="screen tale" aria-label="${esc(g.name)} backstory" style="--c:${voxed(g.colour)}"><p class="vh">+++ BACKSTORY // ${esc(g.name.toUpperCase())} +++</p><div class="tx${told===g.id?' open':''}" id="tx">${k.tale.map(p=>`<p>${esc(p)}</p>`).join('')}</div><button type="button" id="tm" aria-controls="tx" aria-expanded="${told===g.id}">${told===g.id?'Show less':'Read more'}</button><p class="vf">+++ END OF FILE +++</p></section>`:''}`;
@@ -1368,6 +1368,11 @@ function evFiles(c,bk){
     const inn=`<span class="tab">${esc(e.when)}</span><span class="bd"><span>${e.title?`<span class="nm">${esc(e.title)}</span>`:`<span class="redact" style="--w:${46+(i+1)*9%40}px"></span><span class="sr">Sealed event.</span>`}<span class="ld">${esc(e.lead)}</span></span>${shut?waxy('seal'):evIcon(e)}<span class="ft">${shut?e.from>t?`Seal breaks ${dated(e.from)}`:e.from===undefined?'Sealed':'Not issued yet':e.early?`Runs ${dated(e.from)} to ${dated(e.to)}`:e.st==='on'?isFinite(e.to)?`Open now, closes ${dated(e.to)}`:'Open now':stampOf(e)}</span></span>`;
     return `<li${e.when==='Downtime'&&l.length>4?' class="wide"':''}>${shut?`<div class="file">${inn}</div>`:`<a class="file${e.st==='on'&&!e.early?' on':''}" href="${e.at}">${inn}</a>`}</li>`}).join('')}</ol>`));
 }
+// Event results go to the Arbitrator on a Google Form, named under "forms" in events.json. The button shows from the event's start until the phase after it ends.
+const evForm=(c,e,g)=>{const b=evBook(c),f=saga.forms?.[b.id||b.slug],p=phases(c)||[],t=Date.now(),n=evList(b).findIndex(x=>x.section===e.section)+1;
+  return f&&!e.early&&t>=(e.from??Infinity)&&t<(p.find(x=>x.from===e.to)?.to??e.to+site.schedule.cycleDays*864e5)?f.url+'?'+new URLSearchParams({usp:'pp_url',['entry.'+f.campaign]:c.short||c.name,['entry.'+f.event]:`Event ${n} (${e.when})`,...(g?{['entry.'+f.gang]:g.name}:{})}):''};
+// Events have no Live Battle in Munda Manager, so a gang's page lists them itself, above its battles.
+const evFights=(c,g)=>(evs(c)||[]).filter(e=>e.st!=='shut').map(e=>[e,evForm(c,e,g)]).filter(x=>x[1]).reverse().map(([e,to])=>`<div class="evb"><a href="${e.at}">${evIcon(e)}<span><small>${esc(e.when)} event, ${e.st==='on'?`closes ${dated(e.to)}`:'closed'}</small><b>${esc(e.title)}</b></span></a><a class="wr read" href="${esc(to)}" target="_blank" rel="noopener">${QU()}Report event results</a></div>`).join('');
 let evtab={}; // the open side or rules page, and which event it belongs to
 function evFile(c,r,e,bk){
   const l=evs(c),i=l.findIndex(x=>x.section===e.section),pv=l[i-1],nx=l[i+1],on=e.st==='on',done=!on&&e.r.outcome,B=e.x.blocks.map((b,n)=>({b,n}));
@@ -1382,8 +1387,8 @@ function evFile(c,r,e,bk){
     t==='brief'?`<p class="vxl">+++ PLAYBACK // SIDE A // ${nm} +++</p><div class="vxt">${part.brief.map(({b,n})=>b.verse?`<h3>${esc(b.title)}</h3><p data-u="${n}">${b.verse.map(esc).join('<br>')}</p>`:`<p data-u="${n}">${esc(plain(b.lore))}</p>`).join('')||`<p>${esc(e.lead)}</p>`}</div>${end}`:
     t==='quick'?`<p class="vxl">+++ QUICKSTART (ABRIDGED) RULES +++</p><ul class="evq">${part.quick.length?part.quick.map(({b,n})=>(b.ol||[]).map((o,j)=>fresh(()=>`<li data-u="${n}-${j}">${rich(o.t)}${sub(o.sub)}</li>`)).join('')).join(''):e.quick.map(q=>fresh(()=>`<li>${rich(q)}</li>`)).join('')}</ul>`:'';
   const went=e.r.gangs||[],all=site.campaigns.filter(x=>evBook(x)===bk).map(x=>({x,g:saga.results?.[x.slug]?.[e.section]?.gangs})).filter(y=>y.g?.length),mine=n=>r?.gangs.find(g=>g.name===n);
-  const deck={f:{b:{territory_name:e.title}},d:e.when,t:[{g:{name:'Briefing',colour:c.colour}}]};
-  $('main').innerHTML=`<section class="box"><h2 class="bar">Narrative Events</h2><div class="deck"><div class="dkh"><div class="bay ev">${tape(deck,2,done?1:0)}</div><div><p class="d">${esc(e.when)} event${e.early?`, ${dated(e.from)} to ${dated(e.to)}`:on&&isFinite(e.to)?`, closes ${dated(e.to)}, ${evTime(e)} left`:''}</p><h2>${esc(e.title)}</h2>${e.lead?`<p>${esc(e.lead)}</p>`:''}${on?'':`<p>${stampOf(e)}</p>`}</div></div>
+  const xp=evForm(c,e),deck={f:{b:{territory_name:e.title}},d:e.when,t:[{g:{name:'Briefing',colour:c.colour}}]};
+  $('main').innerHTML=`<section class="box"><h2 class="bar">Narrative Events</h2><div class="deck"><div class="dkh"><div class="bay ev">${tape(deck,2,done?1:0)}</div><div><p class="d">${esc(e.when)} event${e.early?`, ${dated(e.from)} to ${dated(e.to)}`:on&&isFinite(e.to)?`, closes ${dated(e.to)}, ${evTime(e)} left`:''}</p><h2>${esc(e.title)}</h2>${e.lead?`<p>${esc(e.lead)}</p>`:''}${on?'':`<p>${stampOf(e)}</p>`}${xp?`<a class="wr read xp" href="${esc(xp)}" target="_blank" rel="noopener">${QU()}Report results</a>`:''}</div></div>
     ${e.facts?`<dl class="facts">${e.facts.map(([a,b])=>`<div><dt>${esc(a)}</dt><dd>${esc(b)}</dd></div>`).join('')}</dl>`:''}
     <div class="dkeys evk" style="--k:${tabs.length}">${tabs.map(([k,m,n])=>`<button type="button" data-ev="${k}" aria-pressed="${k===t}"><small>${m}</small>${n}</button>`).join('')}</div>
     ${t==='full'?finder(key,'Search '+e.title,{bk,sec:e.x,pre:c.slug+'-'},`<div class="read">${part.full.map(({b,n})=>block(b,n)).join('')}</div>`):`<div class="screen" aria-live="polite">${body}</div>`}</div>
@@ -1541,7 +1546,7 @@ function leftAt(){try{const p=JSON.parse(sessionStorage.getItem('place'));sessio
     for(const c of site.campaigns){ // each campaign's latest recording, where its rosters are as new as those in data.json or newer
       const t=taped(c).sort((a,b)=>Date.parse(a.taken)-Date.parse(b.taken)).at(-1);
       if(t) for(const g of standings(t)) if(g.fighters&&Date.parse(t.taken)>=Date.parse(stats.gangs[g.id]?.fetched||0)) stats.gangs[g.id]={fetched:t.taken,fighters:g.fighters,games:t.battles?g.games:undefined}}
-    draw();land();counter();seats().then(x=>{if(x&&document.activeElement?.id!=='q'){const y=scrollY;draw();scrollTo(0,y)}});
+    draw();land();counter();$('fb').hidden=!site.feedback;fbTo();seats().then(x=>{if(x&&document.activeElement?.id!=='q'){const y=scrollY;draw();scrollTo(0,y)}});
     const back=leftAt();if(back) scrollTo(0,back);const at=scrollY,on=location.hash;
     await Promise.all(site.campaigns.map(async c=>{if(await refresh(c)) ready.add(c.slug)}));
     for(const c of site.campaigns) for(const g of read(c)?.gangs||[]){const k=kept('mmg-'+g.id);if(k&&age(k)<=age(stats.gangs[g.id])) stats.gangs[g.id]=k} // rosters already on this device
@@ -1549,6 +1554,9 @@ function leftAt(){try{const p=JSON.parse(sessionStorage.getItem('place'));sessio
     draw();if(scrollY!==to) scrollTo(0,to); // drawing again can move the page
   }catch(e){console.error(e);$('main').innerHTML=box('Campaigns','<div class="msg"><h2>The campaigns did not load</h2><p>Reload the page to try again.</p></div>')}
 })();
+// ---- Site feedback, in the bottom bar: a Google Form, named under "feedback" in site.json, with the page's name and address filled in.
+$('fb').firstChild.addEventListener('focus',fbTo);$('fb').addEventListener('pointerdown',fbTo);
+function fbTo(){const f=site?.feedback;if(f) $('fb').firstChild.href=f.url+'?'+new URLSearchParams({usp:'pp_url',['entry.'+f.page]:document.title.split(' | ').slice(0,2).join(', ')+' (#'+(location.hash.slice(1)||'campaigns')+')'})}
 // ---- Visitor counter: GoatCounter, no cookies. "counter" in data/site.json is the site's GoatCounter address; without it nothing is counted.
 // Only the live site counts, never a copy on a computer. If the script is blocked or offline, the site carries on without it.
 let at_='',counted;

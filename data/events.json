@@ -1,4 +1,12 @@
 {
+ "forms": {
+  "narrative-events": {
+   "url": "https://docs.google.com/forms/d/e/1FAIpQLSfMmo_4EQFwjuFC5RracfRx4hYH_3d19_QXdlw9eloaL6F_ag/viewform",
+   "campaign": 73042448,
+   "event": 1401923957,
+   "gang": 1258041841
+  }
+ },
  "lists": {
   "narrative-events": [
    {

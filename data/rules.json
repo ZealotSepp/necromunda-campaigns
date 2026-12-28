@@ -449,6 +449,33 @@
      ]
     },
     {
+     "slug": "event-results",
+     "title": "Event Results",
+     "blocks": [
+      {
+       "ol": [
+        {
+         "t": "Narrative Events do not use a Live Battle in Munda Manager. **Results must be reported on the event form instead.**"
+        },
+        {
+         "t": "To report, open your gang’s page and press [[Report event results]], or press [[Report results]] on the event’s page."
+        },
+        {
+         "t": "Each gang reports its own results, listing the XP its models earned. Leave out Participation XP.",
+         "sub": [
+          {
+           "t": "**Do not add event XP, credits or items yourself.** The Arbitrator adds them in Munda Manager from your report, in the next Post-Cycle."
+          }
+         ]
+        },
+        {
+         "t": "What an event can award is covered in [Event Rewards](#narrative-events-rewards)."
+        }
+       ]
+      }
+     ]
+    },
+    {
      "slug": "downtime",
      "title": "Downtime Ruling",
      "blocks": [
@@ -683,6 +710,9 @@
       },
       {
        "ol": [
+        {
+         "t": "Report your results on the event form to receive your rewards. See [Event Results](#campaign-rules-event-results)."
+        },
         {
          "t": "Event rewards are issued when performing the next Post-Cycle.",
          "sub": [
@@ -2725,7 +2755,12 @@
         ],
         "rows": [
          [
-          "Narrative Event",
+          "Narrative Event (Dust Falls)",
+          "Don’t add it. Press [[Report event results]] on your gang’s page and the Arbitrator adds it.",
+          "None needed"
+         ],
+         [
+          "Narrative Event (Post-Rebellion)",
           "Add the XP the event awards.",
           "Cycle X Event"
          ],
