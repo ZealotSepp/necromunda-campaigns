@@ -431,7 +431,13 @@
          "t": "There is no length requirement. 2 sentences is as good as 2 paragraphs."
         },
         {
-         "t": "Submitting a report awards **+1XP to one model** in your gang, assigned in the next Post-Cycle.",
+         "t": "Reports are due by the end of the Cycle after the one the battle occurred in. Downtime counts as a Cycle for this."
+        },
+        {
+         "t": "Submit only one report per battle. The [[Write report]] button will not change until reports are recorded at the end of the Cycle."
+        },
+        {
+         "t": "Submitting a report awards **+1XP to one model** in your gang. The Arbitrator adds it at the end of the Cycle the report was submitted in, after all Gangs have performed their Post-Cycles.",
          "sub": [
           {
            "t": "This is for your own report only. A report written by your opponent does not award your gang XP."
@@ -464,7 +470,7 @@
          "t": "Each gang reports its own results, listing the XP its models earned. Leave out Participation XP.",
          "sub": [
           {
-           "t": "**Do not add event XP, credits or items yourself.** The Arbitrator adds them in Munda Manager from your report, in the next Post-Cycle."
+           "t": "**Do not add event XP, credits or items yourself.** The Arbitrator adds them in Munda Manager from your report, after all Gangs have performed their Post-Cycles."
           }
          ]
         },
@@ -714,7 +720,7 @@
          "t": "Report your results on the event form to receive your rewards. See [Event Results](#campaign-rules-event-results)."
         },
         {
-         "t": "Event rewards are issued when performing the next Post-Cycle.",
+         "t": "Event rewards are issued after all Gangs have performed their Post-Cycles.",
          "sub": [
           {
            "t": "Rewards can no longer be earned once an event closes. The closing date is shown on the event’s file."

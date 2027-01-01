@@ -159,6 +159,10 @@ To show something different in one campaign, give that campaign its own list. It
 
     "timezones": { "joercoll": "AM", "another-player": "AUS" }
 
+To label everyone else in a campaign, give it a `timezone`. Only that campaign's own list wins over it.
+
+    "timezone": "NA",
+
 **If the site says "The campaigns did not load"**, there's probably a missing comma or quote in `data/site.json`. Paste the file into jsonlint.com to find it, or undo the change from the file's History on GitHub.
 
 ## Installing it on a phone

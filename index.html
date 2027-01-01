@@ -13,7 +13,7 @@
 <meta property="og:image:alt" content="An underhive city in pixel art, under the site's name">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="version" content="202612282333">
+<meta name="version" content="202701011717">
 <meta name="theme-color" content="#857a66">
 <link rel="manifest" href="manifest.json">
 <link rel="icon" type="image/png" href="images/icon-192.png">
@@ -901,8 +901,8 @@ $('main').addEventListener('change',e=>{const i=['c1','c2'].indexOf(e.target.id)
   const d=[$('c1').value,$('c2').value],c=where_.c,h='#'+c.slug+'-compare'+(d[0]?'-'+d[0]:'')+(d[0]&&d[1]?'-'+d[1]:'');
   half=d[0]?'':d[1];history.replaceState(null,'',h);const y=scrollY;draw();if(scrollY!==y) scrollTo(0,y);$(e.target.id)?.focus({preventScroll:true})});
 let half=''; // the second gang, while the first is still to be picked
-// A campaign's own "timezones" list wins over the site-wide one under "players".
-const zone=(p,c)=>{const at=o=>Object.entries(o||{}).find(([k])=>k.toLowerCase()===p.toLowerCase())?.[1];return at(c?.timezones)||at(site.players)?.timezone||'Timezone not set'};
+// A campaign's own "timezones" list wins, then its "timezone" for everyone else, then the site-wide list under "players".
+const zone=(p,c)=>{const at=o=>Object.entries(o||{}).find(([k])=>k.toLowerCase()===p.toLowerCase())?.[1];return at(c?.timezones)||c?.timezone||at(site.players)?.timezone||'Timezone not set'};
 
 // ---- Cycle clock. Each campaign has a start date in site.json; "schedule" sets the lengths.
 // "listsDue" counts down to list submission before that.
